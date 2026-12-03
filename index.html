@@ -1,0 +1,3172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>日文商务汇报 · 口语朗读台</title>
+  <style>
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-soft: #f2f5f3;
+  --surface-tint: #ebf5f3;
+  --ink: #1e293b;
+  --ink-muted: #5b6778;
+  --border: #dfe5e1;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-soft: #ccfbf1;
+  --echo-bg: #e6f4f1;
+  --echo-border: #0f766e;
+  --warn-bg: #fff7ed;
+  --warn-border: #fdba74;
+  --warn-ink: #9a3412;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --good: #059669;
+  --good-soft: #d1fae5;
+  --miss-bg: #ffe4e6;
+  --miss-ink: #be123c;
+  --radius: 16px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "PingFang SC", "Noto Sans JP", "Noto Sans SC", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 247, 245, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+}
+
+.topbar-inner {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 12px 14px 10px;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.brand-meta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.global-furigana-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.global-furigana-btn.is-hidden-mode {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.topic-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.topic-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.topic-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.topic-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.main-wrap {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+}
+
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 15px 14px;
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.badge-topic {
+  background: var(--surface-tint);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.badge-id {
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-pill-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mini-pill-btn.is-hidden-mode {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.card-scene {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.card-echo-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-echo-hint.is-active {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.report-body {
+  font-size: 1.22rem;
+  line-height: 2.2;
+  color: var(--ink);
+  padding: 4px 2px 8px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+  .report-body {
+    font-size: 1.28rem;
+  }
+}
+
+.report-para {
+  margin: 0 0 0.55em;
+}
+
+.report-para:last-child {
+  margin-bottom: 0;
+}
+
+ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+rt {
+  font-size: 0.54em;
+  color: var(--ink-muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.14s ease;
+}
+
+body.global-hide-furigana .card:not(.force-show-furigana) rt,
+.card.hide-furigana rt {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sentence {
+  display: inline;
+  padding: 3px 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sentence:hover {
+  background: #f1f5f9;
+}
+
+.sentence.is-active {
+  background: var(--echo-bg);
+  box-shadow: inset 0 -2px 0 var(--echo-border);
+}
+
+.sentence.is-speaking {
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent-strong);
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 620px) {
+  .toolbar {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+
+.tool-btn:active {
+  transform: scale(0.97);
+}
+
+.tool-ico {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.tool-lbl {
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tool-btn.is-active {
+  background: var(--surface-tint);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.tool-btn.is-recording {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+  animation: pulseSoft 1.2s infinite;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+.panel {
+  margin-top: 10px;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 0.9rem;
+}
+
+.notice-panel {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-ink);
+  line-height: 1.55;
+}
+
+.notice-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.rec-panel {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.rec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rec-status {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-right: auto;
+}
+
+.inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inline-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.score-panel {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+}
+
+.score-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.score-badge.good {
+  background: var(--good-soft);
+  color: #065f46;
+}
+
+.score-badge.mid {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.score-badge.low {
+  background: var(--miss-bg);
+  color: var(--miss-ink);
+}
+
+.score-scope {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.score-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  margin-top: 7px;
+  line-height: 1.7;
+}
+
+.score-box-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.miss-mark {
+  background: var(--miss-bg);
+  color: var(--miss-ink);
+  padding: 1px 3px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: underline wavy #f43f5e;
+  text-underline-offset: 3px;
+}
+
+.drawer-panel {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.drawer-block + .drawer-block {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--border);
+}
+
+.drawer-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 6px;
+}
+
+.translation-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.kp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kp-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.kp-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  line-height: 2.0;
+}
+
+.kp-jp {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.kp-icon {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.kp-zh {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.site-footer {
+  max-width: 740px;
+  margin: 18px auto 0;
+  padding: 10px 14px 20px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <div>
+          <h1 class="brand-title">日文商务汇报 · 口语朗读台</h1>
+          <div class="brand-meta">共 <span id="visible-count">22</span> / 22 篇 · 更新于 2026-12-03 · v2.0</div>
+        </div>
+        <button type="button" id="global-furigana-btn" class="global-furigana-btn" aria-pressed="false">
+          🙈 隐藏假名盲读
+        </button>
+      </div>
+      <nav class="topic-bar" aria-label="主题筛选">
+        <button type="button" class="topic-chip is-active" data-topic-id="all" aria-pressed="true">全部 (22)</button><button type="button" class="topic-chip" data-topic-id="01" aria-pressed="false">01 进度同步与应急快报 (4)</button><button type="button" class="topic-chip" data-topic-id="02" aria-pressed="false">02 技术对接与资料核对 (3)</button><button type="button" class="topic-chip" data-topic-id="03" aria-pressed="false">03 费用博弈与立场请示 (4)</button><button type="button" class="topic-chip" data-topic-id="04" aria-pressed="false">04 会议邀约与致歉协调 (3)</button><button type="button" class="topic-chip" data-topic-id="05" aria-pressed="false">05 社内审批与正式函件 (3)</button><button type="button" class="topic-chip" data-topic-id="06" aria-pressed="false">06 出差接待与日常寒暄 (5)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="cards-stack" aria-label="口语练习卡片列表">
+      <article class="card" data-card-id="1-1" data-topic-id="01">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">01 · 进度同步与应急快报</span>
+        <span class="badge badge-id">#1-1</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="1-1" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长抢先口头汇报：收到客户聊天一报，待正式邮件</h2>
+    <p class="card-scene">收到东和建机佐藤课长的微信/聊天初步消息，正式邮件与公函尚未到达，先向直属上司铃木课长口头通气。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="1-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>今<rt>いま</rt></ruby><ruby>少<rt>すこ</rt></ruby>しお<ruby>時間<rt>じかん</rt></ruby>よろしいでしょうか。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-1" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>の<ruby>抜<rt>ぬ</rt></ruby>き<ruby>取<rt>と</rt></ruby>り<ruby>検査<rt>けんさ</rt></ruby>の<ruby>件<rt>けん</rt></ruby>で、<ruby>取<rt>と</rt></ruby>り<ruby>急<rt>いそ</rt></ruby>ぎご<ruby>報告<rt>ほうこく</rt></ruby>があります。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-1" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>先<rt>さき</rt></ruby>ほど<ruby>佐藤<rt>さとう</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>からビジネスチャットで<ruby>一報<rt>いっぽう</rt></ruby>が<ruby>入<rt>はい</rt></ruby>りましたが、<ruby>正式<rt>せいしき</rt></ruby>なメールや<ruby>通知書<rt>つうちしょ</rt></ruby>などの<ruby>詳細<rt>しょうさい</rt></ruby>は、<ruby>現時点<rt>げんじてん</rt></ruby>ではまだ<ruby>届<rt>とど</rt></ruby>いておりません。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-1" data-sent-idx="3" aria-label="点击朗读第 4 句">まずは<ruby>本社<rt>ほんしゃ</rt></ruby><ruby>開発部<rt>かいはつぶ</rt></ruby>の<ruby>高橋<rt>たかはし</rt></ruby>さんや<ruby>関係<rt>かんけい</rt></ruby><ruby>部門<rt>ぶもん</rt></ruby>にも<ruby>同<rt>おな</rt></ruby>じ<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>してあります。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-1" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>先方<rt>せんぽう</rt></ruby>から<ruby>正式<rt>せいしき</rt></ruby>なメールが<ruby>届<rt>とど</rt></ruby>き<ruby>次第<rt>しだい</rt></ruby>、すぐに<ruby>内容<rt>ないよう</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>して<ruby>改<rt>あらた</rt></ruby>めてご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="1-1">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="1-1" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="1-1" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="1-1" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="1-1" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="1-1" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，现在方便打扰一下吗？关于东和建机抽检的事，我抓紧向您做个初步汇报。刚才佐藤课长在商务聊天工具上发来一条快讯，但正式邮件和通知书等详细文件目前还没有收到。我已经先把这个现状同步给总部研发部的高桥先生及相关部门了。等对方正式邮件一到，我马上整理好内容再来向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-1" aria-label="朗读表达"><span class="kp-jp"><ruby>取<rt>と</rt></ruby>り<ruby>急<rt>いそ</rt></ruby>ぎご<ruby>報告<rt>ほうこく</rt></ruby>があります</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">有件事先抓紧向您汇报</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-1" aria-label="朗读表达"><span class="kp-jp"><ruby>現時点<rt>げんじてん</rt></ruby>ではまだ<ruby>届<rt>とど</rt></ruby>いておりません</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">截至目前还没有收到</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-1" aria-label="朗读表达"><span class="kp-jp"><ruby>届<rt>とど</rt></ruby>き<ruby>次第<rt>しだい</rt></ruby>、<ruby>改<rt>あらた</rt></ruby>めてご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">一到货/一收到，我再正式向您汇报</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="1-2" data-topic-id="01">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">01 · 进度同步与应急快报</span>
+        <span class="badge badge-id">#1-2</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="1-2" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长汇报技术资料已收悉并转交同事提交检测机构</h2>
+    <p class="card-scene">收到总部研发部高桥发来的试验资料后，向铃木课长汇报资料交接去向与后续跟踪安排。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="1-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>です。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-2" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>試験<rt>しけん</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>の<ruby>提出<rt>ていしゅつ</rt></ruby>についてご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-2" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>先<rt>さき</rt></ruby>ほど<ruby>本社<rt>ほんしゃ</rt></ruby><ruby>開発部<rt>かいはつぶ</rt></ruby>の<ruby>高橋<rt>たかはし</rt></ruby>さんから<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>をいただき、<ruby>内容<rt>ないよう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>いたしました。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-2" data-sent-idx="3" aria-label="点击朗读第 4 句">この<ruby>後<rt>あと</rt></ruby>、<ruby>中央<rt>ちゅうおう</rt></ruby>テクニカルの<ruby>渡辺<rt>わたなべ</rt></ruby>さんを<ruby>通<rt>とお</rt></ruby>して<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターへ<ruby>提出<rt>ていしゅつ</rt></ruby>する<ruby>段取<rt>だんど</rt></ruby>りになっております。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-2" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>提出<rt>ていしゅつ</rt></ruby>が<ruby>完了<rt>かんりょう</rt></ruby>いたしましたら、<ruby>先方<rt>せんぽう</rt></ruby>の<ruby>受領<rt>じゅりょう</rt></ruby><ruby>状況<rt>じょうきょう</rt></ruby>とあわせてまたご<ruby>連絡<rt>れんらく</rt></ruby>いたします。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="1-2">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="1-2" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="1-2" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="1-2" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="1-2" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="1-2" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长辛苦了，向您汇报一下试验资料的提交进度。刚才我已经从总部研发部的高桥先生那里拿到所需技术资料并确认过了。接下来会安排通过中央技术公司的渡边先生转交环境检测中心。提交完成后，连同对方的签收情况我再向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-2" aria-label="朗读表达"><span class="kp-jp"><ruby>内容<rt>ないよう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>いたしました</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">已经确认过内容了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-2" aria-label="朗读表达"><span class="kp-jp"><ruby>段取<rt>だんど</rt></ruby>りになっております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">已经按此流程安排推进</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-2" aria-label="朗读表达"><span class="kp-jp"><ruby>提出<rt>ていしゅつ</rt></ruby>が<ruby>完了<rt>かんりょう</rt></ruby>いたしましたらご<ruby>連絡<rt>れんらく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">提交完成后我会再联系汇报</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="1-3" data-topic-id="01">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">01 · 进度同步与应急快报</span>
+        <span class="badge badge-id">#1-3</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="1-3" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长紧急口头快报：抽检被判不合格及当局指示</h2>
+    <p class="card-scene">刚接到客户方佐藤课长电话通知监管部门判定抽检不合格，正式报告尚未到手，立即向山田部长做紧急快报。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="1-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、お<ruby>忙<rt>いそが</rt></ruby>しいところ<ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが、<ruby>緊急<rt>きんきゅう</rt></ruby>のご<ruby>報告<rt>ほうこく</rt></ruby>があります。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-3" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>先<rt>さき</rt></ruby>ほど<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>の<ruby>佐藤<rt>さとう</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>から<ruby>連絡<rt>れんらく</rt></ruby>があり、<ruby>環境<rt>かんきょう</rt></ruby><ruby>監督局<rt>かんとくきょく</rt></ruby>より<ruby>今回<rt>こんかい</rt></ruby>の<ruby>抜<rt>ぬ</rt></ruby>き<ruby>取<rt>と</rt></ruby>り<ruby>検査<rt>けんさ</rt></ruby>が<ruby>不合格<rt>ふごうかく</rt></ruby>と<ruby>判定<rt>はんてい</rt></ruby>されたとのことです。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-3" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>口頭<rt>こうとう</rt></ruby>での<ruby>説明<rt>せつめい</rt></ruby>によりますと、<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターでエンジン<ruby>単体<rt>たんたい</rt></ruby>のDPF<ruby>担体<rt>たんたい</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いた<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>模擬<rt>もぎ</rt></ruby>し、NRTCを8サイクル<ruby>運転<rt>うんてん</rt></ruby>したものの、<ruby>故障<rt>こしょう</rt></ruby>コードE-4102が<ruby>発報<rt>はっぽう</rt></ruby>しなかったのが<ruby>理由<rt>りゆう</rt></ruby>だそうです。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-3" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>監督局<rt>かんとくきょく</rt></ruby>からは<ruby>社内<rt>しゃない</rt></ruby>で<ruby>検討<rt>けんとう</rt></ruby>のうえ、<ruby>異議<rt>いぎ</rt></ruby>がある<ruby>場合<rt>ばあい</rt></ruby>は<ruby>異議<rt>いぎ</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>立<rt>た</rt></ruby>てをするよう<ruby>指示<rt>しじ</rt></ruby>が<ruby>出<rt>で</rt></ruby>ているとのことです。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-3" data-sent-idx="4" aria-label="点击朗读第 5 句">まだ<ruby>正式<rt>せいしき</rt></ruby>な<ruby>報告書<rt>ほうこくしょ</rt></ruby>は<ruby>届<rt>とど</rt></ruby>いておらず<ruby>詳細<rt>しょうさい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>も<ruby>不明<rt>ふめい</rt></ruby>ですので、<ruby>受領<rt>じゅりょう</rt></ruby><ruby>次第<rt>しだい</rt></ruby>すぐに<ruby>翻訳<rt>ほんやく</rt></ruby>してご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="1-3">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="1-3" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="1-3" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="1-3" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="1-3" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="1-3" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，忙中打扰实在抱歉，有一件紧急情况向您汇报。刚才接到东和建机佐藤课长的联系，说环境监督局通知本次抽检被判定为不合格。据口头说明，原因是环境检测中心在模拟拆除发动机单体 DPF 载体的状态下跑了 8 个 NRTC 循环，但故障码 E-4102 仍未触发。当局要求先在公司内部研判，如有异议可提出申诉。由于正式报告目前还没收到、具体试验条件也不清楚，一收到报告我马上翻译并向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-3" aria-label="朗读表达"><span class="kp-jp"><ruby>緊急<rt>きんきゅう</rt></ruby>のご<ruby>報告<rt>ほうこく</rt></ruby>があります</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">有一件紧急情况需要向您汇报</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-3" aria-label="朗读表达"><span class="kp-jp"><ruby>異議<rt>いぎ</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>立<rt>た</rt></ruby>てをするよう<ruby>指示<rt>しじ</rt></ruby>が<ruby>出<rt>で</rt></ruby>ている</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">已下达指示可提出异议申诉</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-3" aria-label="朗读表达"><span class="kp-jp"><ruby>受領<rt>じゅりょう</rt></ruby><ruby>次第<rt>しだい</rt></ruby>すぐに<ruby>翻訳<rt>ほんやく</rt></ruby>してご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">一收到就立刻翻译并向您汇报</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="1-4" data-topic-id="01">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">01 · 进度同步与应急快报</span>
+        <span class="badge badge-id">#1-4</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="1-4" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长汇报日文翻译报告已交付研发并追索详细数据</h2>
+    <p class="card-scene">将不合格报告结果页翻译成日文发给总部研发后，向山田部长汇报研发反应与详细试验数据的申请进展。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="1-4" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>昨日<rt>きのう</rt></ruby>の<ruby>不合格<rt>ふごうかく</rt></ruby><ruby>判定<rt>はんてい</rt></ruby>の<ruby>件<rt>けん</rt></ruby>で<ruby>続報<rt>ぞくほう</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-4" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>から<ruby>報告書<rt>ほうこくしょ</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>ページを<ruby>受領<rt>じゅりょう</rt></ruby>しましたので、<ruby>日本語<rt>にほんご</rt></ruby>に<ruby>翻訳<rt>ほんやく</rt></ruby>して<ruby>本社<rt>ほんしゃ</rt></ruby><ruby>開発部<rt>かいはつぶ</rt></ruby>の<ruby>高橋<rt>たかはし</rt></ruby>さんへ<ruby>送付<rt>そうふ</rt></ruby>いたしました。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-4" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>私<rt>わたし</rt></ruby>どもとしても、<ruby>試験中<rt>しけんちゅう</rt></ruby>に<ruby>事前<rt>じぜん</rt></ruby>の<ruby>連絡<rt>れんらく</rt></ruby>が<ruby>一切<rt>いっさい</rt></ruby>ないままエンジン<ruby>単体<rt>たんたい</rt></ruby>で<ruby>不適合<rt>ふてきごう</rt></ruby>となったのは<ruby>大変<rt>たいへん</rt></ruby><ruby>意外<rt>いがい</rt></ruby>であり、<ruby>高橋<rt>たかはし</rt></ruby>さんと<ruby>認識<rt>にんしき</rt></ruby>を<ruby>一致<rt>いっち</rt></ruby>させております。</span><span class="sentence" role="button" tabindex="0" data-card-id="1-4" data-sent-idx="3" aria-label="点击朗读第 4 句">なお、<ruby>詳細<rt>しょうさい</rt></ruby>な<ruby>試験<rt>しけん</rt></ruby>データについては<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>を<ruby>通<rt>とお</rt></ruby>じて<ruby>環境<rt>かんきょう</rt></ruby><ruby>監督局<rt>かんとくきょく</rt></ruby>へ<ruby>提供<rt>ていきょう</rt></ruby>を<ruby>要請中<rt>ようせいちゅう</rt></ruby>ですので、<ruby>回答<rt>かいとう</rt></ruby>が<ruby>来<rt>き</rt></ruby><ruby>次第<rt>しだい</rt></ruby>ご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="1-4">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="1-4" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="1-4" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="1-4" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="1-4" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="1-4" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，关于昨天的不合格判定向您汇报后续进展。我已经从东和建机拿到了报告的结果页，翻译成日文后发送给了总部研发部的高桥先生。我们这边也觉得在试验期间完全未收到通知的情况下发动机单体就判了不合作实在令人意外，在这点上已与高桥先生达成一致。另外，详细试验数据目前正通过东和建机向环境监督局申请提供，一有回复我马上向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-4" aria-label="朗读表达"><span class="kp-jp"><ruby>続報<rt>ぞくほう</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">向您汇报后续进展</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-4" aria-label="朗读表达"><span class="kp-jp"><ruby>認識<rt>にんしき</rt></ruby>を<ruby>一致<rt>いっち</rt></ruby>させております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">双方对此认知一致</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-4" aria-label="朗读表达"><span class="kp-jp"><ruby>提供<rt>ていきょう</rt></ruby>を<ruby>要請中<rt>ようせいちゅう</rt></ruby>です</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">正在申请对方提供</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="2-1" data-topic-id="02">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">02 · 技术对接与资料核对</span>
+        <span class="badge badge-id">#2-1</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="2-1" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长事后报备：时间紧迫已先向客户回复部品分工清单</h2>
+    <p class="card-scene">发货在即客户催要台架准备零件清单，先行拟定三方分担清单回复客户并请研发复核后，向铃木课长事后报备。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="2-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>一点<rt>いってん</rt></ruby><ruby>事後<rt>じご</rt></ruby><ruby>報告<rt>ほうこく</rt></ruby>とご<ruby>確認<rt>かくにん</rt></ruby>のお<ruby>願<rt>ねが</rt></ruby>いがございます。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-1" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>からベンチ<ruby>試験<rt>しけん</rt></ruby>で<ruby>準備<rt>じゅんび</rt></ruby>すべき<ruby>部品<rt>ぶひん</rt></ruby>リストを<ruby>至急<rt>しきゅう</rt></ruby><ruby>教<rt>おし</rt></ruby>えてほしいと<ruby>催促<rt>さいそく</rt></ruby>がありましたが、<ruby>来月<rt>らいげつ</rt></ruby><ruby>十日<rt>とおか</rt></ruby>の<ruby>発送<rt>はっそう</rt></ruby>まで<ruby>時間<rt>じかん</rt></ruby>がないため、<ruby>私<rt>わたし</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>で<ruby>作成<rt>さくせい</rt></ruby>して<ruby>先<rt>さき</rt></ruby>に<ruby>回答<rt>かいとう</rt></ruby>いたしました。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-1" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>吸気<rt>きゅうき</rt></ruby><ruby>配管<rt>はいかん</rt></ruby>などは<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>、オイルや<ruby>冷却液<rt>れいきゃくえき</rt></ruby>は<ruby>検査<rt>けんさ</rt></ruby>センター、ハーネスや<ruby>後処理<rt>あとしょり</rt></ruby>ブラケットは<ruby>中央<rt>ちゅうおう</rt></ruby>テクニカルの<ruby>担当<rt>たんとう</rt></ruby>としております。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-1" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>念<rt>ねん</rt></ruby>のため<ruby>高橋<rt>たかはし</rt></ruby>さんにも<ruby>抜<rt>ぬ</rt></ruby>け<ruby>漏<rt>も</rt></ruby>れがないか<ruby>確認<rt>かくにん</rt></ruby>を<ruby>依頼<rt>いらい</rt></ruby>しておりますので、もし<ruby>修正<rt>しゅうせい</rt></ruby>が<ruby>出<rt>で</rt></ruby>ましたらすぐ<ruby>先方<rt>せんぽう</rt></ruby>へ<ruby>再送<rt>さいそう</rt></ruby>してよろしいでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="2-1">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="2-1" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="2-1" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="2-1" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="2-1" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="2-1" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，有一件事需要向您做个事后报备并请您确认。东和建机急着催我们提供台架试验需准备的零件清单，因为距离下月 10 日发货实在没多少时间了，我已先拟好清单回复了对方。其中进气配管等由东和建机负责，机油与冷却液由检测中心负责，线束和后处理支架等由中央技术公司负责。稳妥起见我也请高桥先生复核有没有遗漏，如果后续有需要修改的地方，我直接重发给对方可以吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-1" aria-label="朗读表达"><span class="kp-jp"><ruby>事後<rt>じご</rt></ruby><ruby>報告<rt>ほうこく</rt></ruby>とご<ruby>確認<rt>かくにん</rt></ruby>のお<ruby>願<rt>ねが</rt></ruby>い</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">事后报备与确认请求</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-1" aria-label="朗读表达"><span class="kp-jp"><ruby>抜<rt>ぬ</rt></ruby>け<ruby>漏<rt>も</rt></ruby>れがないか<ruby>確認<rt>かくにん</rt></ruby>を<ruby>依頼<rt>いらい</rt></ruby>しております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">已请对方核对是否有遗漏</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-1" aria-label="朗读表达"><span class="kp-jp"><ruby>修正<rt>しゅうせい</rt></ruby>が<ruby>出<rt>で</rt></ruby>ましたらすぐ<ruby>再送<rt>さいそう</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">若有修改我可以立刻重发吗</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="2-2" data-topic-id="02">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">02 · 技术对接与资料核对</span>
+        <span class="badge badge-id">#2-2</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="2-2" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长请示：援引前年先例，是否需提前准备零点学习说明书</h2>
+    <p class="card-scene">转达研发同事的提示后，结合两年前相似抽检曾提交说明书的先例，向铃木课长请示本次是否提前筹备。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="2-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>事前<rt>じぜん</rt></ruby>の<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>資料<rt>しりょう</rt></ruby>についてご<ruby>相談<rt>そうだん</rt></ruby>があります。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-2" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>開発部<rt>かいはつぶ</rt></ruby>の<ruby>小林<rt>こばやし</rt></ruby>さんからいただいた<ruby>情報<rt>じょうほう</rt></ruby>はすでに<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>へお<ruby>伝<rt>つた</rt></ruby>えしました。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-2" data-sent-idx="2" aria-label="点击朗读第 3 句">それで<ruby>確認<rt>かくにん</rt></ruby>なんですが、<ruby>二年前<rt>にねんまえ</rt></ruby>にMK-500<ruby>型<rt>がた</rt></ruby>が<ruby>抜<rt>ぬ</rt></ruby>き<ruby>取<rt>と</rt></ruby>りになった<ruby>際<rt>さい</rt></ruby>、<ruby>高橋<rt>たかはし</rt></ruby>さんからいただいたゼロ<ruby>点<rt>てん</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby>の<ruby>説明書<rt>せつめいしょ</rt></ruby>を<ruby>弊社<rt>へいしゃ</rt></ruby>で<ruby>翻訳<rt>ほんやく</rt></ruby>して<ruby>検査<rt>けんさ</rt></ruby>センターへ<ruby>出<rt>だ</rt></ruby>した<ruby>実績<rt>じっせき</rt></ruby>がございます。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-2" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>今回<rt>こんかい</rt></ruby>も<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>は<ruby>前回<rt>ぜんかい</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>をベースに<ruby>型式<rt>かたしき</rt></ruby>を<ruby>差<rt>さ</rt></ruby>し<ruby>替<rt>か</rt></ruby>えて<ruby>準備<rt>じゅんび</rt></ruby>する<ruby>予定<rt>よてい</rt></ruby>だそうですが、<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby>としても<ruby>同様<rt>どうよう</rt></ruby>の<ruby>説明書<rt>せつめいしょ</rt></ruby>を<ruby>事前<rt>じぜん</rt></ruby>に<ruby>用意<rt>ようい</rt></ruby>しておくべきか、<ruby>本社<rt>ほんしゃ</rt></ruby><ruby>開発部<rt>かいはつぶ</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>してよろしいでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="2-2">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="2-2" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="2-2" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="2-2" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="2-2" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="2-2" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，关于事前提交的资料想跟您请示一下。开发部小林先生发来的消息我已经转达给东和建机了。我想确认的是，两年前 MK-500 型被抽检时，我们曾把高桥先生提供的零点学习说明书翻译后提交给检测中心。听说这次东和建机也打算沿用上次的模板只替换型号来准备，那我们明和精机这边是否也需要提前备好同类说明书？我可以向总部研发部确认一下吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-2" aria-label="朗读表达"><span class="kp-jp"><ruby>提出<rt>ていしゅつ</rt></ruby>した<ruby>実績<rt>じっせき</rt></ruby>がございます</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">过去有过提交的先例</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-2" aria-label="朗读表达"><span class="kp-jp"><ruby>前回<rt>ぜんかい</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>をベースに<ruby>差<rt>さ</rt></ruby>し<ruby>替<rt>か</rt></ruby>えて</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">以上次的资料为蓝本进行替换</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-2" aria-label="朗读表达"><span class="kp-jp"><ruby>事前<rt>じぜん</rt></ruby>に<ruby>用意<rt>ようい</rt></ruby>しておくべきか<ruby>確認<rt>かくにん</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">我可以去确认一下是否需要预先准备好吗</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="2-3" data-topic-id="02">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">02 · 技术对接与资料核对</span>
+        <span class="badge badge-id">#2-3</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="2-3" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长汇报获准直连检测中心，请示索取数据清单与对接窗口</h2>
+    <p class="card-scene">监管部门已允许我方直接联系检测中心调取试验数据，向山田部长汇报此进展并请示发给总部研发的两项确认重点。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="2-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、データ<ruby>入手<rt>にゅうしゅ</rt></ruby>の<ruby>件<rt>けん</rt></ruby>で<ruby>進展<rt>しんてん</rt></ruby>がございましたのでご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-3" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>が<ruby>環境<rt>かんきょう</rt></ruby><ruby>監督局<rt>かんとくきょく</rt></ruby>と<ruby>協議<rt>きょうぎ</rt></ruby>した<ruby>結果<rt>けっか</rt></ruby>、<ruby>今回<rt>こんかい</rt></ruby>のベンチ<ruby>試験<rt>しけん</rt></ruby>データは<ruby>弊社<rt>へいしゃ</rt></ruby><ruby>側<rt>がわ</rt></ruby>から<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターへ<ruby>連絡<rt>れんらく</rt></ruby>して<ruby>入手<rt>にゅうしゅ</rt></ruby>できることになりました。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-3" data-sent-idx="2" aria-label="点击朗读第 3 句">なお、<ruby>監督局<rt>かんとくきょく</rt></ruby>からは<ruby>対応<rt>たいおう</rt></ruby><ruby>方針<rt>ほうしん</rt></ruby>がまとまり<ruby>次第<rt>しだい</rt></ruby>、<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>へも<ruby>共有<rt>きょうゆう</rt></ruby>するよう<ruby>要請<rt>ようせい</rt></ruby>がございます。</span><span class="sentence" role="button" tabindex="0" data-card-id="2-3" data-sent-idx="3" aria-label="点击朗读第 4 句">つきましては、<ruby>本社<rt>ほんしゃ</rt></ruby><ruby>開発部<rt>かいはつぶ</rt></ruby>の<ruby>高橋<rt>たかはし</rt></ruby>さんへ、<ruby>要求<rt>ようきゅう</rt></ruby>すべき<ruby>写真<rt>しゃしん</rt></ruby>や<ruby>条件<rt>じょうけん</rt></ruby>の<ruby>項目<rt>こうもく</rt></ruby>と、<ruby>窓口<rt>まどぐち</rt></ruby>を<ruby>従来<rt>じゅうらい</rt></ruby><ruby>通<rt>とお</rt></ruby>り<ruby>中央<rt>ちゅうおう</rt></ruby>テクニカルの<ruby>伊藤<rt>いとう</rt></ruby>さんにお<ruby>願<rt>ねが</rt></ruby>いしてよいか、この<ruby>二点<rt>にてん</rt></ruby>を<ruby>至急<rt>しきゅう</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>してよろしいでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="2-3">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="2-3" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="2-3" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="2-3" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="2-3" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="2-3" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，数据获取一事有新进展了，向您汇报一下。经过东和建机与环境监督局协商，这次台架试验的数据已经获准由我方直接联系环境检测中心调取了。另外监督局要求应对方案一明确也要同步给东和建机。因此，我想立刻找总部研发部的高桥先生确认两点：一是除了数据种类外是否一并索取照片和详细条件；二是对接窗口是否照旧拜托中央技术公司的伊藤先生。请您批准。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-3" aria-label="朗读表达"><span class="kp-jp"><ruby>進展<rt>しんてん</rt></ruby>がございましたのでご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">因为有了新进展特此向您汇报</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-3" aria-label="朗读表达"><span class="kp-jp"><ruby>直接<rt>ちょくせつ</rt></ruby><ruby>連絡<rt>れんらく</rt></ruby>して<ruby>入手<rt>にゅうしゅ</rt></ruby>できることになりました</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">已经获准可直接联系并获取</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-3" aria-label="朗读表达"><span class="kp-jp">この<ruby>二点<rt>にてん</rt></ruby>を<ruby>至急<rt>しきゅう</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">这两点我可以加急去确认吗</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="3-1" data-topic-id="03">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">03 · 费用博弈与立场请示</span>
+        <span class="badge badge-id">#3-1</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="3-1" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长汇报抽检正式立项、资料清单及费用分担主张</h2>
+    <p class="card-scene">收到客户正式抽检通知及费用概算构成，向山田部长汇报整体框架并请示“磨合费应由客户承担”的初步交涉立场。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="3-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>から<ruby>抜<rt>ぬ</rt></ruby>き<ruby>取<rt>と</rt></ruby>り<ruby>検査<rt>けんさ</rt></ruby>の<ruby>正式<rt>せいしき</rt></ruby>な<ruby>連絡<rt>れんらく</rt></ruby>が<ruby>参<rt>まい</rt></ruby>りましたのでご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-1" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>対象<rt>たいしょう</rt></ruby>はMK-300<ruby>型<rt>がた</rt></ruby>の<ruby>完成機<rt>かんせいき</rt></ruby><ruby>一台<rt>いちだい</rt></ruby>とエンジン<ruby>単体<rt>たんたい</rt></ruby><ruby>一台<rt>いちだい</rt></ruby>で、<ruby>来月<rt>らいげつ</rt></ruby><ruby>十日<rt>とおか</rt></ruby>までに<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターへ<ruby>発送<rt>はっそう</rt></ruby>するよう<ruby>要請<rt>ようせい</rt></ruby>されております。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-1" data-sent-idx="2" aria-label="点击朗读第 3 句">あわせて<ruby>故障<rt>こしょう</rt></ruby>リストや<ruby>性能<rt>せいのう</rt></ruby>カーブなど<ruby>五点<rt>ごてん</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>を<ruby>求<rt>もと</rt></ruby>められており、<ruby>当局<rt>とうきょく</rt></ruby>の<ruby>通知書<rt>つうちしょ</rt></ruby>も<ruby>取<rt>と</rt></ruby>り<ruby>寄<rt>よ</rt></ruby>せ<ruby>中<rt>ちゅう</rt></ruby>です。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-1" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>費用<rt>ひよう</rt></ruby>の<ruby>概算<rt>がいさん</rt></ruby>は<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>支援費<rt>しえんひ</rt></ruby>が50<ruby>万円<rt>まんえん</rt></ruby>、<ruby>管理費<rt>かんりひ</rt></ruby>が8％、<ruby>摺<rt>す</rt></ruby>り<ruby>合<rt>あ</rt></ruby>わせ<ruby>試験<rt>しけん</rt></ruby><ruby>費用<rt>ひよう</rt></ruby>は<ruby>実施<rt>じっし</rt></ruby><ruby>時間<rt>じかん</rt></ruby>での<ruby>精算<rt>せいさん</rt></ruby>となります。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-1" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>今回<rt>こんかい</rt></ruby>は<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>が<ruby>主体<rt>しゅたい</rt></ruby>ですので、<ruby>摺<rt>す</rt></ruby>り<ruby>合<rt>あ</rt></ruby>わせ<ruby>費用<rt>ひよう</rt></ruby>は<ruby>先方<rt>せんぽう</rt></ruby>にご<ruby>負担<rt>ふたん</rt></ruby>いただくのが<ruby>妥当<rt>だとう</rt></ruby>と<ruby>考<rt>かんが</rt></ruby>えておりますが、この<ruby>方針<rt>ほうしん</rt></ruby>で<ruby>回答<rt>かいとう</rt></ruby>してよろしいでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="3-1">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="3-1" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="3-1" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="3-1" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="3-1" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="3-1" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，东和建机那边发来抽检的正式通知了，向您汇报一下。本次抽检对象是 MK-300 型整机 1 台和发动机单体 1 台，要求下月 10 日前寄往环境检测中心。同时对方还要求提供故障清单、性能曲线等 5 项技术资料，当局的通知书也正在调取中。费用概算方面，技术支援费 50 万日元、管理费 8％，磨合试验费按实际时间结算。因为这次抽检以东和建机为主体，我认为磨合费等由对方承担比较合理，按这个方针去回复他们可以吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-1" aria-label="朗读表达"><span class="kp-jp"><ruby>費用<rt>ひよう</rt></ruby>の<ruby>概算<rt>がいさん</rt></ruby>は<ruby>以下<rt>いか</rt></ruby>の<ruby>通<rt>とお</rt></ruby>りです</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">费用概算如下所示</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-1" aria-label="朗读表达"><span class="kp-jp"><ruby>先方<rt>せんぽう</rt></ruby>にご<ruby>負担<rt>ふたん</rt></ruby>いただくのが<ruby>妥当<rt>だとう</rt></ruby>と<ruby>考<rt>かんが</rt></ruby>えております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">我认为由对方承担比较合理</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-1" aria-label="朗读表达"><span class="kp-jp">この<ruby>方針<rt>ほうしん</rt></ruby>で<ruby>回答<rt>かいとう</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">按这个方针回复可以吗</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="3-2" data-topic-id="03">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">03 · 费用博弈与立场请示</span>
+        <span class="badge badge-id">#3-2</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="3-2" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长汇报手配单不含磨合费及资料时长矛盾（150h vs 40h）</h2>
+    <p class="card-scene">收到总部手配单并发现里面没列磨合费、且共享资料磨合时长与此前沟通有出入，向铃木课长报备并约总部线上确认。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="3-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>業務<rt>ぎょうむ</rt></ruby><ruby>手配書<rt>てはいしょ</rt></ruby>と<ruby>資料<rt>しりょう</rt></ruby>の<ruby>差異<rt>さい</rt></ruby>についてご<ruby>相談<rt>そうだん</rt></ruby>があります。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-2" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>高橋<rt>たかはし</rt></ruby>さんから<ruby>手配書<rt>てはいしょ</rt></ruby>が<ruby>発行<rt>はっこう</rt></ruby>されましたが、<ruby>内容<rt>ないよう</rt></ruby>には<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>支援費<rt>しえんひ</rt></ruby>と<ruby>弊社<rt>へいしゃ</rt></ruby>の<ruby>管理費<rt>かんりひ</rt></ruby>のみで、<ruby>摺<rt>す</rt></ruby>り<ruby>合<rt>あ</rt></ruby>わせ<ruby>費用<rt>ひよう</rt></ruby>が<ruby>含<rt>ふく</rt></ruby>まれておりません。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-2" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>実績<rt>じっせき</rt></ruby>ベースで<ruby>精算<rt>せいさん</rt></ruby>するのか、<ruby>別<rt>べつ</rt></ruby>に<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>と<ruby>交渉<rt>こうしょう</rt></ruby>するのか<ruby>確認<rt>かくにん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-2" data-sent-idx="3" aria-label="点击朗读第 4 句">また、<ruby>共有<rt>きょうゆう</rt></ruby>フォルダの<ruby>資料<rt>しりょう</rt></ruby>では<ruby>摺<rt>す</rt></ruby>り<ruby>合<rt>あ</rt></ruby>わせ<ruby>時間<rt>じかん</rt></ruby>が150<ruby>時間<rt>じかん</rt></ruby>と<ruby>書<rt>か</rt></ruby>かれており、<ruby>以前<rt>いぜん</rt></ruby><ruby>伊藤<rt>いとう</rt></ruby>さんから<ruby>伺<rt>うかが</rt></ruby>った40<ruby>時間<rt>じかん</rt></ruby>と<ruby>食<rt>く</rt></ruby>い<ruby>違<rt>ちが</rt></ruby>っております。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-2" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>本日<rt>ほんじつ</rt></ruby><ruby>高橋<rt>たかはし</rt></ruby>さんとWeb<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>調整<rt>ちょうせい</rt></ruby>し、まず<ruby>現状<rt>げんじょう</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>をそのまま<ruby>送<rt>おく</rt></ruby>ってよいか<ruby>確認<rt>かくにん</rt></ruby>したいのですが、よろしいでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="3-2">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="3-2" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="3-2" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="3-2" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="3-2" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="3-2" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，关于业务手配书和资料里的差异想跟您商量一下。高桥先生虽然发来手配书了，但上面只列了技术支援费和我们公司的管理费，没包含磨合试验费，需要确认是按实报实销结算还是另外和东和建机谈判。另外，共享文件夹里的资料把磨合时间写成了 150 小时，和我之前听伊藤先生说的 40 小时有出入。我想今天跟高桥先生开个线上会议确认这两个问题，以及能否先把现版资料发给客户，您看可以吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-2" aria-label="朗读表达"><span class="kp-jp"><ruby>実績<rt>じっせき</rt></ruby>ベースで<ruby>精算<rt>せいさん</rt></ruby>する</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">按实际发生额进行结算</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-2" aria-label="朗读表达"><span class="kp-jp"><ruby>以前<rt>いぜん</rt></ruby><ruby>伺<rt>うかが</rt></ruby>った<ruby>数字<rt>すうじ</rt></ruby>と<ruby>食<rt>く</rt></ruby>い<ruby>違<rt>ちが</rt></ruby>っております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">与之前听到的数字存在出入</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-2" aria-label="朗读表达"><span class="kp-jp">Web<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>調整<rt>ちょうせい</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">我可以约线上会议对齐吗</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="3-3" data-topic-id="03">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">03 · 费用博弈与立场请示</span>
+        <span class="badge badge-id">#3-3</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="3-3" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长预警日程停滞：费用明确前客户暂不开箱，正与当局协商</h2>
+    <p class="card-scene">客户表明在费用承担方明确前不会开箱动发动机，并正在找当局协商，向山田部长汇报日程停滞风险。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="3-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>試験<rt>しけん</rt></ruby>の<ruby>日程<rt>にってい</rt></ruby>について<ruby>懸念<rt>けねん</rt></ruby><ruby>事項<rt>じこう</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-3" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>先日<rt>せんじつ</rt></ruby><ruby>伊藤<rt>いとう</rt></ruby>さんから<ruby>共有<rt>きょうゆう</rt></ruby>があったスケジュールですが、<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>より「まだ<ruby>未確定<rt>みかくてい</rt></ruby>」との<ruby>連絡<rt>れんらく</rt></ruby>が<ruby>入<rt>はい</rt></ruby>りました。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-3" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>先方<rt>せんぽう</rt></ruby>としては、<ruby>試験<rt>しけん</rt></ruby><ruby>費用<rt>ひよう</rt></ruby>を<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>が<ruby>負担<rt>ふたん</rt></ruby>するのか<ruby>弊社<rt>へいしゃ</rt></ruby><ruby>側<rt>がわ</rt></ruby>が<ruby>持<rt>も</rt></ruby>つのかがはっきりしない<ruby>限<rt>かぎ</rt></ruby>り、エンジンの<ruby>開梱<rt>かいこん</rt></ruby>は<ruby>行<rt>おこな</rt></ruby>わないという<ruby>方針<rt>ほうしん</rt></ruby>だそうです。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-3" data-sent-idx="3" aria-label="点击朗读第 4 句">また、<ruby>今回<rt>こんかい</rt></ruby>の<ruby>検査<rt>けんさ</rt></ruby>について<ruby>環境<rt>かんきょう</rt></ruby><ruby>監督局<rt>かんとくきょく</rt></ruby>と<ruby>協議<rt>きょうぎ</rt></ruby>する<ruby>予定<rt>よてい</rt></ruby>で、<ruby>今週<rt>こんしゅう</rt></ruby><ruby>木曜日<rt>もくようび</rt></ruby>までには<ruby>方向性<rt>ほうこうせい</rt></ruby>が<ruby>出<rt>で</rt></ruby>る<ruby>見込<rt>みこ</rt></ruby>みです。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-3" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>木曜<rt>もくよう</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>を<ruby>待<rt>ま</rt></ruby>ってすぐにご<ruby>報告<rt>ほうこく</rt></ruby>いたしますが、<ruby>社内<rt>しゃない</rt></ruby>での<ruby>費用<rt>ひよう</rt></ruby><ruby>分担<rt>ぶんたん</rt></ruby><ruby>案<rt>あん</rt></ruby>も<ruby>先<rt>さき</rt></ruby>に<ruby>検討<rt>けんとう</rt></ruby>しておいた<ruby>方<rt>ほう</rt></ruby>がよろしいでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="3-3">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="3-3" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="3-3" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="3-3" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="3-3" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="3-3" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，关于试验日程有一个风险点向您汇报。之前伊藤先生分享的日程表，东和建机刚通知说目前还没有最终敲定。对方表示，只要试验费用到底是由东和建机内部承担还是由我方承担还没明确，他们就暂不开箱动发动机。另外他们还打算就这次抽检与环境监督局沟通，预计本周四前能出方向。等周四结果出来我马上向您汇报，不过在这之前，我们公司内部是不是也先研究一下费用分担预案比较好？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-3" aria-label="朗读表达"><span class="kp-jp"><ruby>懸念<rt>けねん</rt></ruby><ruby>事項<rt>じこう</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">向您汇报令人担忧的事项</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-3" aria-label="朗读表达"><span class="kp-jp">はっきりしない<ruby>限<rt>かぎ</rt></ruby>り<ruby>開梱<rt>かいこん</rt></ruby>は<ruby>行<rt>おこな</rt></ruby>わない</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">只要不明确就不进行开箱</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-3" aria-label="朗读表达"><span class="kp-jp"><ruby>方向性<rt>ほうこうせい</rt></ruby>が<ruby>出<rt>で</rt></ruby>る<ruby>見込<rt>みこ</rt></ruby>みです</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">预计会得出方向性结论</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="3-4" data-topic-id="03">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">03 · 费用博弈与立场请示</span>
+        <span class="badge badge-id">#3-4</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="3-4" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长汇报客户强硬拒付磨合费的4点理由，请示回复方针</h2>
+    <p class="card-scene">东和建机回复法规未强制磨合，若我方坚持需要磨合则应由我方出钱，向山田部长条理汇报并请示下一步应对策略。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="3-4" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>摺<rt>す</rt></ruby>り<ruby>合<rt>あ</rt></ruby>わせ<ruby>費用<rt>ひよう</rt></ruby>について<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>から<ruby>強気<rt>つよき</rt></ruby>な<ruby>回答<rt>かいとう</rt></ruby>が<ruby>返<rt>かえ</rt></ruby>ってきましたのでご<ruby>相談<rt>そうだん</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-4" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>先方<rt>せんぽう</rt></ruby>の<ruby>主張<rt>しゅちょう</rt></ruby>は<ruby>四<rt>よっ</rt></ruby>つあります。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-4" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>一<rt>ひと</rt></ruby>つ<ruby>目<rt>め</rt></ruby>、<ruby>現行<rt>げんこう</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby><ruby>基準<rt>きじゅん</rt></ruby><ruby>第<rt>だい</rt></ruby>204<ruby>号<rt>ごう</rt></ruby>では<ruby>検査前<rt>けんさまえ</rt></ruby>の<ruby>摺<rt>す</rt></ruby>り<ruby>合<rt>あ</rt></ruby>わせは<ruby>義務付<rt>ぎむづ</rt></ruby>けられていないこと。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-4" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>二<rt>ふた</rt></ruby>つ<ruby>目<rt>め</rt></ruby>、<ruby>弊社<rt>へいしゃ</rt></ruby>が<ruby>費用<rt>ひよう</rt></ruby>を<ruby>出<rt>だ</rt></ruby>さないなら「<ruby>摺<rt>す</rt></ruby>り<ruby>合<rt>あ</rt></ruby>わせなし」で<ruby>進<rt>すす</rt></ruby>めること。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-4" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>三<rt>みっ</rt></ruby>つ<ruby>目<rt>め</rt></ruby>に、もし<ruby>合格<rt>ごうかく</rt></ruby>のため<ruby>必須<rt>ひっす</rt></ruby>だと<ruby>判断<rt>はんだん</rt></ruby>するならエンジン<ruby>側<rt>がわ</rt></ruby>の<ruby>技術的<rt>ぎじゅつてき</rt></ruby>な<ruby>要因<rt>よういん</rt></ruby>なので<ruby>弊社<rt>へいしゃ</rt></ruby>が<ruby>負担<rt>ふたん</rt></ruby>すべきという<ruby>主張<rt>しゅちょう</rt></ruby>です。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-4" data-sent-idx="5" aria-label="点击朗读第 6 句"><ruby>最後<rt>さいご</rt></ruby>に、<ruby>実施<rt>じっし</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>かどうか<ruby>至急<rt>しきゅう</rt></ruby><ruby>返事<rt>へんじ</rt></ruby>してほしいと<ruby>迫<rt>せま</rt></ruby>られております。</span><span class="sentence" role="button" tabindex="0" data-card-id="3-4" data-sent-idx="6" aria-label="点击朗读第 7 句"><ruby>本社<rt>ほんしゃ</rt></ruby><ruby>開発部<rt>かいはつぶ</rt></ruby>の<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>見解<rt>けんかい</rt></ruby>も<ruby>踏<rt>ふ</rt></ruby>まえ、どのように<ruby>回答<rt>かいとう</rt></ruby>すべきかご<ruby>指示<rt>しじ</rt></ruby>をいただけますでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="3-4">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="3-4" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="3-4" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="3-4" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="3-4" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="3-4" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，关于磨合费用，东和建机发来了很强硬的回复，特来向您请示。对方的核心主张有四点：第一，现行环境基准第 204 号并未强制要求检前磨合；第二，既然我方不出钱，他们就按“不磨合”推进；第三，如果我方判断为了过检非磨合不可，那就是发动机本身的技术原因，理应由我方承担费用；最后还催我们抓紧答复到底要不要磨合。结合总部研发部的技术意见，我们该如何答复，还请您指示方针。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-4" aria-label="朗读表达"><span class="kp-jp"><ruby>強気<rt>つよき</rt></ruby>な<ruby>回答<rt>かいとう</rt></ruby>が<ruby>返<rt>かえ</rt></ruby>ってきました</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">对方发来了强硬的回复</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-4" aria-label="朗读表达"><span class="kp-jp"><ruby>義務付<rt>ぎむづ</rt></ruby>けられていないこと</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">并未被法规强制规定</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-4" aria-label="朗读表达"><span class="kp-jp">どのように<ruby>回答<rt>かいとう</rt></ruby>すべきかご<ruby>指示<rt>しじ</rt></ruby>をいただけますでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">该如何答复，能否请您指示方针</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="4-1" data-topic-id="04">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">04 · 会议邀约与致歉协调</span>
+        <span class="badge badge-id">#4-1</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="4-1" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长认错纠偏并汇报客户同意推进及出差兜底安排</h2>
+    <p class="card-scene">就先前联络窗口理解错误向铃木课长致歉，同时汇报客户已全权委托我方按日程推进，以及自己出差期间的代理安排。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="4-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>先<rt>さき</rt></ruby>ほどはご<ruby>指摘<rt>してき</rt></ruby>いただきありがとうございました。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-1" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>連絡<rt>れんらく</rt></ruby><ruby>窓口<rt>まどぐち</rt></ruby>の<ruby>件<rt>けん</rt></ruby>ですが、<ruby>私<rt>わたし</rt></ruby>の<ruby>認識<rt>にんしき</rt></ruby>が<ruby>誤<rt>あやま</rt></ruby>っておりまして<ruby>大変<rt>たいへん</rt></ruby><ruby>失礼<rt>しつれい</rt></ruby>いたしました。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-1" data-sent-idx="2" aria-label="点击朗读第 3 句">ご<ruby>確認<rt>かくにん</rt></ruby>いただいた<ruby>通<rt>とお</rt></ruby>り、<ruby>中央<rt>ちゅうおう</rt></ruby>テクニカルから<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターへ<ruby>連絡<rt>れんらく</rt></ruby>する<ruby>形<rt>かたち</rt></ruby>で<ruby>間違<rt>まちが</rt></ruby>いございません。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-1" data-sent-idx="3" aria-label="点击朗读第 4 句">なお、<ruby>昨日<rt>きのう</rt></ruby><ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>へ<ruby>費用<rt>ひよう</rt></ruby>と<ruby>日程<rt>にってい</rt></ruby>をお<ruby>伝<rt>つた</rt></ruby>えしたところ、「<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby>にお<ruby>任<rt>まか</rt></ruby>せするのでスケジュール<ruby>通<rt>とお</rt></ruby>りに<ruby>進<rt>すす</rt></ruby>めてほしい」とお<ruby>返事<rt>へんじ</rt></ruby>をいただきました。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-1" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>試験<rt>しけん</rt></ruby><ruby>費用<rt>ひよう</rt></ruby>も<ruby>先方<rt>せんぽう</rt></ruby>と<ruby>検査<rt>けんさ</rt></ruby>センターでまとめて<ruby>契約<rt>けいやく</rt></ruby>する<ruby>方向<rt>ほうこう</rt></ruby>です。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-1" data-sent-idx="5" aria-label="点击朗读第 6 句">また、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>私<rt>わたし</rt></ruby>の<ruby>出張中<rt>しゅっちょうちゅう</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎますので、どうぞご<ruby>安心<rt>あんしん</rt></ruby>ください。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="4-1">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="4-1" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="4-1" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="4-1" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="4-1" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="4-1" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，刚才谢谢您的指正。关于联络窗口一事是我自己理解错了，实在非常抱歉。正如您确认的那样，确实应该由中央技术公司直接联系环境检测中心。另外向您汇报一个好消息，昨天把费用和日程发给东和建机后，对方回复说“全权交给明和精机，请按原定日程推进”，试验费用也朝着由客户和检测中心打包签约的方向走。还有，下周我出差期间会交接给田中先生跟进，请您放心。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-1" aria-label="朗读表达"><span class="kp-jp"><ruby>私<rt>わたし</rt></ruby>の<ruby>認識<rt>にんしき</rt></ruby>が<ruby>誤<rt>あやま</rt></ruby>っておりました</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">是我自己理解错了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-1" aria-label="朗读表达"><span class="kp-jp">スケジュール<ruby>通<rt>とお</rt></ruby>りに<ruby>進<rt>すす</rt></ruby>めてほしい</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">希望能按既定日程推进</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-1" aria-label="朗读表达"><span class="kp-jp"><ruby>出張中<rt>しゅっちょうちゅう</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎます</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">出差期间会交接给田中先生</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="4-2" data-topic-id="04">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">04 · 会议邀约与致歉协调</span>
+        <span class="badge badge-id">#4-2</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="4-2" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长复盘现场OBD异常经纬，汇报约会请求并请示缺席替补</h2>
+    <p class="card-scene">现场OBD试验出现压差胶管被暗拔却仍未报错的异常并已中断，客户约开三方会而自己正好出差在途，向山田部长汇报并请示代理人参会。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="4-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターでの<ruby>完成機<rt>かんせいき</rt></ruby>OBD<ruby>試験<rt>しけん</rt></ruby>でトラブルが<ruby>発生<rt>はっせい</rt></ruby>したためご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-2" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>差圧<rt>さあつ</rt></ruby>センサーのコネクタ<ruby>抜<rt>ぬ</rt></ruby>き<ruby>試験<rt>しけん</rt></ruby>は<ruby>通過<rt>つうか</rt></ruby>したのですが、<ruby>次<rt>つぎ</rt></ruby>の2<ruby>項目目<rt>こうもくめ</rt></ruby>で、センター<ruby>側<rt>がわ</rt></ruby>が<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>に<ruby>内緒<rt>ないしょ</rt></ruby>でゴムホース<ruby>二本<rt>にほん</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いたまま<ruby>高負荷<rt>こうふか</rt></ruby>で<ruby>三回<rt>さんかい</rt></ruby>、<ruby>各<rt>かく</rt></ruby><ruby>二時間<rt>にじかん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>稼働<rt>かどう</rt></ruby>させても<ruby>故障<rt>こしょう</rt></ruby>コードE-4102が<ruby>出<rt>で</rt></ruby>ませんでした。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-2" data-sent-idx="2" aria-label="点击朗读第 3 句">PCデータ<ruby>上<rt>じょう</rt></ruby>は<ruby>始動後<rt>しどうご</rt></ruby>15<ruby>分以上<rt>ふんいじょう</rt></ruby>・2,000rpm<ruby>以上<rt>いじょう</rt></ruby>・350℃<ruby>以上<rt>いじょう</rt></ruby>・20<ruby>秒<rt>びょう</rt></ruby><ruby>継続<rt>けいぞく</rt></ruby>などの<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>満<rt>み</rt></ruby>たしていたのに<ruby>発報<rt>はっぽう</rt></ruby>せず、<ruby>一旦<rt>いったん</rt></ruby><ruby>中断<rt>ちゅうだん</rt></ruby>しています。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-2" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>本社<rt>ほんしゃ</rt></ruby>から<ruby>提案<rt>ていあん</rt></ruby>した<ruby>油圧<rt>ゆあつ</rt></ruby>リリーフ<ruby>維持<rt>いじ</rt></ruby>も<ruby>実稼働<rt>じつかどう</rt></ruby>と<ruby>違<rt>ちが</rt></ruby>うと<ruby>難色<rt>なんしょく</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>され、<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>から<ruby>対策<rt>たいさく</rt></ruby><ruby>会議<rt>かいぎ</rt></ruby>の<ruby>要請<rt>ようせい</rt></ruby>が<ruby>来<rt>き</rt></ruby>ております。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-2" data-sent-idx="4" aria-label="点击朗读第 5 句">ただ、<ruby>私<rt>わたし</rt></ruby>は<ruby>出張<rt>しゅっちょう</rt></ruby>の<ruby>移動中<rt>いどうちゅう</rt></ruby>で<ruby>出席<rt>しゅっせき</rt></ruby>できないため、<ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>に<ruby>代理<rt>だいり</rt></ruby>で<ruby>参加<rt>さんか</rt></ruby>していただくことは<ruby>可能<rt>かのう</rt></ruby>でしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="4-2">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="4-2" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="4-2" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="4-2" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="4-2" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="4-2" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，环境检测中心的整机 OBD 试验出了故障状况，向您汇报一下。压差传感器拔插头测试虽然过了，但在第二项试验中，检测中心瞒着东和建机提前拔掉两根橡胶管，高负荷连跑三次、每次两小时以上都没触发故障码 E-4102。电脑数据显示启动时间、2000 转、350℃、持续 20 秒等条件全满足却依然不报，目前已经暂先中断。本社建议的液压溢流保压操作也被对方以不符合实际工况为由拒绝了，现在东和建机要求开会讨论对策。但我刚好在出差途中没法参加，请问能否请铃木课长代为出席呢？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-2" aria-label="朗读表达"><span class="kp-jp"><ruby>内緒<rt>ないしょ</rt></ruby>でゴムホース<ruby>二本<rt>にほん</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いたまま</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">瞒着对方偷偷拔掉两根橡胶管</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-2" aria-label="朗读表达"><span class="kp-jp"><ruby>難色<rt>なんしょく</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>され、<ruby>一旦<rt>いったん</rt></ruby><ruby>中断<rt>ちゅうだん</rt></ruby>しています</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">对方表示抵触，目前已暂先中断</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-2" aria-label="朗读表达"><span class="kp-jp"><ruby>代理<rt>だいり</rt></ruby>で<ruby>参加<rt>さんか</rt></ruby>していただくことは<ruby>可能<rt>かのう</rt></ruby>でしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">能否请其代为出席</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="4-3" data-topic-id="04">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">04 · 会议邀约与致歉协调</span>
+        <span class="badge badge-id">#4-3</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="4-3" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长汇报签字文件进度，并协调明日上午三方急会安排</h2>
+    <p class="card-scene">刚向客户确认签字文件尚未到齐，同时客户提出明早召开三方线上急会，立即向铃木课长汇报并提醒预留时间。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="4-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>今<rt>いま</rt></ruby>よろしいでしょうか。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-3" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>へサインが<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しましたのでご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-3" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>現時点<rt>げんじてん</rt></ruby>では<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターからまだ<ruby>届<rt>とど</rt></ruby>いていないとのことですが、<ruby>届<rt>とど</rt></ruby>き<ruby>次第<rt>しだい</rt></ruby>すぐ<ruby>共有<rt>きょうゆう</rt></ruby>してもらえる<ruby>約束<rt>やくそく</rt></ruby>になっています。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-3" data-sent-idx="3" aria-label="点击朗读第 4 句">また、<ruby>今後<rt>こんご</rt></ruby>の<ruby>対応<rt>たいおう</rt></ruby>を<ruby>相談<rt>そうだん</rt></ruby>するため、<ruby>先方<rt>せんぽう</rt></ruby>より「<ruby>中部<rt>ちゅうぶ</rt></ruby><ruby>工場<rt>こうじょう</rt></ruby>・<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby><ruby>本社<rt>ほんしゃ</rt></ruby>・<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby>」の<ruby>三社<rt>さんしゃ</rt></ruby>で<ruby>明日<rt>あした</rt></ruby>の<ruby>午前中<rt>ごぜんちゅう</rt></ruby>にWeb<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きたいとの<ruby>要望<rt>ようぼう</rt></ruby>がございました。</span><span class="sentence" role="button" tabindex="0" data-card-id="4-3" data-sent-idx="4" aria-label="点击朗读第 5 句"><ruby>会議<rt>かいぎ</rt></ruby>リンクは<ruby>高橋<rt>たかはし</rt></ruby>さんへ<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>送<rt>おく</rt></ruby>られる<ruby>予定<rt>よてい</rt></ruby>ですので、<ruby>急<rt>きゅう</rt></ruby>で<ruby>恐縮<rt>きょうしゅく</rt></ruby>ですが<ruby>課長<rt>かちょう</rt></ruby>にもご<ruby>参加<rt>さんか</rt></ruby>いただけますでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="4-3">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="4-3" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="4-3" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="4-3" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="4-3" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="4-3" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，现在方便吗？我刚跟东和建机核实了需要签字的文件进度，向您汇报一下。目前检测中心那边还没把文件寄到，但对方答应一收到就立刻发给我们。另外，为了商讨下一步对策，客户提出明天上午想召开“中部工厂、东和建机总部、明和精机”三方线上会议。会议链接会直接发给高桥先生，这么临时实在不好意思，明天上午能请课长也一并参加吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-3" aria-label="朗读表达"><span class="kp-jp"><ruby>届<rt>とど</rt></ruby>き<ruby>次第<rt>しだい</rt></ruby>すぐ<ruby>共有<rt>きょうゆう</rt></ruby>してもらえる<ruby>約束<rt>やくそく</rt></ruby></span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">已约定一到就立刻共享</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-3" aria-label="朗读表达"><span class="kp-jp"><ruby>三社<rt>さんしゃ</rt></ruby>でWeb<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きたいとの<ruby>要望<rt>ようぼう</rt></ruby></span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">提出希望召开三方线上会议</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-3" aria-label="朗读表达"><span class="kp-jp"><ruby>急<rt>きゅう</rt></ruby>で<ruby>恐縮<rt>きょうしゅく</rt></ruby>ですがご<ruby>参加<rt>さんか</rt></ruby>いただけますでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">这么临时实在抱歉，您能参加吗</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="5-1" data-topic-id="05">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">05 · 社内审批与正式函件</span>
+        <span class="badge badge-id">#5-1</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="5-1" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长当面请批用印：三方抽检技术支援授权委托书</h2>
+    <p class="card-scene">因外部抽检采用三段式委托链路，需要加盖社印向关联技术公司出具授权委托书，向山田部长口头说明缘由并请示批核。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="5-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、お<ruby>時間<rt>じかん</rt></ruby>をいただきましてありがとうございます。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-1" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>本日<rt>ほんじつ</rt></ruby><ruby>申請<rt>しんせい</rt></ruby>した<ruby>社内<rt>しゃない</rt></ruby><ruby>稟議<rt>りんぎ</rt></ruby>の<ruby>社印<rt>しゃいん</rt></ruby><ruby>押印<rt>おういん</rt></ruby>についてご<ruby>説明<rt>せつめい</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-1" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>が<ruby>環境<rt>かんきょう</rt></ruby><ruby>監督局<rt>かんとくきょく</rt></ruby>の<ruby>抜<rt>ぬ</rt></ruby>き<ruby>取<rt>と</rt></ruby>り<ruby>検査<rt>けんさ</rt></ruby>の<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>選<rt>えら</rt></ruby>ばれたことに<ruby>伴<rt>ともな</rt></ruby>い、<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターで<ruby>実施<rt>じっし</rt></ruby>されるMK-300<ruby>型<rt>がた</rt></ruby>、<ruby>機番<rt>きばん</rt></ruby>MK-904821の<ruby>排<rt>はい</rt></ruby>ガス<ruby>試験<rt>しけん</rt></ruby>に<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>支援<rt>しえん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<ruby>必要<rt>ひつよう</rt></ruby>がございます。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-1" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>委託<rt>いたく</rt></ruby>ルートが「<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>から<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby>、さらに<ruby>中央<rt>ちゅうおう</rt></ruby>テクニカル」という<ruby>二段階<rt>にだんかい</rt></ruby>になっておりますため、<ruby>現地<rt>げんち</rt></ruby>での<ruby>手続<rt>てつづ</rt></ruby>きや<ruby>書類<rt>しょるい</rt></ruby>への<ruby>署名<rt>しょめい</rt></ruby>を<ruby>中央<rt>ちゅうおう</rt></ruby>テクニカルへ<ruby>委任<rt>いにん</rt></ruby>する<ruby>委任状<rt>いにんじょう</rt></ruby>に<ruby>社印<rt>しゃいん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いしたく<ruby>存<rt>ぞん</rt></ruby>じます。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-1" data-sent-idx="4" aria-label="点击朗读第 5 句">ご<ruby>承認<rt>しょうにん</rt></ruby>のほどよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="5-1">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="5-1" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="5-1" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="5-1" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="5-1" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="5-1" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，谢谢您抽空听我汇报。我向您说明一下今天提交的社内审批申请加盖社印的背景。因东和建机被环境监督局列为抽检对象，针对在环境检测中心实施的 MK-300 型（机号 MK-904821）排放试验，需要由我方提供技术支援。由于委托流程分“东和建机 → 明和精机 → 中央技术公司”两步走，为了委托中央技术公司代办现场手续及签署相关文件，特此申请在授权委托书上加盖社印，恳请您批准。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-1" aria-label="朗读表达"><span class="kp-jp"><ruby>社印<rt>しゃいん</rt></ruby><ruby>押印<rt>おういん</rt></ruby>についてご<ruby>説明<rt>せつめい</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">向您说明加盖社印的事由</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-1" aria-label="朗读表达"><span class="kp-jp"><ruby>二段階<rt>にだんかい</rt></ruby>になっております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">分成了两步委托流程</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-1" aria-label="朗读表达"><span class="kp-jp">ご<ruby>承認<rt>しょうにん</rt></ruby>のほどよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">恳请您予以审批</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="5-2" data-topic-id="05">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">05 · 社内审批与正式函件</span>
+        <span class="badge badge-id">#5-2</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="5-2" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长简明汇报用印审批：需向第三方提交正式盖章文件</h2>
+    <p class="card-scene">推进技术支援过程中需向第三方检测中心提交盖有社印的正式说明函，向铃木课长简要汇报并催请加急审批。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="5-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>一件<rt>いっけん</rt></ruby><ruby>社内<rt>しゃない</rt></ruby><ruby>稟議<rt>りんぎ</rt></ruby>の<ruby>社印<rt>しゃいん</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いでご<ruby>説明<rt>せつめい</rt></ruby>があります。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-2" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>現在<rt>げんざい</rt></ruby><ruby>進<rt>すす</rt></ruby>めております<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>・<ruby>中部<rt>ちゅうぶ</rt></ruby><ruby>工場<rt>こうじょう</rt></ruby>の<ruby>監査<rt>かんさ</rt></ruby><ruby>案件<rt>あんけん</rt></ruby>につきまして、<ruby>弊社<rt>へいしゃ</rt></ruby><ruby>側<rt>がわ</rt></ruby>で<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>支援<rt>しえん</rt></ruby>を<ruby>実施<rt>じっし</rt></ruby>する<ruby>方針<rt>ほうしん</rt></ruby>になっております。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-2" data-sent-idx="2" aria-label="点击朗读第 3 句">その<ruby>一環<rt>いっかん</rt></ruby>として、<ruby>第三者<rt>だいさんしゃ</rt></ruby>である<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターへ<ruby>社印<rt>しゃいん</rt></ruby>を<ruby>押<rt>お</rt></ruby>した<ruby>正式<rt>せいしき</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>を<ruby>提出<rt>ていしゅつ</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>が<ruby>出<rt>で</rt></ruby>て<ruby>参<rt>まい</rt></ruby>りました。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-2" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>該当<rt>がいとう</rt></ruby><ruby>書類<rt>しょるい</rt></ruby>の<ruby>案<rt>あん</rt></ruby>は<ruby>稟議<rt>りんぎ</rt></ruby>に<ruby>添付<rt>てんぷ</rt></ruby>しておりますので、<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>期限<rt>きげん</rt></ruby>も<ruby>迫<rt>せま</rt></ruby>っておりますことから、<ruby>本日中<rt>ほんじつちゅう</rt></ruby>にご<ruby>決裁<rt>けっさい</rt></ruby>いただけますと<ruby>助<rt>たす</rt></ruby>かります。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="5-2">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="5-2" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="5-2" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="5-2" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="5-2" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="5-2" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，有件事关社内审批用印的文件向您说明一下。目前在推进的东和建机中部工厂监管审核项目中，已确定由我方实施技术支援。作为支援工作的一环，现在需要向第三方环境检测中心提交一份加盖公司公章的正式书面文件。相关文件草案我已经附在审批流程里了，因为提交期限比较紧，今天之内能请您帮忙批核的话就太感谢了。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-2" aria-label="朗读表达"><span class="kp-jp"><ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>支援<rt>しえん</rt></ruby>を<ruby>実施<rt>じっし</rt></ruby>する<ruby>方針<rt>ほうしん</rt></ruby></span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">已定下实施技术支援的方针</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-2" aria-label="朗读表达"><span class="kp-jp"><ruby>社印<rt>しゃいん</rt></ruby>を<ruby>押<rt>お</rt></ruby>した<ruby>正式<rt>せいしき</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby></span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">加盖社印的正式书面文件</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-2" aria-label="朗读表达"><span class="kp-jp"><ruby>本日中<rt>ほんじつちゅう</rt></ruby>にご<ruby>決裁<rt>けっさい</rt></ruby>いただけますと<ruby>助<rt>たす</rt></ruby>かります</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">今天之内能批下来就帮大忙了</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="5-3" data-topic-id="05">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">05 · 社内审批与正式函件</span>
+        <span class="badge badge-id">#5-3</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="5-3" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向山田部长汇报对客户高规格正式答复的拟定口径</h2>
+    <p class="card-scene">客户课长帮我方协调好监管部门、准许直接调取试验数据后，向山田部长确认拟给客户的高规格正式回函口径。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="5-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>東和<rt>とうわ</rt></ruby><ruby>建機<rt>けんき</rt></ruby>の<ruby>佐藤<rt>さとう</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>への<ruby>正式<rt>せいしき</rt></ruby><ruby>回答<rt>かいとう</rt></ruby><ruby>文面<rt>ぶんめん</rt></ruby>についてご<ruby>確認<rt>かくにん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いいたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-3" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>先方<rt>せんぽう</rt></ruby>が<ruby>環境<rt>かんきょう</rt></ruby><ruby>監督局<rt>かんとくきょく</rt></ruby>との<ruby>調整<rt>ちょうせい</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めてくださったおかげで、<ruby>直接<rt>ちょくせつ</rt></ruby>データを<ruby>入手<rt>にゅうしゅ</rt></ruby>できる<ruby>運<rt>はこ</rt></ruby>びとなりました。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-3" data-sent-idx="2" aria-label="点击朗读第 3 句">そこで<ruby>私<rt>わたし</rt></ruby>からは、まず<ruby>迅速<rt>じんそく</rt></ruby>なご<ruby>調整<rt>ちょうせい</rt></ruby>への<ruby>深<rt>ふか</rt></ruby>いお<ruby>礼<rt>れい</rt></ruby>を<ruby>述<rt>の</rt></ruby>べたうえで、「<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby><ruby>側<rt>がわ</rt></ruby>より<ruby>速<rt>すみ</rt></ruby>やかに<ruby>環境<rt>かんきょう</rt></ruby><ruby>検査<rt>けんさ</rt></ruby>センターと<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>調整<rt>ちょうせい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い、<ruby>分析<rt>ぶんせき</rt></ruby><ruby>結果<rt>けっか</rt></ruby>と<ruby>対応<rt>たいおう</rt></ruby><ruby>方針<rt>ほうしん</rt></ruby>がまとまり<ruby>次第<rt>しだい</rt></ruby>、<ruby>直<rt>ただ</rt></ruby>ちに<ruby>御社<rt>おんしゃ</rt></ruby>へご<ruby>報告<rt>ほうこく</rt></ruby>いたします」と<ruby>回答<rt>かいとう</rt></ruby>したいと<ruby>考<rt>かんが</rt></ruby>えております。</span><span class="sentence" role="button" tabindex="0" data-card-id="5-3" data-sent-idx="3" aria-label="点击朗读第 4 句">この<ruby>内容<rt>ないよう</rt></ruby>でお<ruby>返事<rt>へんじ</rt></ruby>して<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えないでしょうか。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="5-3">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="5-3" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="5-3" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="5-3" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="5-3" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="5-3" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，我想请您确认一下给东和建机佐藤课长的正式回复口径。多亏对方出面与环境监督局沟通协调，我们才得以直接获取试验数据。因此我打算在回函里先对对方的迅速协调表达诚挚谢意，并明确承诺“明和精机将迅速与环境检测中心进行技术对接拿取数据，待分析结果与应对方案一明确，立即向贵司汇报”。按这个口径回复您看没问题吧？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-3" aria-label="朗读表达"><span class="kp-jp"><ruby>正式<rt>せいしき</rt></ruby><ruby>回答<rt>かいとう</rt></ruby><ruby>文面<rt>ぶんめん</rt></ruby>のご<ruby>確認<rt>かくにん</rt></ruby></span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">正式答复文本的确认</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-3" aria-label="朗读表达"><span class="kp-jp"><ruby>速<rt>すみ</rt></ruby>やかに<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>調整<rt>ちょうせい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">迅速开展技术对接协调</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-3" aria-label="朗读表达"><span class="kp-jp">お<ruby>返事<rt>へんじ</rt></ruby>して<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えないでしょうか</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">这样回复可以吗/无妨吗</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="6-1" data-topic-id="06">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">06 · 出差接待与日常寒暄</span>
+        <span class="badge badge-id">#6-1</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="6-1" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长报备出差接待餐费找零超期退回并已礼貌重转</h2>
+    <p class="card-scene">上周接待总部出差人员聚餐时现场没零钱，先转的找零超 24 小时未收退回，已重新转账并附不归责备注，向铃木课长报备一声。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="6-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>出張者<rt>しゅっちょうしゃ</rt></ruby><ruby>接待<rt>せったい</rt></ruby>の<ruby>精算<rt>せいさん</rt></ruby>について<ruby>簡単<rt>かんたん</rt></ruby>にご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-1" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>先<rt>さき</rt></ruby>の<ruby>食事会<rt>しょくじかい</rt></ruby>で<ruby>現金<rt>げんきん</rt></ruby>のお<ruby>釣<rt>つ</rt></ruby>りがなく、<ruby>後日<rt>ごじつ</rt></ruby><ruby>高橋<rt>たかはし</rt></ruby>さんへビジネスチャットで1,000<ruby>円<rt>えん</rt></ruby>を<ruby>送金<rt>そうきん</rt></ruby>したのですが、24<ruby>時間<rt>じかん</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎて<ruby>自動<rt>じどう</rt></ruby><ruby>返金<rt>へんきん</rt></ruby>されておりました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-1" data-sent-idx="2" aria-label="点击朗读第 3 句">そのため<ruby>先<rt>さき</rt></ruby>ほど<ruby>改<rt>あらた</rt></ruby>めて<ruby>再送<rt>さいそう</rt></ruby>し、<ruby>備考欄<rt>びこうらん</rt></ruby>には「<ruby>前回<rt>ぜんかい</rt></ruby><ruby>分<rt>ぶん</rt></ruby>が<ruby>戻<rt>もど</rt></ruby>ってしまったため<ruby>再送<rt>さいそう</rt></ruby>します」と<ruby>相手<rt>あいて</rt></ruby>を<ruby>責<rt>せ</rt></ruby>めない<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>で<ruby>添<rt>そ</rt></ruby>えておきました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-1" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>経費<rt>けいひ</rt></ruby><ruby>処理<rt>しょり</rt></ruby><ruby>上<rt>じょう</rt></ruby>も<ruby>問題<rt>もんだい</rt></ruby>ございませんので、<ruby>念<rt>ねん</rt></ruby>のためご<ruby>共有<rt>きょうゆう</rt></ruby>いたします。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="6-1">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="6-1" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="6-1" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="6-1" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="6-1" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="6-1" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，关于上周出差人员的餐费结算向您简单报备一下。上次聚餐时现场没有零钱，事后我通过商务聊天向高桥先生转了 1,000 日元找零，结果超过 24 小时未领取自动退回来了。所以刚才我重新转了一遍，并在备注栏里用不归责对方的礼貌语气写了“上次那笔退回来了所以重新发送”。报销流程上也没有任何问题，稳妥起见跟您同步一声。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-1" aria-label="朗读表达"><span class="kp-jp"><ruby>自動<rt>じどう</rt></ruby><ruby>返金<rt>へんきん</rt></ruby>されておりました</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">当时自动退回来了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-1" aria-label="朗读表达"><span class="kp-jp"><ruby>相手<rt>あいて</rt></ruby>を<ruby>責<rt>せ</rt></ruby>めない<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby></span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">不责怪对方的礼貌表达</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-1" aria-label="朗读表达"><span class="kp-jp"><ruby>念<rt>ねん</rt></ruby>のためご<ruby>共有<rt>きょうゆう</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">稳妥起见向您同步一下</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="6-2" data-topic-id="06">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">06 · 出差接待与日常寒暄</span>
+        <span class="badge badge-id">#6-2</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="6-2" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长汇报已在群内妥善提醒并说明自动退回机制</h2>
+    <p class="card-scene">重转餐费找零后，在工作群礼貌艾特对方提醒查收并客观解释 24 小时退回机制，向铃木课长同步处理方式。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="6-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>先<rt>さき</rt></ruby>ほどの<ruby>送金<rt>そうきん</rt></ruby><ruby>再送<rt>さいそう</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>きをご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-2" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>金額<rt>きんがく</rt></ruby>を<ruby>送<rt>おく</rt></ruby>り<ruby>直<rt>なお</rt></ruby>した<ruby>後<rt>あと</rt></ruby>、<ruby>連絡<rt>れんらく</rt></ruby>グループでも<ruby>高橋<rt>たかはし</rt></ruby>さんに<ruby>宛<rt>あ</rt></ruby>てて<ruby>一言<rt>ひとこと</rt></ruby>ご<ruby>案内<rt>あんない</rt></ruby>を<ruby>入<rt>い</rt></ruby>れました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-2" data-sent-idx="2" aria-label="点击朗读第 3 句">その<ruby>際<rt>さい</rt></ruby>、24<ruby>時間<rt>じかん</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎると<ruby>自動<rt>じどう</rt></ruby>で<ruby>戻<rt>もど</rt></ruby>ってしまうアプリの<ruby>仕組<rt>しく</rt></ruby>みを<ruby>客観的<rt>きゃっかんてき</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>し、「お<ruby>時間<rt>じかん</rt></ruby>のある<ruby>時<rt>とき</rt></ruby>にお<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りください」と<ruby>角<rt>かど</rt></ruby>が<ruby>立<rt>た</rt></ruby>たないようにお<ruby>伝<rt>つた</rt></ruby>えしております。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-2" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>先方<rt>せんぽう</rt></ruby>が<ruby>気<rt>き</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わないよう<ruby>配慮<rt>はいりょ</rt></ruby>いたしましたので、どうぞご<ruby>承知<rt>しょうち</rt></ruby>おきください。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="6-2">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="6-2" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="6-2" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="6-2" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="6-2" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="6-2" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，跟您汇报一下刚才重新转账的后续。重新发完款项后，我也在工作群里专门给高桥先生留了一句提示。当时我客观地说明了超过 24 小时软件会自动退回的机制，并委婉地写了“请您方便的时候再点收”，避免让对方感到尴尬或觉得被催促。已经尽量顾及到对方的感受了，特此向您报备。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-2" aria-label="朗读表达"><span class="kp-jp">アプリの<ruby>仕組<rt>しく</rt></ruby>みを<ruby>客観的<rt>きゃっかんてき</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>し</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">客观地说明软件机制</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-2" aria-label="朗读表达"><span class="kp-jp"><ruby>角<rt>かど</rt></ruby>が<ruby>立<rt>た</rt></ruby>たないように</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">为了不引起对方不快/圆润妥帖</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-2" aria-label="朗读表达"><span class="kp-jp">どうぞご<ruby>承知<rt>しょうち</rt></ruby>おきください</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">请您知悉/了解</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="6-3" data-topic-id="06">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">06 · 出差接待与日常寒暄</span>
+        <span class="badge badge-id">#6-3</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="6-3" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长汇报顺势邀请总部同事下次顺道来访明和精机</h2>
+    <p class="card-scene">对方在群聊回复致谢后，我方顺势代表公司热情邀请对方下次出差来访，向铃木课长汇报联络氛围良好。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="6-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>業務<rt>ぎょうむ</rt></ruby><ruby>連絡<rt>れんらく</rt></ruby>の<ruby>後<rt>あと</rt></ruby>のフォローについてご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-3" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>高橋<rt>たかはし</rt></ruby>さんからチャットで<ruby>丁寧<rt>ていねい</rt></ruby>なご<ruby>返信<rt>へんしん</rt></ruby>をいただきましたので、<ruby>弊社<rt>へいしゃ</rt></ruby>を<ruby>代表<rt>だいひょう</rt></ruby>して「<ruby>次回<rt>じかい</rt></ruby>、<ruby>機会<rt>きかい</rt></ruby>がございましたらぜひ<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby>へもお<ruby>越<rt>こ</rt></ruby>しください。またお<ruby>目<rt>め</rt></ruby>にかかれるのを<ruby>楽<rt>たの</rt></ruby>しみにしております」とお<ruby>伝<rt>つた</rt></ruby>えしました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-3" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>先方<rt>せんぽう</rt></ruby>からも<ruby>前向<rt>まえむ</rt></ruby>きなご<ruby>反応<rt>はんのう</rt></ruby>をいただいており、<ruby>今後<rt>こんご</rt></ruby>の<ruby>連携<rt>れんけい</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて<ruby>良好<rt>りょうこう</rt></ruby>な<ruby>関係<rt>かんけい</rt></ruby>を<ruby>維持<rt>いじ</rt></ruby>できております。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-3" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>来月<rt>らいげつ</rt></ruby>の<ruby>来社<rt>らいしゃ</rt></ruby><ruby>予定<rt>よてい</rt></ruby>が<ruby>出<rt>で</rt></ruby>ましたらまたご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="6-3">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="6-3" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="6-3" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="6-3" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="6-3" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="6-3" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，跟您汇报一下业务联系后的跟进情况。高桥先生在聊天里礼貌回复之后，我顺势代表咱们公司向他表示“下次如有机会请务必也来明和精机坐坐，非常期待再与您见面”。对方反应也非常积极，为今后的协作维系了良好的关系。如果下个月有确定来访的日程，我再及时向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-3" aria-label="朗读表达"><span class="kp-jp">ぜひ<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby>へもお<ruby>越<rt>こ</rt></ruby>しください</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">请务必也来明和精机光临/坐坐</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-3" aria-label="朗读表达"><span class="kp-jp">またお<ruby>目<rt>め</rt></ruby>にかかれるのを<ruby>楽<rt>たの</rt></ruby>しみにしております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">非常期待再次与您见面</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-3" aria-label="朗读表达"><span class="kp-jp"><ruby>良好<rt>りょうこう</rt></ruby>な<ruby>関係<rt>かんけい</rt></ruby>を<ruby>維持<rt>いじ</rt></ruby>できております</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">保持着良好的合作关系</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="6-4" data-topic-id="06">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">06 · 出差接待与日常寒暄</span>
+        <span class="badge badge-id">#6-4</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="6-4" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长汇报对方婉拒找零后已大方领情并承诺下次接待</h2>
+    <p class="card-scene">高桥客气婉拒收下 1,000 日元找零并说下次来大阪出差再拜托关照，按日本职场礼仪大方领情收下并向铃木课长报备。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="6-4" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>先<rt>さき</rt></ruby>ほどのお<ruby>釣<rt>つ</rt></ruby>りの<ruby>件<rt>けん</rt></ruby>で<ruby>続報<rt>ぞくほう</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-4" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>高橋<rt>たかはし</rt></ruby>さんから「1,000<ruby>円<rt>えん</rt></ruby>の<ruby>送金<rt>そうきん</rt></ruby>は<ruby>不要<rt>ふよう</rt></ruby>ですので、また<ruby>大阪<rt>おおさか</rt></ruby><ruby>出張<rt>しゅっちょう</rt></ruby>の<ruby>際<rt>さい</rt></ruby>にお<ruby>世話<rt>せわ</rt></ruby>してください」とありがたいお<ruby>言葉<rt>ことば</rt></ruby>をいただきました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-4" data-sent-idx="2" aria-label="点击朗读第 3 句"><ruby>無理<rt>むり</rt></ruby>に<ruby>押<rt>お</rt></ruby>し<ruby>返<rt>かえ</rt></ruby>すのはかえって<ruby>失礼<rt>しつれい</rt></ruby>にあたるため、「お<ruby>言葉<rt>ことば</rt></ruby>に<ruby>甘<rt>あま</rt></ruby>えてありがたくいただきます。<ruby>次回<rt>じかい</rt></ruby>いらっしゃる<ruby>時<rt>とき</rt></ruby>はぜひお<ruby>任<rt>まか</rt></ruby>せください」と<ruby>爽<rt>さわ</rt></ruby>やかにお<ruby>礼<rt>れい</rt></ruby>を<ruby>述<rt>の</rt></ruby>べておきました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-4" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>次回<rt>じかい</rt></ruby>の<ruby>来訪時<rt>らいほうじ</rt></ruby>はしっかりご<ruby>案内<rt>あんない</rt></ruby>できるよう<ruby>準備<rt>じゅんび</rt></ruby>しておきます。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="6-4">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="6-4" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="6-4" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="6-4" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="6-4" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="6-4" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，刚才那笔找零的事向您汇报一下后续。高桥先生非常客气地说“1,000 日元不用转啦，下次去大阪出差时再麻烦你们关照就好”。这种情况下硬推辞反而不礼貌，所以我用“那就盛情难却、开心收下了，下次您来时一定交给我们接待”爽快地道了谢。等下次对方来访时，我会提前做好妥善招待的准备。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-4" aria-label="朗读表达"><span class="kp-jp">お<ruby>言葉<rt>ことば</rt></ruby>に<ruby>甘<rt>あま</rt></ruby>えてありがたくいただきます</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">那我就盛情难却/恭敬不如从命地收下了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-4" aria-label="朗读表达"><span class="kp-jp">かえって<ruby>失礼<rt>しつれい</rt></ruby>にあたるため</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">那样反而显得失礼</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-4" aria-label="朗读表达"><span class="kp-jp">ぜひお<ruby>任<rt>まか</rt></ruby>せください</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">请务必交给我/我们</span></li></ul></div>
+  </div>
+</article>
+<article class="card" data-card-id="6-5" data-topic-id="06">
+  <header class="card-header">
+    <div class="card-meta-row">
+      <div class="card-badges">
+        <span class="badge badge-topic">06 · 出差接待与日常寒暄</span>
+        <span class="badge badge-id">#6-5</span>
+      </div>
+      <button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="6-5" aria-pressed="false">
+        假名：开
+      </button>
+    </div>
+    <h2 class="card-title">向铃木课长主动检讨曾叫错对方名字及妥善致歉收尾经过</h2>
+    <p class="card-scene">事后发现上周接待期间曾一直叫错合作方渡边先生的名字，立即诚恳道歉并得到对方大度谅解，主动向铃木课长报备并表态引以为戒。</p>
+  </header>
+
+  <div class="card-echo-hint" data-role="echo-status">
+    点击任意日语分句点读；开启「单句循环」可 Echo 跟读
+  </div>
+
+  <div class="report-body" data-role="report-body">
+    <p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="6-5" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>鈴木<rt>すずき</rt></ruby><ruby>課長<rt>かちょう</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>の<ruby>不注意<rt>ふちゅうい</rt></ruby>について<ruby>一件<rt>いっけん</rt></ruby>ご<ruby>報告<rt>ほうこく</rt></ruby>とお<ruby>詫<rt>わ</rt></ruby>びがございます。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-5" data-sent-idx="1" aria-label="点击朗读第 2 句"><ruby>先週<rt>せんしゅう</rt></ruby>の<ruby>出張<rt>しゅっちょう</rt></ruby><ruby>対応<rt>たいおう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>、<ruby>中央<rt>ちゅうおう</rt></ruby>テクニカルの<ruby>渡辺<rt>わたなべ</rt></ruby>さんのお<ruby>名前<rt>なまえ</rt></ruby>をずっと<ruby>間違<rt>まちが</rt></ruby>えてお<ruby>呼<rt>よ</rt></ruby>びしていたことに<ruby>先<rt>さき</rt></ruby>ほど<ruby>気<rt>き</rt></ruby>づきました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-5" data-sent-idx="2" aria-label="点击朗读第 3 句">すぐさま「<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありません、<ruby>次回<rt>じかい</rt></ruby>からはしっかり<ruby>正<rt>ただ</rt></ruby>しくお<ruby>呼<rt>よ</rt></ruby>びします」と<ruby>誠意<rt>せいい</rt></ruby>をもってお<ruby>詫<rt>わ</rt></ruby>びしたところ、<ruby>先方<rt>せんぽう</rt></ruby>から「まったく<ruby>気<rt>き</rt></ruby>にならなかったです」と<ruby>温<rt>あたた</rt></ruby>かいお<ruby>返事<rt>へんじ</rt></ruby>をいただき、<ruby>事<rt>こと</rt></ruby>なきを<ruby>得<rt>え</rt></ruby>ました。</span><span class="sentence" role="button" tabindex="0" data-card-id="6-5" data-sent-idx="3" aria-label="点击朗读第 4 句"><ruby>今後<rt>こんご</rt></ruby>は<ruby>事前<rt>じぜん</rt></ruby>に<ruby>名刺<rt>めいし</rt></ruby>の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>を<ruby>必<rt>かなら</rt></ruby>ず<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>も<ruby>引<rt>ひ</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>き<ruby>頑張<rt>がんば</rt></ruby>ってまいります。</span></p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="练习工具条">
+    <button type="button" class="tool-btn" data-action="play-full" data-card-id="6-5">
+      <span class="tool-ico">🔊</span><span class="tool-lbl">整段范读</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="6-5" aria-pressed="false">
+      <span class="tool-ico">🐢</span><span class="tool-lbl">0.75x慢速</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="6-5" aria-pressed="false">
+      <span class="tool-ico">🔁</span><span class="tool-lbl">单句循环</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-record" data-card-id="6-5" aria-pressed="false">
+      <span class="tool-ico">🎙️</span><span class="tool-lbl">录音/回放</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-score" data-card-id="6-5" aria-pressed="false">
+      <span class="tool-ico">🎯</span><span class="tool-lbl">发音打分</span>
+    </button>
+    <button type="button" class="tool-btn" data-action="toggle-drawer" data-card-id="6-5" aria-expanded="false">
+      <span class="tool-ico">🀄</span><span class="tool-lbl">译文与表达</span>
+    </button>
+  </div>
+
+  <div class="panel notice-panel" data-role="notice-panel" hidden></div>
+  <div class="panel rec-panel" data-role="rec-panel" hidden></div>
+  <div class="panel score-panel" data-role="score-panel" hidden></div>
+  <div class="panel drawer-panel" data-role="drawer-panel" hidden>
+    <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，关于我个人的疏忽有一件事需要向您报备检讨。上周接待出差人员期间，我竟然一直把中央技术公司渡边先生的名字叫错了，刚才才猛然发现。我立刻带着诚意道歉说“实在对不起，下次起一定牢记叫对”，好在对方非常宽容地回复“完全没在意”，妥善化解了尴尬。今后我一定会提前核对好名片读音，也会继续努力学好日语的。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-5" aria-label="朗读表达"><span class="kp-jp"><ruby>誠意<rt>せいい</rt></ruby>をもってお<ruby>詫<rt>わ</rt></ruby>びしました</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">带着诚意郑重致歉了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-5" aria-label="朗读表达"><span class="kp-jp"><ruby>事<rt>こと</rt></ruby>なきを<ruby>得<rt>え</rt></ruby>ました</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">妥善平息/没酿成问题</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-5" aria-label="朗读表达"><span class="kp-jp"><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>続<rt>つづ</rt></ruby>き<ruby>頑張<rt>がんば</rt></ruby>ります</span><span class="kp-icon" aria-hidden="true">🔊</span></button><span class="kp-zh">会继续努力学习日语</span></li></ul></div>
+  </div>
+</article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    本页人名、公司与数值均为虚构练习素材
+  </footer>
+
+  <script>
+(function () {
+  "use strict";
+
+  var HTTPS_MSG = "iOS Safari 需通过 HTTPS（如 Cloudflare Pages / GitHub Pages）打开才可使用麦克风，当前可继续使用上方假名与范读功能。";
+  var ECHO_GAP_MS = 850;
+  var AUDIO_RELEASE_MS = 180;
+
+  var appState = {
+    globalHideFurigana: false,
+    activeTopic: "all",
+    ttsPlayToken: 0,
+    ttsCardId: null,
+    ttsMode: null, // 'full' | 'single' | 'loop' | 'phrase'
+    ttsSentIdx: -1,
+    ttsTimer: null,
+    ttsWatchdog: null,
+    lastTtsCancelAt: 0,
+    currentUtterance: null,
+    voices: [],
+    cardState: {}, // cardId -> { slow, loop, activeSentIdx, audioUrl, audioDuration, recorder, recStream, recChunks, isRecording, audioEl, isPlayingRec, recognition, isScoring }
+    activeRecCardId: null,
+    activeScoreCardId: null,
+    activeAudioCardId: null
+  };
+
+  function getCardEl(cardId) {
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-card-id") === cardId) {
+        return cards[i];
+      }
+    }
+    return null;
+  }
+
+  function getCardState(cardId) {
+    if (!appState.cardState[cardId]) {
+      appState.cardState[cardId] = {
+        slow: false,
+        loop: false,
+        activeSentIdx: -1,
+        audioUrl: null,
+        audioDuration: 0,
+        recorder: null,
+        recStream: null,
+        recChunks: [],
+        isRecording: false,
+        audioEl: null,
+        isPlayingRec: false,
+        recognition: null,
+        isScoring: false,
+        scoreWholeReport: false
+      };
+    }
+    return appState.cardState[cardId];
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, ms);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window) || !window.speechSynthesis) {
+      return [];
+    }
+    try {
+      appState.voices = window.speechSynthesis.getVoices() || [];
+    } catch (e) {
+      appState.voices = [];
+    }
+    return appState.voices;
+  }
+
+  function pickJapaneseVoice() {
+    var voices = appState.voices.length ? appState.voices : loadVoices();
+    var exact = [];
+    var prefix = [];
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      var lang = (v.lang || "").toLowerCase().replace("_", "-");
+      if (lang === "ja-jp") {
+        exact.push(v);
+      } else if (lang.indexOf("ja") === 0) {
+        prefix.push(v);
+      }
+    }
+    var pool = exact.length ? exact : prefix;
+    if (!pool.length) return null;
+    for (var j = 0; j < pool.length; j++) {
+      var name = (pool[j].name || "").toLowerCase();
+      if (name.indexOf("kyoko") !== -1 || name.indexOf("otoya") !== -1 || name.indexOf("hattori") !== -1 || name.indexOf("o-ren") !== -1 || name.indexOf("natural") !== -1) {
+        return pool[j];
+      }
+    }
+    return pool[0];
+  }
+
+  if ("speechSynthesis" in window && window.speechSynthesis) {
+    loadVoices();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }
+
+  // Extract standard Japanese text (without <rt>/<rp>) and ruby units from DOM nodes
+  function extractPlainFromElement(rootEl) {
+    var out = [];
+    function walk(node) {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        out.push(node.nodeValue || "");
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var tag = node.tagName;
+      if (tag === "RT" || tag === "RP") return;
+      if (tag === "BR") {
+        out.push("\n");
+        return;
+      }
+      var children = node.childNodes;
+      for (var i = 0; i < children.length; i++) {
+        walk(children[i]);
+      }
+    }
+    walk(rootEl);
+    return out.join("");
+  }
+
+  function getSentenceEls(cardEl) {
+    return Array.prototype.slice.call(cardEl.querySelectorAll(".sentence"));
+  }
+
+  function clearSpeakingHighlights() {
+    var speaking = document.querySelectorAll(".sentence.is-speaking");
+    for (var i = 0; i < speaking.length; i++) {
+      speaking[i].classList.remove("is-speaking");
+    }
+  }
+
+  function setActiveSentenceUI(cardEl, sentIdx) {
+    var st = getCardState(cardEl.getAttribute("data-card-id"));
+    st.activeSentIdx = sentIdx;
+    var sents = getSentenceEls(cardEl);
+    for (var i = 0; i < sents.length; i++) {
+      if (i === sentIdx) {
+        sents[i].classList.add("is-active");
+      } else {
+        sents[i].classList.remove("is-active");
+      }
+    }
+    updateEchoHint(cardEl);
+  }
+
+  function updateEchoHint(cardEl) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+    var hintEl = cardEl.querySelector('[data-role="echo-status"]');
+    if (!hintEl) return;
+    var total = getSentenceEls(cardEl).length;
+    var isThisPlaying = appState.ttsCardId === cardId && appState.ttsMode !== null;
+    if (isThisPlaying && appState.ttsMode === "loop" && st.activeSentIdx >= 0) {
+      hintEl.textContent = "🔁 Echo 单句循环中：第 " + (st.activeSentIdx + 1) + "/" + total + " 句（" + (st.slow ? "0.75x慢速" : "正常语速") + "）";
+      hintEl.classList.add("is-active");
+    } else if (isThisPlaying && appState.ttsMode === "full" && appState.ttsSentIdx >= 0) {
+      hintEl.textContent = "🔊 正在范读第 " + (appState.ttsSentIdx + 1) + "/" + total + " 句（" + (st.slow ? "0.75x慢速" : "正常语速") + "）";
+      hintEl.classList.add("is-active");
+    } else if (st.activeSentIdx >= 0) {
+      hintEl.textContent = "已选中第 " + (st.activeSentIdx + 1) + "/" + total + " 句" + (st.loop ? "（单句循环已就绪）" : "（再次点击可重听，或点循环跟读）");
+      hintEl.classList.add("is-active");
+    } else {
+      hintEl.textContent = "点击任意日语分句点读；开启「单句循环」可 Echo 跟读";
+      hintEl.classList.remove("is-active");
+    }
+  }
+
+  function updateCardToolbarUI(cardEl) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+    var playBtn = cardEl.querySelector('[data-action="play-full"]');
+    var slowBtn = cardEl.querySelector('[data-action="toggle-slow"]');
+    var loopBtn = cardEl.querySelector('[data-action="toggle-loop"]');
+    var recBtn = cardEl.querySelector('[data-action="toggle-record"]');
+    var scoreBtn = cardEl.querySelector('[data-action="toggle-score"]');
+
+    var isFullPlaying = appState.ttsCardId === cardId && (appState.ttsMode === "full" || appState.ttsMode === "single" || appState.ttsMode === "loop");
+    if (playBtn) {
+      playBtn.classList.toggle("is-active", isFullPlaying);
+      playBtn.querySelector(".tool-ico").textContent = isFullPlaying ? "⏹" : "🔊";
+      playBtn.querySelector(".tool-lbl").textContent = isFullPlaying ? "停止朗读" : "整段范读";
+    }
+    if (slowBtn) {
+      slowBtn.classList.toggle("is-active", st.slow);
+      slowBtn.setAttribute("aria-pressed", st.slow ? "true" : "false");
+    }
+    if (loopBtn) {
+      loopBtn.classList.toggle("is-active", st.loop);
+      loopBtn.setAttribute("aria-pressed", st.loop ? "true" : "false");
+      loopBtn.querySelector(".tool-lbl").textContent = st.loop ? "循环中" : "单句循环";
+    }
+    if (recBtn) {
+      recBtn.classList.toggle("is-recording", st.isRecording);
+      recBtn.classList.toggle("is-active", !st.isRecording && Boolean(st.audioUrl));
+      recBtn.setAttribute("aria-pressed", st.isRecording ? "true" : "false");
+      recBtn.querySelector(".tool-ico").textContent = st.isRecording ? "⏹" : "🎙️";
+      recBtn.querySelector(".tool-lbl").textContent = st.isRecording ? "停止录音" : "录音/回放";
+    }
+    if (scoreBtn) {
+      scoreBtn.classList.toggle("is-recording", st.isScoring);
+      scoreBtn.setAttribute("aria-pressed", st.isScoring ? "true" : "false");
+      scoreBtn.querySelector(".tool-ico").textContent = st.isScoring ? "⏹" : "🎯";
+      scoreBtn.querySelector(".tool-lbl").textContent = st.isScoring ? "停止识别" : "发音打分";
+    }
+    updateEchoHint(cardEl);
+  }
+
+  function showNotice(cardEl, message, retryAction) {
+    var panel = cardEl.querySelector('[data-role="notice-panel"]');
+    if (!panel) return;
+    var htmlStr = "<div>" + escapeHtml(message) + "</div>";
+    if (retryAction) {
+      var cardId = cardEl.getAttribute("data-card-id");
+      htmlStr += '<div class="notice-actions">' +
+        '<button type="button" class="inline-btn" data-action="' + escapeHtml(retryAction) + '" data-card-id="' + escapeHtml(cardId) + '">重试</button>' +
+        '<button type="button" class="inline-btn" data-action="dismiss-notice" data-card-id="' + escapeHtml(cardId) + '">关闭</button>' +
+        "</div>";
+    }
+    panel.innerHTML = htmlStr;
+    panel.hidden = false;
+  }
+
+  function clearNotice(cardEl) {
+    var panel = cardEl.querySelector('[data-role="notice-panel"]');
+    if (!panel) return;
+    panel.hidden = true;
+    panel.innerHTML = "";
+  }
+
+  function stopTTS() {
+    appState.ttsPlayToken += 1;
+    var prevCardId = appState.ttsCardId;
+    appState.ttsCardId = null;
+    appState.ttsMode = null;
+    appState.ttsSentIdx = -1;
+    appState.currentUtterance = null;
+    if (appState.ttsTimer) {
+      clearTimeout(appState.ttsTimer);
+      appState.ttsTimer = null;
+    }
+    if (appState.ttsWatchdog) {
+      clearTimeout(appState.ttsWatchdog);
+      appState.ttsWatchdog = null;
+    }
+    clearSpeakingHighlights();
+    if ("speechSynthesis" in window && window.speechSynthesis) {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending || prevCardId) {
+          window.speechSynthesis.cancel();
+          appState.lastTtsCancelAt = Date.now();
+        }
+      } catch (e) {}
+    }
+    if (prevCardId) {
+      var prevCard = getCardEl(prevCardId);
+      if (prevCard) updateCardToolbarUI(prevCard);
+    }
+  }
+
+  function stopAudioPlayback() {
+    if (!appState.activeAudioCardId) return;
+    var cardId = appState.activeAudioCardId;
+    var st = getCardState(cardId);
+    if (st.audioEl) {
+      try {
+        st.audioEl.pause();
+        st.audioEl.currentTime = 0;
+      } catch (e) {}
+    }
+    st.isPlayingRec = false;
+    appState.activeAudioCardId = null;
+    var cardEl = getCardEl(cardId);
+    if (cardEl) renderRecPanel(cardEl);
+  }
+
+  function stopActiveRecording() {
+    if (!appState.activeRecCardId) return;
+    var cardId = appState.activeRecCardId;
+    var st = getCardState(cardId);
+    if (st.recorder && st.recorder.state !== "inactive") {
+      try {
+        st.recorder.stop();
+      } catch (e) {}
+    }
+    if (st.recStream) {
+      try {
+        var tracks = st.recStream.getTracks();
+        for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+      } catch (e) {}
+    }
+    st.isRecording = false;
+    appState.activeRecCardId = null;
+    var cardEl = getCardEl(cardId);
+    if (cardEl) updateCardToolbarUI(cardEl);
+  }
+
+  function stopActiveRecognition() {
+    if (!appState.activeScoreCardId) return;
+    var cardId = appState.activeScoreCardId;
+    var st = getCardState(cardId);
+    if (st.recognition) {
+      try {
+        st.recognition.abort();
+      } catch (e) {}
+    }
+    st.isScoring = false;
+    appState.activeScoreCardId = null;
+    var cardEl = getCardEl(cardId);
+    if (cardEl) updateCardToolbarUI(cardEl);
+  }
+
+  function speakTextInternal(text, rate, token, onDone, onFail) {
+    if (!("speechSynthesis" in window) || !window.speechSynthesis) {
+      onFail("当前浏览器不支持网页语音合成（TTS）");
+      return;
+    }
+    var trimmed = (text || "").trim();
+    if (!trimmed) {
+      onDone();
+      return;
+    }
+
+    var sinceCancel = Date.now() - appState.lastTtsCancelAt;
+    var needsDelay = sinceCancel < 65;
+    try {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        appState.lastTtsCancelAt = Date.now();
+        needsDelay = true;
+      }
+    } catch (e) {}
+
+    function dispatchSpeak() {
+      if (token !== appState.ttsPlayToken) return;
+      try {
+        var utter = new SpeechSynthesisUtterance(trimmed);
+        utter.lang = "ja-JP";
+        utter.rate = rate;
+        var voice = pickJapaneseVoice();
+        if (voice) {
+          utter.voice = voice;
+        }
+        // Keep strong reference so WebKit does not GC mid-utterance
+        appState.currentUtterance = utter;
+
+        var settled = false;
+        function finish(ok, errMsg) {
+          if (settled) return;
+          settled = true;
+          if (appState.ttsWatchdog) {
+            clearTimeout(appState.ttsWatchdog);
+            appState.ttsWatchdog = null;
+          }
+          appState.currentUtterance = null;
+          if (token !== appState.ttsPlayToken) return;
+          if (ok) {
+            onDone();
+          } else {
+            onFail(errMsg || "语音播放被中断");
+          }
+        }
+
+        utter.onend = function () {
+          finish(true);
+        };
+        utter.onerror = function (ev) {
+          var errCode = ev && ev.error ? ev.error : "";
+          if (errCode === "interrupted" || errCode === "canceled") {
+            finish(false, "");
+          } else {
+            finish(false, "语音朗读出错，请重试");
+          }
+        };
+
+        var watchdogMs = Math.max(9000, Math.round((trimmed.length * 460) / rate) + 5000);
+        appState.ttsWatchdog = setTimeout(function () {
+          finish(true);
+        }, watchdogMs);
+
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        onFail("无法启动日语朗读，请重试");
+      }
+    }
+
+    if (needsDelay) {
+      appState.ttsTimer = setTimeout(dispatchSpeak, 65);
+    } else {
+      dispatchSpeak();
+    }
+  }
+
+  function playSentenceSequence(cardEl, startIdx, mode) {
+    stopAudioPlayback();
+    if (appState.activeRecCardId) stopActiveRecording();
+    if (appState.activeScoreCardId) stopActiveRecognition();
+    clearNotice(cardEl);
+
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+    var sents = getSentenceEls(cardEl);
+    if (!sents.length) return;
+
+    stopTTS();
+    if (mode === "full") {
+      setActiveSentenceUI(cardEl, -1);
+    }
+    var token = appState.ttsPlayToken;
+    appState.ttsCardId = cardId;
+    appState.ttsMode = mode;
+
+    function runStep(idx) {
+      if (token !== appState.ttsPlayToken) return;
+      if (idx < 0 || idx >= sents.length) {
+        stopTTS();
+        return;
+      }
+      var sentEl = sents[idx];
+      appState.ttsSentIdx = idx;
+      clearSpeakingHighlights();
+      sentEl.classList.add("is-speaking");
+      if (mode !== "full") {
+        setActiveSentenceUI(cardEl, idx);
+      }
+      updateCardToolbarUI(cardEl);
+
+      var text = extractPlainFromElement(sentEl);
+      var rate = st.slow ? 0.75 : 1.0;
+
+      speakTextInternal(
+        text,
+        rate,
+        token,
+        function () {
+          if (token !== appState.ttsPlayToken) return;
+          if (mode === "loop") {
+            appState.ttsTimer = setTimeout(function () {
+              runStep(idx);
+            }, ECHO_GAP_MS);
+          } else if (mode === "full") {
+            if (idx + 1 < sents.length) {
+              appState.ttsTimer = setTimeout(function () {
+                runStep(idx + 1);
+              }, 260);
+            } else {
+              stopTTS();
+            }
+          } else {
+            stopTTS();
+          }
+        },
+        function (errMsg) {
+          stopTTS();
+          if (errMsg) showNotice(cardEl, errMsg);
+        }
+      );
+    }
+
+    runStep(startIdx);
+  }
+
+  function playPhraseText(cardEl, phraseText) {
+    stopAudioPlayback();
+    clearNotice(cardEl);
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+
+    stopTTS();
+    var token = appState.ttsPlayToken;
+    appState.ttsCardId = cardId;
+    appState.ttsMode = "phrase";
+    updateCardToolbarUI(cardEl);
+
+    speakTextInternal(
+      phraseText,
+      st.slow ? 0.75 : 1.0,
+      token,
+      function () {
+        stopTTS();
+      },
+      function (errMsg) {
+        stopTTS();
+        if (errMsg) showNotice(cardEl, errMsg);
+      }
+    );
+  }
+
+  function checkSecureMicEnvironment(cardEl) {
+    if (!window.isSecureContext) {
+      showNotice(cardEl, HTTPS_MSG);
+      return false;
+    }
+    return true;
+  }
+
+  function pickRecorderMimeType() {
+    if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+      return "";
+    }
+    var candidates = [
+      "audio/mp4",
+      "audio/aac",
+      "audio/webm;codecs=opus",
+      "audio/webm"
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      try {
+        if (MediaRecorder.isTypeSupported(candidates[i])) {
+          return candidates[i];
+        }
+      } catch (e) {}
+    }
+    return "";
+  }
+
+  function renderRecPanel(cardEl) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+    var panel = cardEl.querySelector('[data-role="rec-panel"]');
+    if (!panel) return;
+
+    if (st.isRecording) {
+      panel.innerHTML =
+        '<div class="rec-row">' +
+        '<span class="rec-status">🔴 正在录音中… 请朗读日语汇报（完成后点击「停止录音」）</span>' +
+        '<button type="button" class="inline-btn primary" data-action="toggle-record" data-card-id="' + escapeHtml(cardId) + '">⏹ 停止录音</button>' +
+        "</div>";
+      panel.hidden = false;
+      return;
+    }
+
+    if (!st.audioUrl) {
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+
+    var durLabel = st.audioDuration > 0 ? "（" + st.audioDuration.toFixed(1) + "s）" : "";
+    var playLabel = st.isPlayingRec ? "⏹ 停止我的录音" : "▶️ 播放我的录音" + durLabel;
+    var origLabel = st.activeSentIdx >= 0 ? "🔊 原声对比（第 " + (st.activeSentIdx + 1) + " 句）" : "🔊 原声对比（整段）";
+
+    panel.innerHTML =
+      '<div class="rec-row">' +
+      '<button type="button" class="inline-btn primary" data-action="play-rec" data-card-id="' + escapeHtml(cardId) + '">' + escapeHtml(playLabel) + "</button>" +
+      '<button type="button" class="inline-btn" data-action="play-compare-orig" data-card-id="' + escapeHtml(cardId) + '">' + escapeHtml(origLabel) + "</button>" +
+      '<button type="button" class="inline-btn" data-action="toggle-record" data-card-id="' + escapeHtml(cardId) + '">🎙️ 重录</button>' +
+      "</div>";
+    panel.hidden = false;
+  }
+
+  async function toggleRecording(cardEl) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+
+    if (st.isRecording) {
+      stopActiveRecording();
+      return;
+    }
+
+    clearNotice(cardEl);
+    if (!checkSecureMicEnvironment(cardEl)) return;
+
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof MediaRecorder === "undefined") {
+      showNotice(cardEl, "当前浏览器不支持网页录音功能，建议使用最新版 iOS Safari 或桌面现代浏览器。");
+      return;
+    }
+
+    // Prevent WebKit audio session deadlock: stop TTS, audio playback, other recorders/recognition, and wait briefly
+    stopTTS();
+    stopAudioPlayback();
+    stopActiveRecording();
+    stopActiveRecognition();
+    await sleep(AUDIO_RELEASE_MS);
+
+    var stream = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (err) {
+      var name = err && err.name ? err.name : "";
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        showNotice(cardEl, "未获得麦克风权限，请在 Safari 网站设置中允许使用麦克风后重试。", "toggle-record");
+      } else if (name === "NotFoundError") {
+        showNotice(cardEl, "未检测到可用的麦克风设备。", "toggle-record");
+      } else {
+        showNotice(cardEl, "无法启动麦克风（可能音频会话正被占用），请稍后重试。", "toggle-record");
+      }
+      return;
+    }
+
+    var recorder = null;
+    var mimeType = pickRecorderMimeType();
+    try {
+      recorder = mimeType ? new MediaRecorder(stream, { mimeType: mimeType }) : new MediaRecorder(stream);
+    } catch (e1) {
+      try {
+        recorder = new MediaRecorder(stream);
+      } catch (e2) {
+        var tracks = stream.getTracks();
+        for (var t = 0; t < tracks.length; t++) tracks[t].stop();
+        showNotice(cardEl, "初始化录音器失败，请重试。", "toggle-record");
+        return;
+      }
+    }
+
+    if (st.audioUrl) {
+      try {
+        URL.revokeObjectURL(st.audioUrl);
+      } catch (e) {}
+      st.audioUrl = null;
+    }
+
+    var startedAt = Date.now();
+    st.recStream = stream;
+    st.recorder = recorder;
+    st.recChunks = [];
+    st.isRecording = true;
+    appState.activeRecCardId = cardId;
+    updateCardToolbarUI(cardEl);
+    renderRecPanel(cardEl);
+
+    recorder.ondataavailable = function (ev) {
+      if (ev.data && ev.data.size > 0) {
+        st.recChunks.push(ev.data);
+      }
+    };
+
+    recorder.onerror = function () {
+      st.isRecording = false;
+      appState.activeRecCardId = null;
+      if (st.recStream) {
+        var tr = st.recStream.getTracks();
+        for (var i = 0; i < tr.length; i++) tr[i].stop();
+      }
+      updateCardToolbarUI(cardEl);
+      renderRecPanel(cardEl);
+      showNotice(cardEl, "录音过程发生异常，请重试。", "toggle-record");
+    };
+
+    recorder.onstop = function () {
+      st.isRecording = false;
+      if (appState.activeRecCardId === cardId) {
+        appState.activeRecCardId = null;
+      }
+      if (st.recStream) {
+        var tr = st.recStream.getTracks();
+        for (var i = 0; i < tr.length; i++) tr[i].stop();
+        st.recStream = null;
+      }
+      if (st.recChunks.length > 0) {
+        var finalType = (recorder && recorder.mimeType) || mimeType || "audio/mp4";
+        var blob = new Blob(st.recChunks, { type: finalType });
+        st.audioUrl = URL.createObjectURL(blob);
+        st.audioDuration = Math.max(0.1, (Date.now() - startedAt) / 1000);
+      } else {
+        showNotice(cardEl, "未录到有效音频数据，请稍长按或重试。", "toggle-record");
+      }
+      updateCardToolbarUI(cardEl);
+      renderRecPanel(cardEl);
+    };
+
+    try {
+      recorder.start();
+    } catch (eStart) {
+      stopActiveRecording();
+      showNotice(cardEl, "无法开始录音，请点击重试。", "toggle-record");
+    }
+  }
+
+  function playRecordedAudio(cardEl) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+    if (!st.audioUrl) return;
+
+    if (st.isPlayingRec) {
+      stopAudioPlayback();
+      return;
+    }
+
+    stopTTS();
+    stopAudioPlayback();
+
+    var audio = new Audio(st.audioUrl);
+    st.audioEl = audio;
+    st.isPlayingRec = true;
+    appState.activeAudioCardId = cardId;
+    renderRecPanel(cardEl);
+
+    audio.onended = function () {
+      st.isPlayingRec = false;
+      if (appState.activeAudioCardId === cardId) appState.activeAudioCardId = null;
+      renderRecPanel(cardEl);
+    };
+    audio.onerror = function () {
+      st.isPlayingRec = false;
+      if (appState.activeAudioCardId === cardId) appState.activeAudioCardId = null;
+      renderRecPanel(cardEl);
+      showNotice(cardEl, "无法回放录音，请尝试重新录制。");
+    };
+    var playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        st.isPlayingRec = false;
+        if (appState.activeAudioCardId === cardId) appState.activeAudioCardId = null;
+        renderRecPanel(cardEl);
+        showNotice(cardEl, "音频回放被浏览器拦截，请再点一次播放。");
+      });
+    }
+  }
+
+  // --- Pronunciation Scoring Helpers ---
+  var PUNCT_OR_SPACE_RE = /^[\s、。．，,.!！?？「」『』（）()［］\[\]{}【】・：:;；'"’”\-～~…]$/;
+
+  function normalizeChar(ch) {
+    var s = ch.normalize ? ch.normalize("NFKC") : ch;
+    return s.toLowerCase();
+  }
+
+  function toHiragana(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i);
+      // Katakana U+30A1..U+30F6 -> Hiragana U+3041..U+3096
+      if (code >= 0x30a1 && code <= 0x30f6) {
+        out.push(String.fromCharCode(code - 0x60));
+      } else {
+        out.push(str[i]);
+      }
+    }
+    return out.join("");
+  }
+
+  function buildTargetModel(elements) {
+    var displayChars = []; // { ch, normIdx }
+    var scorableChars = [];
+    var rubySpans = []; // { start, end, rtHira }
+
+    function pushPlainText(str) {
+      for (var i = 0; i < str.length; i++) {
+        var ch = str[i];
+        var norm = normalizeChar(ch);
+        if (!norm || PUNCT_OR_SPACE_RE.test(norm)) {
+          displayChars.push({ ch: ch, normIdx: -1 });
+        } else {
+          // Handle rare NFKC multi-char expansion gracefully
+          var firstIdx = scorableChars.length;
+          for (var k = 0; k < norm.length; k++) {
+            if (!PUNCT_OR_SPACE_RE.test(norm[k])) {
+              scorableChars.push(norm[k]);
+            }
+          }
+          displayChars.push({ ch: ch, normIdx: firstIdx, normLen: scorableChars.length - firstIdx });
+        }
+      }
+    }
+
+    function walk(node) {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        pushPlainText(node.nodeValue || "");
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var tag = node.tagName;
+      if (tag === "RT" || tag === "RP") return;
+      if (tag === "BR") {
+        displayChars.push({ ch: "\n", normIdx: -1 });
+        return;
+      }
+      if (tag === "RUBY") {
+        var rtText = "";
+        var rtNodes = node.querySelectorAll("rt");
+        for (var r = 0; r < rtNodes.length; r++) {
+          rtText += rtNodes[r].textContent || "";
+        }
+        var start = scorableChars.length;
+        var children = node.childNodes;
+        for (var c = 0; c < children.length; c++) {
+          walk(children[c]);
+        }
+        var end = scorableChars.length;
+        var rtNorm = "";
+        var rtNfkc = normalizeChar(rtText);
+        for (var p = 0; p < rtNfkc.length; p++) {
+          if (!PUNCT_OR_SPACE_RE.test(rtNfkc[p])) {
+            rtNorm += rtNfkc[p];
+          }
+        }
+        if (end > start && rtNorm.length > 0) {
+          rubySpans.push({ start: start, end: end, rtHira: toHiragana(rtNorm) });
+        }
+        return;
+      }
+      var kids = node.childNodes;
+      for (var i = 0; i < kids.length; i++) {
+        walk(kids[i]);
+      }
+    }
+
+    for (var e = 0; e < elements.length; e++) {
+      if (e > 0) {
+        displayChars.push({ ch: " ", normIdx: -1 });
+      }
+      walk(elements[e]);
+    }
+
+    return {
+      displayChars: displayChars,
+      scorableChars: scorableChars,
+      rubySpans: rubySpans
+    };
+  }
+
+  function scoreTranscriptAgainstModel(model, rawTranscript) {
+    var target = model.scorableChars;
+    var recChars = [];
+    var recDisplay = (rawTranscript || "").trim();
+    var recNfkc = normalizeChar(recDisplay);
+    for (var i = 0; i < recNfkc.length; i++) {
+      if (!PUNCT_OR_SPACE_RE.test(recNfkc[i])) {
+        recChars.push(recNfkc[i]);
+      }
+    }
+
+    var N = target.length;
+    var M = recChars.length;
+    var matchedTarget = new Array(N);
+    for (var t = 0; t < N; t++) matchedTarget[t] = false;
+
+    if (N === 0 || M === 0) {
+      return {
+        score: 0,
+        matchedTarget: matchedTarget,
+        recDisplay: recDisplay
+      };
+    }
+
+    // Standard LCS DP
+    var cols = M + 1;
+    var dp = new Int32Array((N + 1) * cols);
+    for (var r = 1; r <= N; r++) {
+      var rowOff = r * cols;
+      var prevOff = (r - 1) * cols;
+      var chT = target[r - 1];
+      for (var c = 1; c <= M; c++) {
+        if (chT === recChars[c - 1]) {
+          dp[rowOff + c] = dp[prevOff + (c - 1)] + 1;
+        } else {
+          var up = dp[prevOff + c];
+          var left = dp[rowOff + (c - 1)];
+          dp[rowOff + c] = up >= left ? up : left;
+        }
+      }
+    }
+
+    // Backtrack
+    var targetToRec = new Array(N);
+    for (var z = 0; z < N; z++) targetToRec[z] = -1;
+    var matchedRec = new Array(M);
+    for (var y = 0; y < M; y++) matchedRec[y] = false;
+
+    var ti = N;
+    var rj = M;
+    while (ti > 0 && rj > 0) {
+      if (target[ti - 1] === recChars[rj - 1]) {
+        matchedTarget[ti - 1] = true;
+        matchedRec[rj - 1] = true;
+        targetToRec[ti - 1] = rj - 1;
+        ti -= 1;
+        rj -= 1;
+      } else if (dp[(ti - 1) * cols + rj] >= dp[ti * cols + (rj - 1)]) {
+        ti -= 1;
+      } else {
+        rj -= 1;
+      }
+    }
+
+    // Ruby reading fallback for kanji transcribed as kana by Web Speech API
+    var recHira = toHiragana(recChars.join(""));
+    for (var s = 0; s < model.rubySpans.length; s++) {
+      var span = model.rubySpans[s];
+      var allMatched = true;
+      for (var p = span.start; p < span.end; p++) {
+        if (!matchedTarget[p]) {
+          allMatched = false;
+          break;
+        }
+      }
+      if (allMatched) continue;
+
+      var leftRec = 0;
+      for (var l = span.start - 1; l >= 0; l--) {
+        if (targetToRec[l] !== -1) {
+          leftRec = targetToRec[l] + 1;
+          break;
+        }
+      }
+      var rightRec = M;
+      for (var q = span.end; q < N; q++) {
+        if (targetToRec[q] !== -1) {
+          rightRec = targetToRec[q];
+          break;
+        }
+      }
+      var lo = Math.max(0, leftRec - 4);
+      var hi = Math.min(M, Math.max(leftRec, rightRec) + 4);
+      var unusedIndices = [];
+      var unusedChars = [];
+      for (var u = lo; u < hi; u++) {
+        if (!matchedRec[u]) {
+          unusedIndices.push(u);
+          unusedChars.push(recHira[u]);
+        }
+      }
+      var pos = unusedChars.join("").indexOf(span.rtHira);
+      if (pos !== -1) {
+        for (var fill = span.start; fill < span.end; fill++) {
+          matchedTarget[fill] = true;
+        }
+        for (var used = 0; used < span.rtHira.length; used++) {
+          matchedRec[unusedIndices[pos + used]] = true;
+        }
+      }
+    }
+
+    var matchedCount = 0;
+    for (var idx = 0; idx < N; idx++) {
+      if (matchedTarget[idx]) matchedCount += 1;
+    }
+    var score = Math.round((matchedCount / N) * 100);
+    return {
+      score: score,
+      matchedTarget: matchedTarget,
+      recDisplay: recDisplay
+    };
+  }
+
+  function renderHighlightedReference(model, matchedTarget) {
+    var htmlParts = [];
+    var inMiss = false;
+
+    function closeMiss() {
+      if (inMiss) {
+        htmlParts.push("</mark>");
+        inMiss = false;
+      }
+    }
+
+    for (var i = 0; i < model.displayChars.length; i++) {
+      var item = model.displayChars[i];
+      if (item.normIdx === -1) {
+        closeMiss();
+        htmlParts.push(item.ch === "\n" ? "<br>" : escapeHtml(item.ch));
+      } else {
+        var isMatched = true;
+        var len = item.normLen || 1;
+        for (var k = 0; k < len; k++) {
+          if (!matchedTarget[item.normIdx + k]) {
+            isMatched = false;
+            break;
+          }
+        }
+        if (!isMatched) {
+          if (!inMiss) {
+            htmlParts.push('<mark class="miss-mark">');
+            inMiss = true;
+          }
+          htmlParts.push(escapeHtml(item.ch));
+        } else {
+          closeMiss();
+          htmlParts.push(escapeHtml(item.ch));
+        }
+      }
+    }
+    closeMiss();
+    return htmlParts.join("");
+  }
+
+  function renderScoreListening(cardEl, scopeLabel, interimText) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var panel = cardEl.querySelector('[data-role="score-panel"]');
+    if (!panel) return;
+    panel.innerHTML =
+      '<div class="score-head">' +
+      '<span class="score-badge mid">🎙️ 正在识别日语发音…</span>' +
+      '<span class="score-scope">' + escapeHtml(scopeLabel) + "</span>" +
+      "</div>" +
+      '<div class="score-box">' +
+      '<div class="score-box-title">实时识别</div>' +
+      '<div>' + (interimText ? escapeHtml(interimText) : '<span class="muted">请开始朗读日语内容…</span>') + "</div>" +
+      "</div>" +
+      '<div style="margin-top:8px;">' +
+      '<button type="button" class="inline-btn primary" data-action="toggle-score" data-card-id="' + escapeHtml(cardId) + '">⏹ 完成并打分</button>' +
+      "</div>";
+    panel.hidden = false;
+  }
+
+  function renderScoreResult(cardEl, scopeLabel, canToggleScope, model, result) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+    var panel = cardEl.querySelector('[data-role="score-panel"]');
+    if (!panel) return;
+
+    var tierClass = result.score >= 85 ? "good" : (result.score >= 60 ? "mid" : "low");
+    var tierTip = result.score >= 85 ? "发音准确度很高！" : (result.score >= 60 ? "整体不错，可重点重读标红漏读片段" : "建议先开「0.75x慢速」+「单句循环」跟读后再测");
+    var refHtml = renderHighlightedReference(model, result.matchedTarget);
+    var scopeToggleBtn = canToggleScope
+      ? '<button type="button" class="inline-btn" data-action="toggle-score-scope" data-card-id="' + escapeHtml(cardId) + '">' +
+        (st.scoreWholeReport ? "改测当前句 🎙️" : "改测整段汇报 🎙️") +
+        "</button>"
+      : "";
+
+    panel.innerHTML =
+      '<div class="score-head">' +
+      '<span class="score-badge ' + tierClass + '">🎯 匹配度 ' + result.score + "% · " + tierTip + "</span>" +
+      '<span class="score-scope">' + escapeHtml(scopeLabel) + "</span>" +
+      "</div>" +
+      '<div class="score-box">' +
+      '<div class="score-box-title">标准文本对照（标红为漏读 / 未匹配片段）</div>' +
+      "<div>" + refHtml + "</div>" +
+      "</div>" +
+      '<div class="score-box">' +
+      '<div class="score-box-title">语音识别结果</div>' +
+      "<div>" + (result.recDisplay ? escapeHtml(result.recDisplay) : '<span class="muted">（未识别到日语语音）</span>') + "</div>" +
+      "</div>" +
+      '<div class="rec-row" style="margin-top:8px;">' +
+      '<button type="button" class="inline-btn primary" data-action="toggle-score" data-card-id="' + escapeHtml(cardId) + '">🎯 再测一次</button>' +
+      scopeToggleBtn +
+      "</div>";
+    panel.hidden = false;
+  }
+
+  async function toggleScoring(cardEl) {
+    var cardId = cardEl.getAttribute("data-card-id");
+    var st = getCardState(cardId);
+
+    if (st.isScoring) {
+      if (st.recognition) {
+        try {
+          st.recognition.stop();
+        } catch (e) {
+          stopActiveRecognition();
+        }
+      } else {
+        stopActiveRecognition();
+      }
+      return;
+    }
+
+    clearNotice(cardEl);
+    if (!checkSecureMicEnvironment(cardEl)) return;
+
+    var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      showNotice(cardEl, "当前浏览器不支持 SpeechRecognition 语音打分（iOS 请确认在系统键盘启用听写，或使用左侧「录音/回放」自行听音对比）。");
+      return;
+    }
+
+    // Prevent WebKit audio session deadlock
+    stopTTS();
+    stopAudioPlayback();
+    stopActiveRecording();
+    stopActiveRecognition();
+    await sleep(AUDIO_RELEASE_MS);
+
+    var sents = getSentenceEls(cardEl);
+    var useSingleSent = st.activeSentIdx >= 0 && st.activeSentIdx < sents.length && !st.scoreWholeReport;
+    var targetEls = useSingleSent ? [sents[st.activeSentIdx]] : sents;
+    var scopeLabel = useSingleSent ? ("评测范围：第 " + (st.activeSentIdx + 1) + " 句") : "评测范围：整段汇报";
+    var canToggleScope = st.activeSentIdx >= 0 && sents.length > 1;
+    var model = buildTargetModel(targetEls);
+
+    var recognition;
+    try {
+      recognition = new SpeechRecognition();
+    } catch (e) {
+      showNotice(cardEl, "无法初始化日语语音识别，请稍后重试。", "toggle-score");
+      return;
+    }
+
+    recognition.lang = "ja-JP";
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 3;
+    recognition.continuous = false;
+
+    st.recognition = recognition;
+    st.isScoring = true;
+    appState.activeScoreCardId = cardId;
+    updateCardToolbarUI(cardEl);
+    renderScoreListening(cardEl, scopeLabel, "");
+
+    var bestFinalAlternatives = [];
+    var latestInterim = "";
+    var hadError = false;
+
+    recognition.onresult = function (ev) {
+      var finals = [];
+      var interim = "";
+      for (var i = 0; i < ev.results.length; i++) {
+        var res = ev.results[i];
+        if (res.isFinal) {
+          var alts = [];
+          for (var a = 0; a < res.length; a++) {
+            alts.push(res[a].transcript || "");
+          }
+          finals.push(alts);
+        } else if (res[0]) {
+          interim += res[0].transcript || "";
+        }
+      }
+      if (finals.length) {
+        bestFinalAlternatives = finals;
+      }
+      latestInterim = interim;
+      var previewParts = [];
+      for (var p = 0; p < bestFinalAlternatives.length; p++) {
+        previewParts.push(bestFinalAlternatives[p][0] || "");
+      }
+      renderScoreListening(cardEl, scopeLabel, previewParts.join("") + latestInterim);
+    };
+
+    recognition.onerror = function (ev) {
+      hadError = true;
+      var code = ev && ev.error ? ev.error : "";
+      var msg = "语音识别出错，请重试。";
+      if (code === "no-speech") {
+        msg = "未检测到清晰语音，请靠近麦克风后再试一次。";
+      } else if (code === "not-allowed" || code === "service-not-allowed") {
+        msg = "麦克风或听写权限被拒绝，请在 Safari / 系统设置中允许后重试。";
+      } else if (code === "audio-capture") {
+        msg = "音频采集受阻（可能会话刚刚切换），请点击重试。";
+      } else if (code === "network") {
+        msg = "语音识别服务连接失败，请检查网络后重试。";
+      } else if (code === "aborted") {
+        msg = "";
+      }
+      st.isScoring = false;
+      if (appState.activeScoreCardId === cardId) appState.activeScoreCardId = null;
+      updateCardToolbarUI(cardEl);
+      if (msg) showNotice(cardEl, msg, "toggle-score");
+    };
+
+    recognition.onend = function () {
+      st.isScoring = false;
+      if (appState.activeScoreCardId === cardId) appState.activeScoreCardId = null;
+      st.recognition = null;
+      updateCardToolbarUI(cardEl);
+
+      if (hadError && !bestFinalAlternatives.length && !latestInterim) {
+        var panel = cardEl.querySelector('[data-role="score-panel"]');
+        if (panel) panel.hidden = true;
+        return;
+      }
+
+      // Combine best candidates across alternatives per final segment, or fall back to interim
+      var candidateTranscripts = [""];
+      if (bestFinalAlternatives.length > 0) {
+        for (var seg = 0; seg < bestFinalAlternatives.length; seg++) {
+          var alts = bestFinalAlternatives[seg];
+          var nextCandidates = [];
+          for (var baseIdx = 0; baseIdx < candidateTranscripts.length; baseIdx++) {
+            for (var altIdx = 0; altIdx < alts.length; altIdx++) {
+              if (nextCandidates.length < 9) {
+                nextCandidates.push(candidateTranscripts[baseIdx] + alts[altIdx]);
+              }
+            }
+          }
+          candidateTranscripts = nextCandidates;
+        }
+      } else if (latestInterim) {
+        candidateTranscripts = [latestInterim];
+      }
+
+      var bestResult = scoreTranscriptAgainstModel(model, candidateTranscripts[0] || "");
+      for (var c = 1; c < candidateTranscripts.length; c++) {
+        var candidateRes = scoreTranscriptAgainstModel(model, candidateTranscripts[c]);
+        if (candidateRes.score > bestResult.score) {
+          bestResult = candidateRes;
+        }
+      }
+
+      renderScoreResult(cardEl, scopeLabel, canToggleScope, model, bestResult);
+    };
+
+    try {
+      recognition.start();
+    } catch (eStart) {
+      st.isScoring = false;
+      appState.activeScoreCardId = null;
+      updateCardToolbarUI(cardEl);
+      showNotice(cardEl, "无法启动语音识别（请检查麦克风与听写设置后重试）。", "toggle-score");
+    }
+  }
+
+  function applyTopicFilter(topicId) {
+    appState.activeTopic = topicId;
+    var chips = document.querySelectorAll(".topic-chip");
+    for (var i = 0; i < chips.length; i++) {
+      var isMatch = chips[i].getAttribute("data-topic-id") === topicId;
+      chips[i].classList.toggle("is-active", isMatch);
+      chips[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
+    }
+
+    var cards = document.querySelectorAll(".card");
+    var visibleCount = 0;
+    for (var j = 0; j < cards.length; j++) {
+      var card = cards[j];
+      var match = topicId === "all" || card.getAttribute("data-topic-id") === topicId;
+      card.hidden = !match;
+      if (match) {
+        visibleCount += 1;
+      } else if (appState.ttsCardId === card.getAttribute("data-card-id")) {
+        stopTTS();
+      }
+    }
+
+    var countEl = document.getElementById("visible-count");
+    if (countEl) {
+      countEl.textContent = String(visibleCount);
+    }
+  }
+
+  function updateCardFuriganaBtn(cardEl) {
+    var btn = cardEl.querySelector('[data-action="toggle-card-furigana"]');
+    if (!btn) return;
+    var isHidden = cardEl.classList.contains("hide-furigana") ||
+      (appState.globalHideFurigana && !cardEl.classList.contains("force-show-furigana"));
+    btn.classList.toggle("is-hidden-mode", isHidden);
+    btn.setAttribute("aria-pressed", isHidden ? "true" : "false");
+    btn.textContent = isHidden ? "假名：关" : "假名：开";
+  }
+
+  function toggleGlobalFurigana() {
+    appState.globalHideFurigana = !appState.globalHideFurigana;
+    document.body.classList.toggle("global-hide-furigana", appState.globalHideFurigana);
+
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.remove("hide-furigana");
+      cards[i].classList.remove("force-show-furigana");
+      updateCardFuriganaBtn(cards[i]);
+    }
+
+    var gBtn = document.getElementById("global-furigana-btn");
+    if (gBtn) {
+      gBtn.classList.toggle("is-hidden-mode", appState.globalHideFurigana);
+      gBtn.setAttribute("aria-pressed", appState.globalHideFurigana ? "true" : "false");
+      gBtn.textContent = appState.globalHideFurigana ? "👁️ 显示全部假名" : "🙈 隐藏假名盲读";
+    }
+  }
+
+  function toggleCardFurigana(cardEl) {
+    var currentlyHidden = cardEl.classList.contains("hide-furigana") ||
+      (appState.globalHideFurigana && !cardEl.classList.contains("force-show-furigana"));
+
+    if (appState.globalHideFurigana) {
+      if (currentlyHidden) {
+        cardEl.classList.add("force-show-furigana");
+        cardEl.classList.remove("hide-furigana");
+      } else {
+        cardEl.classList.remove("force-show-furigana");
+      }
+    } else {
+      cardEl.classList.toggle("hide-furigana", !currentlyHidden);
+    }
+    updateCardFuriganaBtn(cardEl);
+  }
+
+  // Event delegation
+  document.addEventListener("click", function (ev) {
+    var target = ev.target;
+
+    var globalBtn = target.closest ? target.closest("#global-furigana-btn") : null;
+    if (globalBtn) {
+      toggleGlobalFurigana();
+      return;
+    }
+
+    var chip = target.closest ? target.closest(".topic-chip") : null;
+    if (chip) {
+      applyTopicFilter(chip.getAttribute("data-topic-id") || "all");
+      return;
+    }
+
+    var sentEl = target.closest ? target.closest(".sentence") : null;
+    if (sentEl) {
+      var sCardId = sentEl.getAttribute("data-card-id");
+      var sIdx = parseInt(sentEl.getAttribute("data-sent-idx") || "0", 10);
+      var sCardEl = getCardEl(sCardId);
+      if (sCardEl) {
+        var sst = getCardState(sCardId);
+        playSentenceSequence(sCardEl, sIdx, sst.loop ? "loop" : "single");
+      }
+      return;
+    }
+
+    var actionBtn = target.closest ? target.closest("[data-action]") : null;
+    if (!actionBtn) return;
+
+    var action = actionBtn.getAttribute("data-action");
+    var cardId = actionBtn.getAttribute("data-card-id");
+    var cardEl = cardId ? getCardEl(cardId) : null;
+    if (!cardEl) return;
+
+    var st = getCardState(cardId);
+
+    if (action === "toggle-card-furigana") {
+      toggleCardFurigana(cardEl);
+    } else if (action === "play-full") {
+      var isThisPlaying = appState.ttsCardId === cardId && (appState.ttsMode === "full" || appState.ttsMode === "single" || appState.ttsMode === "loop");
+      if (isThisPlaying) {
+        stopTTS();
+      } else {
+        playSentenceSequence(cardEl, 0, "full");
+      }
+    } else if (action === "toggle-slow") {
+      st.slow = !st.slow;
+      updateCardToolbarUI(cardEl);
+    } else if (action === "toggle-loop") {
+      st.loop = !st.loop;
+      if (st.loop) {
+        var idx = st.activeSentIdx >= 0 ? st.activeSentIdx : 0;
+        playSentenceSequence(cardEl, idx, "loop");
+      } else {
+        if (appState.ttsCardId === cardId && appState.ttsMode === "loop") {
+          stopTTS();
+        } else {
+          updateCardToolbarUI(cardEl);
+        }
+      }
+    } else if (action === "toggle-record") {
+      toggleRecording(cardEl);
+    } else if (action === "play-rec") {
+      playRecordedAudio(cardEl);
+    } else if (action === "play-compare-orig") {
+      if (st.activeSentIdx >= 0) {
+        playSentenceSequence(cardEl, st.activeSentIdx, st.loop ? "loop" : "single");
+      } else {
+        playSentenceSequence(cardEl, 0, "full");
+      }
+    } else if (action === "toggle-score") {
+      toggleScoring(cardEl);
+    } else if (action === "toggle-score-scope") {
+      st.scoreWholeReport = !st.scoreWholeReport;
+      toggleScoring(cardEl);
+    } else if (action === "toggle-drawer") {
+      var drawer = cardEl.querySelector('[data-role="drawer-panel"]');
+      if (drawer) {
+        var nextOpen = drawer.hidden;
+        drawer.hidden = !nextOpen;
+        actionBtn.classList.toggle("is-active", nextOpen);
+        actionBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+      }
+    } else if (action === "speak-phrase") {
+      var jpEl = actionBtn.querySelector(".kp-jp");
+      if (jpEl) {
+        playPhraseText(cardEl, extractPlainFromElement(jpEl));
+      }
+    } else if (action === "dismiss-notice") {
+      clearNotice(cardEl);
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    var sentEl = ev.target && ev.target.closest ? ev.target.closest(".sentence") : null;
+    if (!sentEl) return;
+    ev.preventDefault();
+    sentEl.click();
+  });
+
+  window.addEventListener("pagehide", function () {
+    stopTTS();
+    stopAudioPlayback();
+    stopActiveRecording();
+    stopActiveRecognition();
+  });
+})();
+  </script>
+</body>
+</html>
