@@ -174,8 +174,8 @@ button, input, textarea {
 
 .primary-mode-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
   margin-top: 10px;
   padding: 4px;
   background: var(--surface);
@@ -187,15 +187,16 @@ button, input, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 7px 10px;
+  gap: 5px;
+  padding: 7px 6px;
   border: none;
   border-radius: 9px;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
@@ -436,8 +437,8 @@ rt {
   transition: opacity 0.14s ease;
 }
 
-body.global-hide-furigana .card:not(.force-show-furigana) rt,
-.card.hide-furigana rt,
+body.global-hide-furigana .practice-unit:not(.force-show-furigana) rt,
+.practice-unit.hide-furigana rt,
 body.global-hide-furigana .listening-ruby-scope rt {
   opacity: 0;
   visibility: hidden;
@@ -478,6 +479,9 @@ body.global-hide-furigana .listening-ruby-scope rt {
 @media (min-width: 620px) {
   .toolbar {
     grid-template-columns: repeat(6, 1fr);
+  }
+  .toolbar.toolbar-5col {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 
@@ -1417,6 +1421,383 @@ body.global-hide-furigana .listening-ruby-scope rt {
   color: var(--ink-muted);
   line-height: 1.5;
 }
+
+/* --- Grammar Review View (v2.3) --- */
+.grammar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grammar-controls-card {
+  padding: 13px 14px;
+}
+
+.grammar-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.grammar-search-box {
+  flex: 1;
+  min-width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+}
+
+.grammar-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.grammar-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.grammar-entry-bar {
+  padding-top: 9px;
+}
+
+.grammar-entries-host {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grammar-entry-head {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.grammar-entry-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.grammar-headword {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.grammar-kana {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.grammar-sense-block + .grammar-sense-block {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.grammar-sense-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.grammar-sense-pattern {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.grammar-sense-meaning {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.grammar-conn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.grammar-conn-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.grammar-conn-pill {
+  font-size: 0.77rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.grammar-explanation {
+  margin: 0 0 10px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.grammar-examples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grammar-ex-item {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.grammar-ex-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.grammar-ex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.grammar-ex-zh {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.grammar-ex-jp-wrap {
+  position: relative;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+}
+
+.grammar-ex-jp-body {
+  font-size: 1.16rem;
+  padding: 2px 0;
+}
+
+.grammar-recall-mask {
+  display: none;
+}
+
+.recall-reveal-btn {
+  display: none;
+}
+
+body.grammar-recall-mode .recall-reveal-btn {
+  display: inline-flex;
+}
+
+body.grammar-recall-mode .grammar-ex-item:not(.is-revealed) .grammar-ex-jp-body {
+  filter: blur(8px);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+body.grammar-recall-mode .grammar-ex-item:not(.is-revealed) .grammar-recall-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: var(--accent-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mastery-btn.is-weak {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.mastery-btn.is-mastered {
+  background: var(--good-soft);
+  border-color: var(--good);
+  color: #065f46;
+}
+
+/* --- Wakatta Listening Enhancements (v2.3) --- */
+.lost-mark-big-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.lost-mark-big-btn:active {
+  transform: scale(0.985);
+}
+
+.lost-marks-section {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.lost-marks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.lost-marks-list, .saved-clips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lost-mark-item, .saved-clip-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.lost-mark-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.feed-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 600px) {
+  .feed-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.feed-card-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  cursor: pointer;
+}
+
+.feed-card-item.is-active {
+  background: var(--surface-tint);
+  border-color: var(--accent);
+}
+
+.feed-card-main {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.feed-card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.feed-card-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jlpt-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.feed-card-desc {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
   </style>
 </head>
 <body>
@@ -1424,8 +1805,9 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="topbar-inner">
       <div class="header-row">
         <div>
-          <h1 class="brand-title">日文商务汇报 · 口语与精听台</h1>
+          <h1 class="brand-title">日文商务汇报 · 语法与精听台</h1>
           <div id="speaking-brand-meta" class="brand-meta">共 <span id="visible-count">22</span> / <span id="total-count">22</span> 篇 · 更新于 2026-12-03 · v2.0</div>
+          <div id="grammar-brand-meta" class="brand-meta" hidden>语法例句复习 · 共 1 个词条 / 12 条例句</div>
           <div id="listening-brand-meta" class="brand-meta" hidden>每日精听 · 播客 RSS / 本地离线 / AI 听力私教</div>
         </div>
         <div class="header-actions">
@@ -1442,6 +1824,9 @@ body.global-hide-furigana .listening-ruby-scope rt {
         <button type="button" class="primary-mode-tab is-active" data-app-mode="speaking" aria-pressed="true">
           <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>口语汇报</span>
         </button>
+        <button type="button" class="primary-mode-tab" data-app-mode="grammar" aria-pressed="false">
+          <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>语法例句</span>
+        </button>
         <button type="button" class="primary-mode-tab" data-app-mode="listening" aria-pressed="false">
           <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>每日精听</span>
         </button>
@@ -1456,7 +1841,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
   <main class="main-wrap">
     <div id="speaking-view">
       <section class="cards-stack" id="cards-stack" aria-label="口语练习卡片列表">
-        <article class="card" data-card-id="1-1" data-topic-id="01">
+        <article class="card practice-unit" data-card-id="1-1" data-topic-id="01">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1510,7 +1895,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，现在方便打扰一下吗？关于东和建机抽检的事，我抓紧向您做个初步汇报。刚才佐藤课长在商务聊天工具上发来一条快讯，但正式邮件和通知书等详细文件目前还没有收到。我已经先把这个现状同步给总部研发部的高桥先生及相关部门了。等对方正式邮件一到，我马上整理好内容再来向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-1" aria-label="朗读表达"><span class="kp-jp"><ruby>取<rt>と</rt></ruby>り<ruby>急<rt>いそ</rt></ruby>ぎご<ruby>報告<rt>ほうこく</rt></ruby>があります</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">有件事先抓紧向您汇报</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-1" aria-label="朗读表达"><span class="kp-jp"><ruby>現時点<rt>げんじてん</rt></ruby>ではまだ<ruby>届<rt>とど</rt></ruby>いておりません</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">截至目前还没有收到</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-1" aria-label="朗读表达"><span class="kp-jp"><ruby>届<rt>とど</rt></ruby>き<ruby>次第<rt>しだい</rt></ruby>、<ruby>改<rt>あらた</rt></ruby>めてご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">一到货/一收到，我再正式向您汇报</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="1-2" data-topic-id="01">
+<article class="card practice-unit" data-card-id="1-2" data-topic-id="01">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1564,7 +1949,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长辛苦了，向您汇报一下试验资料的提交进度。刚才我已经从总部研发部的高桥先生那里拿到所需技术资料并确认过了。接下来会安排通过中央技术公司的渡边先生转交环境检测中心。提交完成后，连同对方的签收情况我再向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-2" aria-label="朗读表达"><span class="kp-jp"><ruby>内容<rt>ないよう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>いたしました</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">已经确认过内容了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-2" aria-label="朗读表达"><span class="kp-jp"><ruby>段取<rt>だんど</rt></ruby>りになっております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">已经按此流程安排推进</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-2" aria-label="朗读表达"><span class="kp-jp"><ruby>提出<rt>ていしゅつ</rt></ruby>が<ruby>完了<rt>かんりょう</rt></ruby>いたしましたらご<ruby>連絡<rt>れんらく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">提交完成后我会再联系汇报</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="1-3" data-topic-id="01">
+<article class="card practice-unit" data-card-id="1-3" data-topic-id="01">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1618,7 +2003,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，忙中打扰实在抱歉，有一件紧急情况向您汇报。刚才接到东和建机佐藤课长的联系，说环境监督局通知本次抽检被判定为不合格。据口头说明，原因是环境检测中心在模拟拆除发动机单体 DPF 载体的状态下跑了 8 个 NRTC 循环，但故障码 E-4102 仍未触发。当局要求先在公司内部研判，如有异议可提出申诉。由于正式报告目前还没收到、具体试验条件也不清楚，一收到报告我马上翻译并向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-3" aria-label="朗读表达"><span class="kp-jp"><ruby>緊急<rt>きんきゅう</rt></ruby>のご<ruby>報告<rt>ほうこく</rt></ruby>があります</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">有一件紧急情况需要向您汇报</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-3" aria-label="朗读表达"><span class="kp-jp"><ruby>異議<rt>いぎ</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>立<rt>た</rt></ruby>てをするよう<ruby>指示<rt>しじ</rt></ruby>が<ruby>出<rt>で</rt></ruby>ている</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">已下达指示可提出异议申诉</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-3" aria-label="朗读表达"><span class="kp-jp"><ruby>受領<rt>じゅりょう</rt></ruby><ruby>次第<rt>しだい</rt></ruby>すぐに<ruby>翻訳<rt>ほんやく</rt></ruby>してご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">一收到就立刻翻译并向您汇报</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="1-4" data-topic-id="01">
+<article class="card practice-unit" data-card-id="1-4" data-topic-id="01">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1672,7 +2057,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，关于昨天的不合格判定向您汇报后续进展。我已经从东和建机拿到了报告的结果页，翻译成日文后发送给了总部研发部的高桥先生。我们这边也觉得在试验期间完全未收到通知的情况下发动机单体就判了不合作实在令人意外，在这点上已与高桥先生达成一致。另外，详细试验数据目前正通过东和建机向环境监督局申请提供，一有回复我马上向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-4" aria-label="朗读表达"><span class="kp-jp"><ruby>続報<rt>ぞくほう</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">向您汇报后续进展</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-4" aria-label="朗读表达"><span class="kp-jp"><ruby>認識<rt>にんしき</rt></ruby>を<ruby>一致<rt>いっち</rt></ruby>させております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">双方对此认知一致</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="1-4" aria-label="朗读表达"><span class="kp-jp"><ruby>提供<rt>ていきょう</rt></ruby>を<ruby>要請中<rt>ようせいちゅう</rt></ruby>です</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">正在申请对方提供</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="2-1" data-topic-id="02">
+<article class="card practice-unit" data-card-id="2-1" data-topic-id="02">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1726,7 +2111,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，有一件事需要向您做个事后报备并请您确认。东和建机急着催我们提供台架试验需准备的零件清单，因为距离下月 10 日发货实在没多少时间了，我已先拟好清单回复了对方。其中进气配管等由东和建机负责，机油与冷却液由检测中心负责，线束和后处理支架等由中央技术公司负责。稳妥起见我也请高桥先生复核有没有遗漏，如果后续有需要修改的地方，我直接重发给对方可以吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-1" aria-label="朗读表达"><span class="kp-jp"><ruby>事後<rt>じご</rt></ruby><ruby>報告<rt>ほうこく</rt></ruby>とご<ruby>確認<rt>かくにん</rt></ruby>のお<ruby>願<rt>ねが</rt></ruby>い</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">事后报备与确认请求</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-1" aria-label="朗读表达"><span class="kp-jp"><ruby>抜<rt>ぬ</rt></ruby>け<ruby>漏<rt>も</rt></ruby>れがないか<ruby>確認<rt>かくにん</rt></ruby>を<ruby>依頼<rt>いらい</rt></ruby>しております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">已请对方核对是否有遗漏</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-1" aria-label="朗读表达"><span class="kp-jp"><ruby>修正<rt>しゅうせい</rt></ruby>が<ruby>出<rt>で</rt></ruby>ましたらすぐ<ruby>再送<rt>さいそう</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">若有修改我可以立刻重发吗</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="2-2" data-topic-id="02">
+<article class="card practice-unit" data-card-id="2-2" data-topic-id="02">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1780,7 +2165,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，关于事前提交的资料想跟您请示一下。开发部小林先生发来的消息我已经转达给东和建机了。我想确认的是，两年前 MK-500 型被抽检时，我们曾把高桥先生提供的零点学习说明书翻译后提交给检测中心。听说这次东和建机也打算沿用上次的模板只替换型号来准备，那我们明和精机这边是否也需要提前备好同类说明书？我可以向总部研发部确认一下吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-2" aria-label="朗读表达"><span class="kp-jp"><ruby>提出<rt>ていしゅつ</rt></ruby>した<ruby>実績<rt>じっせき</rt></ruby>がございます</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">过去有过提交的先例</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-2" aria-label="朗读表达"><span class="kp-jp"><ruby>前回<rt>ぜんかい</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>をベースに<ruby>差<rt>さ</rt></ruby>し<ruby>替<rt>か</rt></ruby>えて</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">以上次的资料为蓝本进行替换</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-2" aria-label="朗读表达"><span class="kp-jp"><ruby>事前<rt>じぜん</rt></ruby>に<ruby>用意<rt>ようい</rt></ruby>しておくべきか<ruby>確認<rt>かくにん</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">我可以去确认一下是否需要预先准备好吗</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="2-3" data-topic-id="02">
+<article class="card practice-unit" data-card-id="2-3" data-topic-id="02">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1834,7 +2219,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，数据获取一事有新进展了，向您汇报一下。经过东和建机与环境监督局协商，这次台架试验的数据已经获准由我方直接联系环境检测中心调取了。另外监督局要求应对方案一明确也要同步给东和建机。因此，我想立刻找总部研发部的高桥先生确认两点：一是除了数据种类外是否一并索取照片和详细条件；二是对接窗口是否照旧拜托中央技术公司的伊藤先生。请您批准。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-3" aria-label="朗读表达"><span class="kp-jp"><ruby>進展<rt>しんてん</rt></ruby>がございましたのでご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">因为有了新进展特此向您汇报</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-3" aria-label="朗读表达"><span class="kp-jp"><ruby>直接<rt>ちょくせつ</rt></ruby><ruby>連絡<rt>れんらく</rt></ruby>して<ruby>入手<rt>にゅうしゅ</rt></ruby>できることになりました</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">已经获准可直接联系并获取</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="2-3" aria-label="朗读表达"><span class="kp-jp">この<ruby>二点<rt>にてん</rt></ruby>を<ruby>至急<rt>しきゅう</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">这两点我可以加急去确认吗</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="3-1" data-topic-id="03">
+<article class="card practice-unit" data-card-id="3-1" data-topic-id="03">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1888,7 +2273,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，东和建机那边发来抽检的正式通知了，向您汇报一下。本次抽检对象是 MK-300 型整机 1 台和发动机单体 1 台，要求下月 10 日前寄往环境检测中心。同时对方还要求提供故障清单、性能曲线等 5 项技术资料，当局的通知书也正在调取中。费用概算方面，技术支援费 50 万日元、管理费 8％，磨合试验费按实际时间结算。因为这次抽检以东和建机为主体，我认为磨合费等由对方承担比较合理，按这个方针去回复他们可以吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-1" aria-label="朗读表达"><span class="kp-jp"><ruby>費用<rt>ひよう</rt></ruby>の<ruby>概算<rt>がいさん</rt></ruby>は<ruby>以下<rt>いか</rt></ruby>の<ruby>通<rt>とお</rt></ruby>りです</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">费用概算如下所示</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-1" aria-label="朗读表达"><span class="kp-jp"><ruby>先方<rt>せんぽう</rt></ruby>にご<ruby>負担<rt>ふたん</rt></ruby>いただくのが<ruby>妥当<rt>だとう</rt></ruby>と<ruby>考<rt>かんが</rt></ruby>えております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">我认为由对方承担比较合理</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-1" aria-label="朗读表达"><span class="kp-jp">この<ruby>方針<rt>ほうしん</rt></ruby>で<ruby>回答<rt>かいとう</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">按这个方针回复可以吗</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="3-2" data-topic-id="03">
+<article class="card practice-unit" data-card-id="3-2" data-topic-id="03">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1942,7 +2327,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，关于业务手配书和资料里的差异想跟您商量一下。高桥先生虽然发来手配书了，但上面只列了技术支援费和我们公司的管理费，没包含磨合试验费，需要确认是按实报实销结算还是另外和东和建机谈判。另外，共享文件夹里的资料把磨合时间写成了 150 小时，和我之前听伊藤先生说的 40 小时有出入。我想今天跟高桥先生开个线上会议确认这两个问题，以及能否先把现版资料发给客户，您看可以吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-2" aria-label="朗读表达"><span class="kp-jp"><ruby>実績<rt>じっせき</rt></ruby>ベースで<ruby>精算<rt>せいさん</rt></ruby>する</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">按实际发生额进行结算</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-2" aria-label="朗读表达"><span class="kp-jp"><ruby>以前<rt>いぜん</rt></ruby><ruby>伺<rt>うかが</rt></ruby>った<ruby>数字<rt>すうじ</rt></ruby>と<ruby>食<rt>く</rt></ruby>い<ruby>違<rt>ちが</rt></ruby>っております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">与之前听到的数字存在出入</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-2" aria-label="朗读表达"><span class="kp-jp">Web<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>調整<rt>ちょうせい</rt></ruby>してよろしいでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">我可以约线上会议对齐吗</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="3-3" data-topic-id="03">
+<article class="card practice-unit" data-card-id="3-3" data-topic-id="03">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -1996,7 +2381,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，关于试验日程有一个风险点向您汇报。之前伊藤先生分享的日程表，东和建机刚通知说目前还没有最终敲定。对方表示，只要试验费用到底是由东和建机内部承担还是由我方承担还没明确，他们就暂不开箱动发动机。另外他们还打算就这次抽检与环境监督局沟通，预计本周四前能出方向。等周四结果出来我马上向您汇报，不过在这之前，我们公司内部是不是也先研究一下费用分担预案比较好？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-3" aria-label="朗读表达"><span class="kp-jp"><ruby>懸念<rt>けねん</rt></ruby><ruby>事項<rt>じこう</rt></ruby>をご<ruby>報告<rt>ほうこく</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">向您汇报令人担忧的事项</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-3" aria-label="朗读表达"><span class="kp-jp">はっきりしない<ruby>限<rt>かぎ</rt></ruby>り<ruby>開梱<rt>かいこん</rt></ruby>は<ruby>行<rt>おこな</rt></ruby>わない</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">只要不明确就不进行开箱</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-3" aria-label="朗读表达"><span class="kp-jp"><ruby>方向性<rt>ほうこうせい</rt></ruby>が<ruby>出<rt>で</rt></ruby>る<ruby>見込<rt>みこ</rt></ruby>みです</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">预计会得出方向性结论</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="3-4" data-topic-id="03">
+<article class="card practice-unit" data-card-id="3-4" data-topic-id="03">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2050,7 +2435,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，关于磨合费用，东和建机发来了很强硬的回复，特来向您请示。对方的核心主张有四点：第一，现行环境基准第 204 号并未强制要求检前磨合；第二，既然我方不出钱，他们就按“不磨合”推进；第三，如果我方判断为了过检非磨合不可，那就是发动机本身的技术原因，理应由我方承担费用；最后还催我们抓紧答复到底要不要磨合。结合总部研发部的技术意见，我们该如何答复，还请您指示方针。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-4" aria-label="朗读表达"><span class="kp-jp"><ruby>強気<rt>つよき</rt></ruby>な<ruby>回答<rt>かいとう</rt></ruby>が<ruby>返<rt>かえ</rt></ruby>ってきました</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">对方发来了强硬的回复</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-4" aria-label="朗读表达"><span class="kp-jp"><ruby>義務付<rt>ぎむづ</rt></ruby>けられていないこと</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">并未被法规强制规定</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="3-4" aria-label="朗读表达"><span class="kp-jp">どのように<ruby>回答<rt>かいとう</rt></ruby>すべきかご<ruby>指示<rt>しじ</rt></ruby>をいただけますでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">该如何答复，能否请您指示方针</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="4-1" data-topic-id="04">
+<article class="card practice-unit" data-card-id="4-1" data-topic-id="04">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2104,7 +2489,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，刚才谢谢您的指正。关于联络窗口一事是我自己理解错了，实在非常抱歉。正如您确认的那样，确实应该由中央技术公司直接联系环境检测中心。另外向您汇报一个好消息，昨天把费用和日程发给东和建机后，对方回复说“全权交给明和精机，请按原定日程推进”，试验费用也朝着由客户和检测中心打包签约的方向走。还有，下周我出差期间会交接给田中先生跟进，请您放心。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-1" aria-label="朗读表达"><span class="kp-jp"><ruby>私<rt>わたし</rt></ruby>の<ruby>認識<rt>にんしき</rt></ruby>が<ruby>誤<rt>あやま</rt></ruby>っておりました</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">是我自己理解错了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-1" aria-label="朗读表达"><span class="kp-jp">スケジュール<ruby>通<rt>とお</rt></ruby>りに<ruby>進<rt>すす</rt></ruby>めてほしい</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">希望能按既定日程推进</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-1" aria-label="朗读表达"><span class="kp-jp"><ruby>出張中<rt>しゅっちょうちゅう</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎます</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">出差期间会交接给田中先生</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="4-2" data-topic-id="04">
+<article class="card practice-unit" data-card-id="4-2" data-topic-id="04">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2158,7 +2543,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，环境检测中心的整机 OBD 试验出了故障状况，向您汇报一下。压差传感器拔插头测试虽然过了，但在第二项试验中，检测中心瞒着东和建机提前拔掉两根橡胶管，高负荷连跑三次、每次两小时以上都没触发故障码 E-4102。电脑数据显示启动时间、2000 转、350℃、持续 20 秒等条件全满足却依然不报，目前已经暂先中断。本社建议的液压溢流保压操作也被对方以不符合实际工况为由拒绝了，现在东和建机要求开会讨论对策。但我刚好在出差途中没法参加，请问能否请铃木课长代为出席呢？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-2" aria-label="朗读表达"><span class="kp-jp"><ruby>内緒<rt>ないしょ</rt></ruby>でゴムホース<ruby>二本<rt>にほん</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いたまま</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">瞒着对方偷偷拔掉两根橡胶管</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-2" aria-label="朗读表达"><span class="kp-jp"><ruby>難色<rt>なんしょく</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>され、<ruby>一旦<rt>いったん</rt></ruby><ruby>中断<rt>ちゅうだん</rt></ruby>しています</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">对方表示抵触，目前已暂先中断</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-2" aria-label="朗读表达"><span class="kp-jp"><ruby>代理<rt>だいり</rt></ruby>で<ruby>参加<rt>さんか</rt></ruby>していただくことは<ruby>可能<rt>かのう</rt></ruby>でしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">能否请其代为出席</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="4-3" data-topic-id="04">
+<article class="card practice-unit" data-card-id="4-3" data-topic-id="04">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2212,7 +2597,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，现在方便吗？我刚跟东和建机核实了需要签字的文件进度，向您汇报一下。目前检测中心那边还没把文件寄到，但对方答应一收到就立刻发给我们。另外，为了商讨下一步对策，客户提出明天上午想召开“中部工厂、东和建机总部、明和精机”三方线上会议。会议链接会直接发给高桥先生，这么临时实在不好意思，明天上午能请课长也一并参加吗？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-3" aria-label="朗读表达"><span class="kp-jp"><ruby>届<rt>とど</rt></ruby>き<ruby>次第<rt>しだい</rt></ruby>すぐ<ruby>共有<rt>きょうゆう</rt></ruby>してもらえる<ruby>約束<rt>やくそく</rt></ruby></span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">已约定一到就立刻共享</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-3" aria-label="朗读表达"><span class="kp-jp"><ruby>三社<rt>さんしゃ</rt></ruby>でWeb<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きたいとの<ruby>要望<rt>ようぼう</rt></ruby></span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">提出希望召开三方线上会议</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="4-3" aria-label="朗读表达"><span class="kp-jp"><ruby>急<rt>きゅう</rt></ruby>で<ruby>恐縮<rt>きょうしゅく</rt></ruby>ですがご<ruby>参加<rt>さんか</rt></ruby>いただけますでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">这么临时实在抱歉，您能参加吗</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="5-1" data-topic-id="05">
+<article class="card practice-unit" data-card-id="5-1" data-topic-id="05">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2266,7 +2651,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，谢谢您抽空听我汇报。我向您说明一下今天提交的社内审批申请加盖社印的背景。因东和建机被环境监督局列为抽检对象，针对在环境检测中心实施的 MK-300 型（机号 MK-904821）排放试验，需要由我方提供技术支援。由于委托流程分“东和建机 → 明和精机 → 中央技术公司”两步走，为了委托中央技术公司代办现场手续及签署相关文件，特此申请在授权委托书上加盖社印，恳请您批准。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-1" aria-label="朗读表达"><span class="kp-jp"><ruby>社印<rt>しゃいん</rt></ruby><ruby>押印<rt>おういん</rt></ruby>についてご<ruby>説明<rt>せつめい</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">向您说明加盖社印的事由</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-1" aria-label="朗读表达"><span class="kp-jp"><ruby>二段階<rt>にだんかい</rt></ruby>になっております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">分成了两步委托流程</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-1" aria-label="朗读表达"><span class="kp-jp">ご<ruby>承認<rt>しょうにん</rt></ruby>のほどよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">恳请您予以审批</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="5-2" data-topic-id="05">
+<article class="card practice-unit" data-card-id="5-2" data-topic-id="05">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2320,7 +2705,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，有件事关社内审批用印的文件向您说明一下。目前在推进的东和建机中部工厂监管审核项目中，已确定由我方实施技术支援。作为支援工作的一环，现在需要向第三方环境检测中心提交一份加盖公司公章的正式书面文件。相关文件草案我已经附在审批流程里了，因为提交期限比较紧，今天之内能请您帮忙批核的话就太感谢了。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-2" aria-label="朗读表达"><span class="kp-jp"><ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>支援<rt>しえん</rt></ruby>を<ruby>実施<rt>じっし</rt></ruby>する<ruby>方針<rt>ほうしん</rt></ruby></span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">已定下实施技术支援的方针</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-2" aria-label="朗读表达"><span class="kp-jp"><ruby>社印<rt>しゃいん</rt></ruby>を<ruby>押<rt>お</rt></ruby>した<ruby>正式<rt>せいしき</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby></span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">加盖社印的正式书面文件</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-2" aria-label="朗读表达"><span class="kp-jp"><ruby>本日中<rt>ほんじつちゅう</rt></ruby>にご<ruby>決裁<rt>けっさい</rt></ruby>いただけますと<ruby>助<rt>たす</rt></ruby>かります</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">今天之内能批下来就帮大忙了</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="5-3" data-topic-id="05">
+<article class="card practice-unit" data-card-id="5-3" data-topic-id="05">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2374,7 +2759,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">山田部长，我想请您确认一下给东和建机佐藤课长的正式回复口径。多亏对方出面与环境监督局沟通协调，我们才得以直接获取试验数据。因此我打算在回函里先对对方的迅速协调表达诚挚谢意，并明确承诺“明和精机将迅速与环境检测中心进行技术对接拿取数据，待分析结果与应对方案一明确，立即向贵司汇报”。按这个口径回复您看没问题吧？</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-3" aria-label="朗读表达"><span class="kp-jp"><ruby>正式<rt>せいしき</rt></ruby><ruby>回答<rt>かいとう</rt></ruby><ruby>文面<rt>ぶんめん</rt></ruby>のご<ruby>確認<rt>かくにん</rt></ruby></span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">正式答复文本的确认</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-3" aria-label="朗读表达"><span class="kp-jp"><ruby>速<rt>すみ</rt></ruby>やかに<ruby>技術<rt>ぎじゅつ</rt></ruby><ruby>調整<rt>ちょうせい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">迅速开展技术对接协调</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="5-3" aria-label="朗读表达"><span class="kp-jp">お<ruby>返事<rt>へんじ</rt></ruby>して<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えないでしょうか</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">这样回复可以吗/无妨吗</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="6-1" data-topic-id="06">
+<article class="card practice-unit" data-card-id="6-1" data-topic-id="06">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2428,7 +2813,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，关于上周出差人员的餐费结算向您简单报备一下。上次聚餐时现场没有零钱，事后我通过商务聊天向高桥先生转了 1,000 日元找零，结果超过 24 小时未领取自动退回来了。所以刚才我重新转了一遍，并在备注栏里用不归责对方的礼貌语气写了“上次那笔退回来了所以重新发送”。报销流程上也没有任何问题，稳妥起见跟您同步一声。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-1" aria-label="朗读表达"><span class="kp-jp"><ruby>自動<rt>じどう</rt></ruby><ruby>返金<rt>へんきん</rt></ruby>されておりました</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">当时自动退回来了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-1" aria-label="朗读表达"><span class="kp-jp"><ruby>相手<rt>あいて</rt></ruby>を<ruby>責<rt>せ</rt></ruby>めない<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby></span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">不责怪对方的礼貌表达</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-1" aria-label="朗读表达"><span class="kp-jp"><ruby>念<rt>ねん</rt></ruby>のためご<ruby>共有<rt>きょうゆう</rt></ruby>いたします</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">稳妥起见向您同步一下</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="6-2" data-topic-id="06">
+<article class="card practice-unit" data-card-id="6-2" data-topic-id="06">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2482,7 +2867,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，跟您汇报一下刚才重新转账的后续。重新发完款项后，我也在工作群里专门给高桥先生留了一句提示。当时我客观地说明了超过 24 小时软件会自动退回的机制，并委婉地写了“请您方便的时候再点收”，避免让对方感到尴尬或觉得被催促。已经尽量顾及到对方的感受了，特此向您报备。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-2" aria-label="朗读表达"><span class="kp-jp">アプリの<ruby>仕組<rt>しく</rt></ruby>みを<ruby>客観的<rt>きゃっかんてき</rt></ruby>に<ruby>説明<rt>せつめい</rt></ruby>し</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">客观地说明软件机制</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-2" aria-label="朗读表达"><span class="kp-jp"><ruby>角<rt>かど</rt></ruby>が<ruby>立<rt>た</rt></ruby>たないように</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">为了不引起对方不快/圆润妥帖</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-2" aria-label="朗读表达"><span class="kp-jp">どうぞご<ruby>承知<rt>しょうち</rt></ruby>おきください</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">请您知悉/了解</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="6-3" data-topic-id="06">
+<article class="card practice-unit" data-card-id="6-3" data-topic-id="06">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2536,7 +2921,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，跟您汇报一下业务联系后的跟进情况。高桥先生在聊天里礼貌回复之后，我顺势代表咱们公司向他表示“下次如有机会请务必也来明和精机坐坐，非常期待再与您见面”。对方反应也非常积极，为今后的协作维系了良好的关系。如果下个月有确定来访的日程，我再及时向您汇报。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-3" aria-label="朗读表达"><span class="kp-jp">ぜひ<ruby>明和<rt>めいわ</rt></ruby><ruby>精機<rt>せいき</rt></ruby>へもお<ruby>越<rt>こ</rt></ruby>しください</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">请务必也来明和精机光临/坐坐</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-3" aria-label="朗读表达"><span class="kp-jp">またお<ruby>目<rt>め</rt></ruby>にかかれるのを<ruby>楽<rt>たの</rt></ruby>しみにしております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">非常期待再次与您见面</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-3" aria-label="朗读表达"><span class="kp-jp"><ruby>良好<rt>りょうこう</rt></ruby>な<ruby>関係<rt>かんけい</rt></ruby>を<ruby>維持<rt>いじ</rt></ruby>できております</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">保持着良好的合作关系</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="6-4" data-topic-id="06">
+<article class="card practice-unit" data-card-id="6-4" data-topic-id="06">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2590,7 +2975,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     <div class="drawer-block"><div class="drawer-label">中文参考译文</div><p class="translation-text">铃木课长，刚才那笔找零的事向您汇报一下后续。高桥先生非常客气地说“1,000 日元不用转啦，下次去大阪出差时再麻烦你们关照就好”。这种情况下硬推辞反而不礼貌，所以我用“那就盛情难却、开心收下了，下次您来时一定交给我们接待”爽快地道了谢。等下次对方来访时，我会提前做好妥善招待的准备。</p></div><div class="drawer-block"><div class="drawer-label">核心表达（点击可单独听读）</div><ul class="kp-list"><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-4" aria-label="朗读表达"><span class="kp-jp">お<ruby>言葉<rt>ことば</rt></ruby>に<ruby>甘<rt>あま</rt></ruby>えてありがたくいただきます</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">那我就盛情难却/恭敬不如从命地收下了</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-4" aria-label="朗读表达"><span class="kp-jp">かえって<ruby>失礼<rt>しつれい</rt></ruby>にあたるため</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">那样反而显得失礼</span></li><li class="kp-item"><button type="button" class="kp-speak-btn" data-action="speak-phrase" data-card-id="6-4" aria-label="朗读表达"><span class="kp-jp">ぜひお<ruby>任<rt>まか</rt></ruby>せください</span><span class="kp-icon" aria-hidden="true"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span></button><span class="kp-zh">请务必交给我/我们</span></li></ul></div>
   </div>
 </article>
-<article class="card" data-card-id="6-5" data-topic-id="06">
+<article class="card practice-unit" data-card-id="6-5" data-topic-id="06">
   <header class="card-header">
     <div class="card-meta-row">
       <div class="card-badges">
@@ -2648,6 +3033,14 @@ body.global-hide-furigana .listening-ruby-scope rt {
           还没有收藏的 AI 表达，点击右下角「AI 助手」生成并收藏到此处。
         </div>
       </section>
+    </div>
+
+    <div id="grammar-view" class="grammar-stack" hidden>
+      <section class="card grammar-controls-card" aria-label="语法例句筛选与回忆控制"><div class="grammar-search-row"><div class="grammar-search-box"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="grammar-search-input" class="grammar-search-input" type="search" placeholder="搜索语法词条、接续、中文释义或例句…"></div><button type="button" id="grammar-recall-btn" class="inline-btn" aria-pressed="false"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg><span>看中文说日文</span></button></div><div class="grammar-filter-row"><button type="button" class="topic-chip is-active" data-grammar-mastery="all" aria-pressed="true">全部 (<span id="grammar-count-all">12</span>)</button><button type="button" class="topic-chip" data-grammar-mastery="weak" aria-pressed="false">生疏 (<span id="grammar-count-weak">0</span>)</button><button type="button" class="topic-chip" data-grammar-mastery="mastered" aria-pressed="false">已掌握 (<span id="grammar-count-mastered">0</span>)</button></div><div class="topic-bar grammar-entry-bar" aria-label="语法词条筛选"><button type="button" class="topic-chip is-active" data-grammar-entry="all" aria-pressed="true">全部词条</button><button type="button" class="topic-chip" data-grammar-entry="aida" aria-pressed="false">【あいだ】</button></div></section>
+<div id="grammar-entries-host" class="grammar-entries-host">
+<section class="card grammar-entry-card" data-entry-id="aida"><header class="grammar-entry-head"><div class="grammar-entry-title-row"><h2 class="grammar-headword">【あいだ】<span class="grammar-kana">（あいだ）</span></h2><div class="card-badges"><span class="badge badge-topic">N4-N3</span><span class="badge badge-id">2</span><span class="badge badge-id">辞典第2页</span></div></div></header><div class="grammar-sense-block" data-sense-id="aida-1a"><div class="grammar-sense-head"><span class="badge badge-topic">1-a</span><span class="grammar-sense-pattern">Nのあいだ</span><span class="badge badge-id">空間</span></div><div class="grammar-sense-meaning">之间、中间。</div><div class="grammar-conn-row"><span class="grammar-conn-lbl">接续：</span><span class="grammar-conn-pill">Nのあいだ</span><span class="grammar-conn-pill">NとNのあいだ</span></div><p class="grammar-explanation">表示夹在两个地方或两个东西之间的空间。如要表示出双方时，按例(1)使用“NとNのあいだ”的形式。</p><div class="grammar-examples-list"><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-1a-1" data-example-id="aida-1a-1" data-entry-id="aida" data-search-text="【あいだ】 あいだ nのあいだ 之间、中间。 表示夹在两个地方或两个东西之间的空间。如要表示出双方时，按例(1)使用“nとnのあいだ”的形式。 ステレオと本棚の間にテレビを置いた。 ほんだな あいだ お 把电视机放在了音响和书架的中间。"><div class="grammar-ex-top"><span class="badge badge-id">例 1</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-1a-1"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1a-1" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1a-1" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-1a-1" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">把电视机放在了音响和书架的中间。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-1a-1"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-1a-1" data-sent-idx="0" aria-label="点击朗读第 1 句">ステレオと<ruby>本棚<rt>ほんだな</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>にテレビを<ruby>置<rt>お</rt></ruby>いた。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-1a-1"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-1a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-1a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-1a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-1a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-1a-2" data-example-id="aida-1a-2" data-entry-id="aida" data-search-text="【あいだ】 あいだ nのあいだ 之间、中间。 表示夹在两个地方或两个东西之间的空间。如要表示出双方时，按例(1)使用“nとnのあいだ”的形式。 古本を買ったら、ページの間に1万円札がはさまっていた。 ふるほん か あいだ まんえんさつ 买了一本旧书，发现书页中间夹着一张1万日元的钞票。"><div class="grammar-ex-top"><span class="badge badge-id">例 2</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-1a-2"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1a-2" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1a-2" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-1a-2" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">买了一本旧书，发现书页中间夹着一张1万日元的钞票。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-1a-2"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-1a-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>古本<rt>ふるほん</rt></ruby>を<ruby>買<rt>か</rt></ruby>ったら、ページの<ruby>間<rt>あいだ</rt></ruby>に1<ruby>万円札<rt>まんえんさつ</rt></ruby>がはさまっていた。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-1a-2"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-1a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-1a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-1a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-1a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-1a-3" data-example-id="aida-1a-3" data-entry-id="aida" data-search-text="【あいだ】 あいだ nのあいだ 之间、中间。 表示夹在两个地方或两个东西之间的空间。如要表示出双方时，按例(1)使用“nとnのあいだ”的形式。 大阪までの間のどこかで駅弁を買って食べよう。 おおさか あいだ えきべん か た 在到大阪之间的某一站，买一个盒饭吃吧。"><div class="grammar-ex-top"><span class="badge badge-id">例 3</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-1a-3"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1a-3" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1a-3" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-1a-3" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">在到大阪之间的某一站，买一个盒饭吃吧。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-1a-3"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-1a-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>大阪<rt>おおさか</rt></ruby>までの<ruby>間<rt>あいだ</rt></ruby>のどこかで<ruby>駅弁<rt>えきべん</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>食<rt>た</rt></ruby>べよう。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-1a-3"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-1a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-1a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-1a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-1a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article></div></div><div class="grammar-sense-block" data-sense-id="aida-1b"><div class="grammar-sense-head"><span class="badge badge-topic">1-b</span><span class="grammar-sense-pattern">Nのあいだ</span><span class="badge badge-id">関係</span></div><div class="grammar-sense-meaning">之间、中。</div><div class="grammar-conn-row"><span class="grammar-conn-lbl">接续：</span><span class="grammar-conn-pill">Nのあいだ</span></div><p class="grammar-explanation">表示“在几个人或几件事之间的关系”。用于叙述在其关系中的状态、动作，以及在其间发生的事情。</p><div class="grammar-examples-list"><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-1b-1" data-example-id="aida-1b-1" data-entry-id="aida" data-search-text="【あいだ】 あいだ nのあいだ 之间、中。 表示“在几个人或几件事之间的关系”。用于叙述在其关系中的状态、动作，以及在其间发生的事情。 最近二人の間はうまくいっていないようだ。 さいきん ふたり あいだ 最近他俩的关系好像不太好。"><div class="grammar-ex-top"><span class="badge badge-id">例 1</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-1b-1"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1b-1" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1b-1" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-1b-1" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">最近他俩的关系好像不太好。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-1b-1"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-1b-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>最近<rt>さいきん</rt></ruby><ruby>二人<rt>ふたり</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>はうまくいっていないようだ。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-1b-1"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-1b-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-1b-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-1b-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-1b-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-1b-2" data-example-id="aida-1b-2" data-entry-id="aida" data-search-text="【あいだ】 あいだ nのあいだ 之间、中。 表示“在几个人或几件事之间的关系”。用于叙述在其关系中的状态、动作，以及在其间发生的事情。 そのホテルは安くて清潔なので、旅行者たちの間に人気がある。 やす せいけつ りょこうしゃ あいだ にんき 那家饭店既便宜又干净，所以在顾客中很受欢迎。"><div class="grammar-ex-top"><span class="badge badge-id">例 2</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-1b-2"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1b-2" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1b-2" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-1b-2" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">那家饭店既便宜又干净，所以在顾客中很受欢迎。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-1b-2"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-1b-2" data-sent-idx="0" aria-label="点击朗读第 1 句">そのホテルは<ruby>安<rt>やす</rt></ruby>くて<ruby>清潔<rt>せいけつ</rt></ruby>なので、<ruby>旅行者<rt>りょこうしゃ</rt></ruby>たちの<ruby>間<rt>あいだ</rt></ruby>に<ruby>人気<rt>にんき</rt></ruby>がある。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-1b-2"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-1b-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-1b-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-1b-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-1b-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-1b-3" data-example-id="aida-1b-3" data-entry-id="aida" data-search-text="【あいだ】 あいだ nのあいだ 之间、中。 表示“在几个人或几件事之间的关系”。用于叙述在其关系中的状态、动作，以及在其间发生的事情。 二つの事件の間にはなにか関係があるらしい。 ふた じけん あいだ かんけい 这两起案件之间好像有什么关联。"><div class="grammar-ex-top"><span class="badge badge-id">例 3</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-1b-3"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1b-3" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-1b-3" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-1b-3" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">这两起案件之间好像有什么关联。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-1b-3"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-1b-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>二<rt>ふた</rt></ruby>つの<ruby>事件<rt>じけん</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>にはなにか<ruby>関係<rt>かんけい</rt></ruby>があるらしい。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-1b-3"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-1b-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-1b-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-1b-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-1b-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article></div></div><div class="grammar-sense-block" data-sense-id="aida-2a"><div class="grammar-sense-head"><span class="badge badge-topic">2-a</span><span class="grammar-sense-pattern">…あいだ</span><span class="badge badge-id">時間</span></div><div class="grammar-sense-meaning">期间、时、时候。</div><div class="grammar-conn-row"><span class="grammar-conn-lbl">接续：</span><span class="grammar-conn-pill">Nのあいだ</span><span class="grammar-conn-pill">A-いあいだ</span><span class="grammar-conn-pill">V-ている／V-るあいだ</span></div><p class="grammar-explanation">表示持续某种状态、动作的期间。后续句子为表示在其间持续的某种状态或同时采取的某种动作。后续句中的谓语为表示动作的动词时，多为“V-ている”、“V-つづける”等表示继续意义的……（下接次页）</p><div class="grammar-examples-list"><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-2a-1" data-example-id="aida-2a-1" data-entry-id="aida" data-search-text="【あいだ】 あいだ …あいだ 期间、时、时候。 表示持续某种状态、动作的期间。后续句子为表示在其间持续的某种状态或同时采取的某种动作。后续句中的谓语为表示动作的动词时，多为“v-ている”、“v-つづける”等表示继续意义的……（下接次页） 彼は会議の間ずっといねむりをしていた。 かれ かいぎ あいだ 开会期间他一直在打瞌睡。"><div class="grammar-ex-top"><span class="badge badge-id">例 1</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-2a-1"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-1" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-1" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-2a-1" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">开会期间他一直在打瞌睡。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-2a-1"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-2a-1" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>彼<rt>かれ</rt></ruby>は<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>ずっといねむりをしていた。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-2a-1"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-2a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-2a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-2a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-2a-1" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-2a-2" data-example-id="aida-2a-2" data-entry-id="aida" data-search-text="【あいだ】 あいだ …あいだ 期间、时、时候。 表示持续某种状态、动作的期间。后续句子为表示在其间持续的某种状态或同时采取的某种动作。后续句中的谓语为表示动作的动词时，多为“v-ている”、“v-つづける”等表示继续意义的……（下接次页） 彼女が戻ってくるまでの間、喫茶店で本を読むことにした。 かのじょ もど あいだ きっさてん ほん よ 在等候她返回来的这一段时间里，我决定在咖啡店看书。"><div class="grammar-ex-top"><span class="badge badge-id">例 2</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-2a-2"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-2" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-2" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-2a-2" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">在等候她返回来的这一段时间里，我决定在咖啡店看书。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-2a-2"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-2a-2" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>彼女<rt>かのじょ</rt></ruby>が<ruby>戻<rt>もど</rt></ruby>ってくるまでの<ruby>間<rt>あいだ</rt></ruby>、<ruby>喫茶店<rt>きっさてん</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むことにした。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-2a-2"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-2a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-2a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-2a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-2a-2" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-2a-3" data-example-id="aida-2a-3" data-entry-id="aida" data-search-text="【あいだ】 あいだ …あいだ 期间、时、时候。 表示持续某种状态、动作的期间。后续句子为表示在其间持续的某种状态或同时采取的某种动作。后续句中的谓语为表示动作的动词时，多为“v-ている”、“v-つづける”等表示继续意义的……（下接次页） 一生懸命泳いでいる間はいやなことも忘れてしまう。 いっしょうけんめい およ あいだ わす 在拼命游泳的时候，一些心烦的事情也就都忘掉了。"><div class="grammar-ex-top"><span class="badge badge-id">例 3</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-2a-3"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-3" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-3" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-2a-3" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">在拼命游泳的时候，一些心烦的事情也就都忘掉了。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-2a-3"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-2a-3" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>泳<rt>およ</rt></ruby>いでいる<ruby>間<rt>あいだ</rt></ruby>はいやなことも<ruby>忘<rt>わす</rt></ruby>れてしまう。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-2a-3"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-2a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-2a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-2a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-2a-3" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-2a-4" data-example-id="aida-2a-4" data-entry-id="aida" data-search-text="【あいだ】 あいだ …あいだ 期间、时、时候。 表示持续某种状态、动作的期间。后续句子为表示在其间持续的某种状态或同时采取的某种动作。后续句中的谓语为表示动作的动词时，多为“v-ている”、“v-つづける”等表示继续意义的……（下接次页） 子供が小さい間は、なかなか夫婦での外出ができなかった。 こども ちい あいだ ふうふ がいしゅつ 孩子小的时候，夫妻两人很难有机会一起出门。"><div class="grammar-ex-top"><span class="badge badge-id">例 4</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-2a-4"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-4" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-4" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-2a-4" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">孩子小的时候，夫妻两人很难有机会一起出门。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-2a-4"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-2a-4" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>子供<rt>こども</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さい<ruby>間<rt>あいだ</rt></ruby>は、なかなか<ruby>夫婦<rt>ふうふ</rt></ruby>での<ruby>外出<rt>がいしゅつ</rt></ruby>ができなかった。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-2a-4"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-2a-4" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-2a-4" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-2a-4" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-2a-4" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-2a-5" data-example-id="aida-2a-5" data-entry-id="aida" data-search-text="【あいだ】 あいだ …あいだ 期间、时、时候。 表示持续某种状态、动作的期间。后续句子为表示在其间持续的某种状态或同时采取的某种动作。后续句中的谓语为表示动作的动词时，多为“v-ている”、“v-つづける”等表示继续意义的……（下接次页） 友子は、大阪にいる間は元気だったが、東京に引っ越したとたんに体をこわしてしまった。 ともこ おおさか あいだ げんき とうきょう ひ こ からだ 友子住在大阪时身体一直很好，刚一搬到东京就把身体搞坏了。"><div class="grammar-ex-top"><span class="badge badge-id">例 5</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-2a-5"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-5" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-5" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-2a-5" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">友子住在大阪时身体一直很好，刚一搬到东京就把身体搞坏了。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-2a-5"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-2a-5" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>友子<rt>ともこ</rt></ruby>は、<ruby>大阪<rt>おおさか</rt></ruby>にいる<ruby>間<rt>あいだ</rt></ruby>は<ruby>元気<rt>げんき</rt></ruby>だったが、<ruby>東京<rt>とうきょう</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>したとたんに<ruby>体<rt>からだ</rt></ruby>をこわしてしまった。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-2a-5"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-2a-5" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-2a-5" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-2a-5" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-2a-5" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article><article class="grammar-ex-item practice-unit" data-card-id="gram-ex-aida-2a-6" data-example-id="aida-2a-6" data-entry-id="aida" data-search-text="【あいだ】 あいだ …あいだ 期间、时、时候。 表示持续某种状态、动作的期间。后续句子为表示在其间持续的某种状态或同时采取的某种动作。后续句中的谓语为表示动作的动词时，多为“v-ている”、“v-つづける”等表示继续意义的……（下接次页） 私たちがお茶の用意をする間、彼らは緊張して一言もしゃべらずに座っていた。 わたし ちゃ ようい あいだ かれ きんちょう ひとこと すわ 在我们准备茶水时，他们一直神情紧张地坐在那里，一句话也不说。"><div class="grammar-ex-top"><span class="badge badge-id">例 6</span><div class="grammar-ex-actions"><button type="button" class="mini-pill-btn recall-reveal-btn" data-action="toggle-recall-reveal" data-card-id="gram-ex-aida-2a-6"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>揭晓日文</span></button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-6" data-mastery="weak" aria-pressed="false">生疏</button><button type="button" class="mini-pill-btn mastery-btn" data-action="set-grammar-mastery" data-example-id="aida-2a-6" data-mastery="mastered" aria-pressed="false">已掌握</button><button type="button" class="mini-pill-btn" data-action="toggle-card-furigana" data-card-id="gram-ex-aida-2a-6" aria-pressed="false">假名：开</button></div></div><div class="grammar-ex-zh">在我们准备茶水时，他们一直神情紧张地坐在那里，一句话也不说。</div><div class="grammar-ex-jp-wrap" data-action="reveal-on-mask-tap" data-card-id="gram-ex-aida-2a-6"><div class="grammar-recall-mask"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>看中文试着说出日文 · 点击揭晓</span></div><div class="report-body grammar-ex-jp-body" data-role="report-body"><p class="report-para"><span class="sentence" role="button" tabindex="0" data-card-id="gram-ex-aida-2a-6" data-sent-idx="0" aria-label="点击朗读第 1 句"><ruby>私<rt>わたし</rt></ruby>たちがお<ruby>茶<rt>ちゃ</rt></ruby>の<ruby>用意<rt>ようい</rt></ruby>をする<ruby>間<rt>あいだ</rt></ruby>、<ruby>彼<rt>かれ</rt></ruby>らは<ruby>緊張<rt>きんちょう</rt></ruby>して<ruby>一言<rt>ひとこと</rt></ruby>もしゃべらずに<ruby>座<rt>すわ</rt></ruby>っていた。</span></p></div></div><div class="toolbar toolbar-5col" role="group" aria-label="例句练习工具条"><button type="button" class="tool-btn" data-action="play-full" data-card-id="gram-ex-aida-2a-6"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span><span class="tool-lbl">整句范读</span></button><button type="button" class="tool-btn" data-action="toggle-slow" data-card-id="gram-ex-aida-2a-6" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="tool-lbl">0.75x慢速</span></button><button type="button" class="tool-btn" data-action="toggle-loop" data-card-id="gram-ex-aida-2a-6" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="tool-lbl">单句循环</span></button><button type="button" class="tool-btn" data-action="toggle-record" data-card-id="gram-ex-aida-2a-6" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><span class="tool-lbl">录音/回放</span></button><button type="button" class="tool-btn" data-action="toggle-score" data-card-id="gram-ex-aida-2a-6" aria-pressed="false"><span class="tool-ico"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tool-lbl">发音打分</span></button></div><div class="panel notice-panel" data-role="notice-panel" hidden></div><div class="panel rec-panel" data-role="rec-panel" hidden></div><div class="panel score-panel" data-role="score-panel" hidden></div></article></div></div></section>
+</div>
+<div id="grammar-filter-empty" class="card empty-state" hidden>当前筛选条件下暂无匹配的语法例句，可切换「全部」或清空搜索关键词。</div>
     </div>
 
     <div id="listening-view" class="listening-stack" hidden>
@@ -2717,6 +3110,18 @@ body.global-hide-furigana .listening-ruby-scope rt {
             <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>清除 A/B</span>
           </button>
         </div>
+
+        <button type="button" id="lost-mark-btn" class="lost-mark-big-btn">
+          <svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg><span>没听清打点（记下当前位置 · I Got Lost）</span>
+        </button>
+
+        <div id="lost-marks-section" class="lost-marks-section" hidden>
+          <div class="lost-marks-head">
+            <span>本音频没听清打点（<span id="lost-marks-count">0</span>）</span>
+            <span class="muted" style="font-weight:400;">点击可 -2s 复读或设 A-B</span>
+          </div>
+          <div id="lost-marks-list" class="lost-marks-list"></div>
+        </div>
       </section>
 
       <section id="listening-transcript-card" class="card" aria-label="盲听与字幕联动">
@@ -2758,6 +3163,14 @@ body.global-hide-furigana .listening-ruby-scope rt {
         </div>
       </section>
 
+      <section id="listening-saved-clips-card" class="card" aria-label="难句原声时间戳收藏">
+        <div class="section-head">
+          <h2 class="section-title"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>难句原声收藏（<span id="saved-clips-count">0</span>）</span></h2>
+        </div>
+        <div id="saved-clips-notice" class="panel notice-panel" style="margin-top:0;margin-bottom:8px;" hidden></div>
+        <div id="saved-clips-list" class="saved-clips-list"></div>
+      </section>
+
       <section id="listening-ai-card" class="card" aria-label="AI 精听私教">
         <div class="section-head">
           <h2 class="section-title"><svg class="lucide-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg><span>AI 精听私教</span></h2>
@@ -2787,7 +3200,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
           </button>
         </div>
 
-        <div id="rss-feed-pills" class="feed-pills"></div>
+        <div id="rss-feed-pills" class="feed-cards-grid"></div>
 
         <div class="custom-rss-row">
           <input id="custom-rss-url" class="field-input" type="url" inputmode="url" placeholder="粘贴任意 https:// 播客 RSS 地址添加订阅">
@@ -2958,7 +3371,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
 (function () {
   "use strict";
 
-  var ICONS = {"volume-2": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/><\/svg>", "square": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><\/svg>", "gauge": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/><\/svg>", "repeat": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/><\/svg>", "mic": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><\/svg>", "play": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/><\/svg>", "pause": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><\/svg>", "rotate-ccw": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><\/svg>", "rotate-cw": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><\/svg>", "target": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><\/svg>", "languages": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/><\/svg>", "eye": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>", "eye-off": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/><\/svg>", "sparkles": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/><\/svg>", "settings": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>", "bookmark-plus": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/><line x1=\"12\" x2=\"12\" y1=\"7\" y2=\"13\"/><line x1=\"15\" x2=\"9\" y1=\"10\" y2=\"10\"/><\/svg>", "trash-2": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"/><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"/><\/svg>", "x": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/><\/svg>", "send": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/><\/svg>", "check": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/><\/svg>", "message-square-plus": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h8\"/><path d=\"M16 5h6\"/><path d=\"M19 2v6\"/><\/svg>", "headphones": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/><\/svg>", "rss": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11a9 9 0 0 1 9 9\"/><path d=\"M4 4a16 16 0 0 1 16 16\"/><circle cx=\"5\" cy=\"19\" r=\"1\"/><\/svg>", "upload": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/><\/svg>", "refresh-cw": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/><\/svg>", "plus": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/><\/svg>", "external-link": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><\/svg>", "calendar-check": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/><\/svg>", "flame": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/><\/svg>", "file-text": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/><\/svg>", "help-circle": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/><\/svg>"};
+  var ICONS = {"volume-2": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/><\/svg>", "square": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><\/svg>", "gauge": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/><\/svg>", "repeat": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/><\/svg>", "mic": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><\/svg>", "play": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/><\/svg>", "pause": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><\/svg>", "rotate-ccw": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><\/svg>", "rotate-cw": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><\/svg>", "target": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><\/svg>", "languages": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/><\/svg>", "eye": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>", "eye-off": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/><\/svg>", "sparkles": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/><\/svg>", "settings": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>", "bookmark-plus": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/><line x1=\"12\" x2=\"12\" y1=\"7\" y2=\"13\"/><line x1=\"15\" x2=\"9\" y1=\"10\" y2=\"10\"/><\/svg>", "trash-2": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"/><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"/><\/svg>", "x": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/><\/svg>", "send": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/><\/svg>", "check": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/><\/svg>", "message-square-plus": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h8\"/><path d=\"M16 5h6\"/><path d=\"M19 2v6\"/><\/svg>", "headphones": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/><\/svg>", "rss": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11a9 9 0 0 1 9 9\"/><path d=\"M4 4a16 16 0 0 1 16 16\"/><circle cx=\"5\" cy=\"19\" r=\"1\"/><\/svg>", "upload": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/><\/svg>", "refresh-cw": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/><\/svg>", "plus": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/><\/svg>", "external-link": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><\/svg>", "calendar-check": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/><\/svg>", "flame": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/><\/svg>", "file-text": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/><\/svg>", "help-circle": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/><\/svg>", "book-open": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/><\/svg>", "search": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/><\/svg>", "bookmark": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/><\/svg>", "alert-circle": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/><\/svg>", "flag": "<svg class=\"lucide-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\"/><\/svg>"};
   var BASE_CARD_COUNT = 22;
   var HTTPS_MSG = "iOS Safari 需通过 HTTPS（如 Cloudflare Pages / GitHub Pages）打开才可使用麦克风，当前可继续使用上方假名与范读功能。";
   var ECHO_GAP_MS = 850;
@@ -2967,15 +3380,18 @@ body.global-hide-furigana .listening-ruby-scope rt {
   var STORAGE_FAVORITES_KEY = "jp_speak_ai_favorites_v1";
   var STORAGE_CUSTOM_FEEDS_KEY = "jp_speak_custom_feeds_v1";
   var STORAGE_CHECKIN_KEY = "jp_speak_listening_checkin_v1";
+  var STORAGE_GRAMMAR_MASTERY_KEY = "jp_speak_grammar_mastery_v1";
+  var STORAGE_LOST_MARKS_KEY = "jp_speak_lost_marks_v1";
+  var STORAGE_SAVED_CLIPS_KEY = "jp_speak_saved_clips_v1";
   var IDB_NAME = "jp_speak_audio_cache_v1";
   var IDB_STORE = "tracks";
   var MAX_CACHED_TRACKS = 3;
 
   var PRESET_PODCAST_FEEDS = [
-    { id: "teppei", name: "Nihongo con Teppei", desc: "初级~中级 · 每日自然对话", url: "https://nihongoconteppei.com/feed/podcast/" },
-    { id: "bitesize", name: "Bite Size Japanese", desc: "N3~N2 · 日常文化话题", url: "https://anchor.fm/s/463a19c0/podcast/rss" },
-    { id: "sayuri", name: "Sayuri Saying", desc: "初中级 · 清晰慢速生活日语", url: "https://anchor.fm/s/25d02b0c/podcast/rss" },
-    { id: "yuyu", name: "YUYUの日本語Podcast", desc: "中高级 · 趣味文化长谈", url: "https://anchor.fm/s/cda85d4/podcast/rss" }
+    { id: "teppei", name: "Nihongo con Teppei", level: "N5-N4", desc: "初级~中级 · 每日自然对话", url: "https://nihongoconteppei.com/feed/podcast/" },
+    { id: "bitesize", name: "Bite Size Japanese", level: "N3-N2", desc: "N3~N2 · 日常文化话题", url: "https://anchor.fm/s/463a19c0/podcast/rss" },
+    { id: "sayuri", name: "Sayuri Saying", level: "N4-N3", desc: "初中级 · 清晰慢速生活日语", url: "https://anchor.fm/s/25d02b0c/podcast/rss" },
+    { id: "yuyu", name: "YUYUの日本語Podcast", level: "N3-N1", desc: "中高级 · 趣味文化长谈", url: "https://anchor.fm/s/cda85d4/podcast/rss" }
   ];
 
   var RUBY_RE = /\{([^{}|]+)\|([^{}|]+)\}/g;
@@ -3008,6 +3424,13 @@ body.global-hide-furigana .listening-ruby-scope rt {
     aiPreviewSavedId: null,
     settings: { proxyUrl: "", pin: "" },
     favorites: [],
+    grammar: {
+      entryFilter: "all",
+      masteryFilter: "all",
+      searchQuery: "",
+      recallMode: false,
+      masteryMap: {}
+    },
     listening: {
       trackTitle: "未选择音频",
       trackSource: "等待加载",
@@ -3026,6 +3449,12 @@ body.global-hide-furigana .listening-ruby-scope rt {
       rssLoading: false,
       localObjectUrl: null,
       activeCacheId: null,
+      currentAudioUrl: "",
+      activeClipEnd: null,
+      activeClipFallbackText: "",
+      activeClipFallbackNotified: false,
+      lostMarksMap: {},
+      savedClips: [],
       cachedTracks: [],
       abTimer: null,
       seeking: false,
@@ -3440,7 +3869,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
   }
 
   function getCardEl(cardId) {
-    var cards = document.querySelectorAll(".card");
+    var cards = document.querySelectorAll(".practice-unit");
     for (var i = 0; i < cards.length; i++) {
       if (cards[i].getAttribute("data-card-id") === cardId) {
         return cards[i];
@@ -4656,9 +5085,24 @@ body.global-hide-furigana .listening-ruby-scope rt {
     }
   }
 
-  // --- Primary App Mode Switch (Speaking vs Daily Listening) ---
+  function stopAllMediaSessions() {
+    stopTTS();
+    stopAudioPlayback();
+    stopActiveRecording();
+    stopActiveRecognition();
+    stopAiVoiceInput();
+    pauseListeningAudio();
+  }
+
+  // --- Primary App Mode Switch (Speaking vs Grammar vs Daily Listening) ---
   function switchAppMode(nextMode) {
-    appState.appMode = nextMode === "listening" ? "listening" : "speaking";
+    if (nextMode === "grammar" || nextMode === "listening" || nextMode === "speaking") {
+      appState.appMode = nextMode;
+    } else {
+      appState.appMode = "speaking";
+    }
+
+    stopAllMediaSessions();
 
     var tabs = document.querySelectorAll(".primary-mode-tab");
     for (var i = 0; i < tabs.length; i++) {
@@ -4668,33 +5112,26 @@ body.global-hide-furigana .listening-ruby-scope rt {
     }
 
     var speakingView = document.getElementById("speaking-view");
+    var grammarView = document.getElementById("grammar-view");
     var listeningView = document.getElementById("listening-view");
     var topicBar = document.getElementById("speaking-topic-bar");
     var fab = document.getElementById("open-ai-fab");
     var speakingMeta = document.getElementById("speaking-brand-meta");
+    var grammarMeta = document.getElementById("grammar-brand-meta");
     var listeningMeta = document.getElementById("listening-brand-meta");
 
-    if (appState.appMode === "listening") {
-      stopTTS();
-      stopAudioPlayback();
-      stopActiveRecording();
-      stopActiveRecognition();
-      stopAiVoiceInput();
-      if (speakingView) speakingView.hidden = true;
-      if (listeningView) listeningView.hidden = false;
-      if (topicBar) topicBar.hidden = true;
-      if (fab) fab.hidden = true;
-      if (speakingMeta) speakingMeta.hidden = true;
-      if (listeningMeta) listeningMeta.hidden = false;
-    } else {
-      pauseListeningAudio();
-      if (speakingView) speakingView.hidden = false;
-      if (listeningView) listeningView.hidden = true;
-      if (topicBar) topicBar.hidden = false;
-      if (fab) fab.hidden = false;
-      if (speakingMeta) speakingMeta.hidden = false;
-      if (listeningMeta) listeningMeta.hidden = true;
-    }
+    var isSpeaking = appState.appMode === "speaking";
+    var isGrammar = appState.appMode === "grammar";
+    var isListening = appState.appMode === "listening";
+
+    if (speakingView) speakingView.hidden = !isSpeaking;
+    if (grammarView) grammarView.hidden = !isGrammar;
+    if (listeningView) listeningView.hidden = !isListening;
+    if (topicBar) topicBar.hidden = !isSpeaking;
+    if (fab) fab.hidden = !isSpeaking;
+    if (speakingMeta) speakingMeta.hidden = !isSpeaking;
+    if (grammarMeta) grammarMeta.hidden = !isGrammar;
+    if (listeningMeta) listeningMeta.hidden = !isListening;
   }
 
   // --- Topic Filter & Counts ---
@@ -4714,7 +5151,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
 
   function applyTopicFilter(topicId) {
     appState.activeTopic = topicId;
-    var chips = document.querySelectorAll(".topic-chip");
+    var chips = document.querySelectorAll("#speaking-topic-bar .topic-chip");
     for (var i = 0; i < chips.length; i++) {
       var isMatch = chips[i].getAttribute("data-topic-id") === topicId;
       chips[i].classList.toggle("is-active", isMatch);
@@ -4760,7 +5197,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     appState.globalHideFurigana = !appState.globalHideFurigana;
     document.body.classList.toggle("global-hide-furigana", appState.globalHideFurigana);
 
-    var cards = document.querySelectorAll(".card");
+    var cards = document.querySelectorAll(".practice-unit");
     for (var i = 0; i < cards.length; i++) {
       cards[i].classList.remove("hide-furigana");
       cards[i].classList.remove("force-show-furigana");
@@ -5406,6 +5843,16 @@ body.global-hide-furigana .listening-ruby-scope rt {
     var ls = appState.listening;
     var cur = audio.currentTime;
 
+    if (ls.activeClipEnd !== null && cur >= ls.activeClipEnd) {
+      ls.activeClipEnd = null;
+      ls.activeClipFallbackText = "";
+      ls.activeClipFallbackNotified = false;
+      try { audio.pause(); } catch (e) {}
+      updatePlayBtnUI();
+      updatePlayerMetaUI("原声片段播放完成。");
+      return;
+    }
+
     var jumpA = evaluateAbLoopJump(cur, ls.pointA, ls.pointB, ls.abLoopEnabled);
     if (jumpA !== null) {
       audio.currentTime = jumpA;
@@ -5425,7 +5872,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     if (ls.abTimer) return;
     ls.abTimer = setInterval(function () {
       var audio = document.getElementById("listening-audio");
-      if (!audio || audio.paused || (!ls.abLoopEnabled && !ls.subLoopEnabled)) {
+      if (!audio || audio.paused || (!ls.abLoopEnabled && !ls.subLoopEnabled && ls.activeClipEnd === null)) {
         clearInterval(ls.abTimer);
         ls.abTimer = null;
         return;
@@ -5434,9 +5881,10 @@ body.global-hide-furigana .listening-ruby-scope rt {
     }, 120);
   }
 
-  function loadAudioSourceIntoPlayer(srcUrl, title, sourceBadge, isObjectUrl) {
+  function loadAudioSourceIntoPlayer(srcUrl, title, sourceBadge, isObjectUrl, opts) {
     var audio = document.getElementById("listening-audio");
     if (!audio) return;
+    opts = opts || {};
 
     if (appState.listening.localObjectUrl && appState.listening.localObjectUrl !== srcUrl) {
       try {
@@ -5450,12 +5898,18 @@ body.global-hide-furigana .listening-ruby-scope rt {
 
     appState.listening.trackTitle = title;
     appState.listening.trackSource = sourceBadge;
+    appState.listening.currentAudioUrl = !isObjectUrl ? srcUrl : "";
     appState.listening.pointA = null;
     appState.listening.pointB = null;
     appState.listening.abLoopEnabled = false;
     appState.listening.activeCueIdx = -1;
+    appState.listening.activeClipEnd = (typeof opts.endTime === "number" && isFinite(opts.endTime)) ? opts.endTime : null;
+    appState.listening.activeClipFallbackText = typeof opts.fallbackText === "string" ? opts.fallbackText : "";
+    appState.listening.activeClipFallbackNotified = false;
+    appState.listening.pendingStartTime = (typeof opts.startTime === "number" && isFinite(opts.startTime) && opts.startTime > 0) ? opts.startTime : null;
     updateAbLoopUI();
     updatePlayerMetaUI("");
+    renderLostMarks();
 
     stopTTS();
     stopAudioPlayback();
@@ -5517,8 +5971,12 @@ body.global-hide-furigana .listening-ruby-scope rt {
           '<span class="sub-cue-time">' + formatSecondsClock(cue.start) + "</span>" +
           '<div class="sub-cue-text">' + compileRubyToHtml(cue.text) + "</div>" +
           "</div>" +
+          '<div style="display:flex;gap:5px;flex-shrink:0;align-items:center;">' +
+          '<button type="button" class="mini-pill-btn" data-action="bookmark-cue" data-cue-idx="' + i + '" aria-label="收藏原声难句">' +
+          iconHtml("bookmark-plus") + "<span>收藏</span></button>" +
           '<button type="button" class="mini-pill-btn" data-action="explain-cue" data-cue-idx="' + i + '" aria-label="AI 拆解此句">' +
           iconHtml("sparkles") + "<span>拆解</span></button>" +
+          "</div>" +
           "</div>"
         );
       }
@@ -5826,9 +6284,17 @@ body.global-hide-furigana .listening-ruby-scope rt {
       var f = all[i];
       var isCustom = i >= PRESET_PODCAST_FEEDS.length;
       var active = f.id === appState.listening.activeFeedId;
+      var badgeHtml = f.level ? '<span class="jlpt-badge">' + escapeHtml(f.level) + "</span>" : "";
+      var descHtml = f.desc ? '<div class="feed-card-desc">' + escapeHtml(f.desc) + "</div>" : "";
       parts.push(
-        '<div class="feed-pill-wrap' + (active ? " is-active" : "") + '">' +
-        '<button type="button" class="feed-pill-btn" data-action="select-feed" data-feed-id="' + escapeHtml(f.id) + '">' + escapeHtml(f.name) + "</button>" +
+        '<div class="feed-card-item' + (active ? " is-active" : "") + '">' +
+        '<button type="button" class="feed-card-main" data-action="select-feed" data-feed-id="' + escapeHtml(f.id) + '">' +
+        '<div class="feed-card-top">' +
+        '<span class="feed-card-name">' + escapeHtml(f.name) + "</span>" +
+        badgeHtml +
+        "</div>" +
+        descHtml +
+        "</button>" +
         (isCustom
           ? '<button type="button" class="feed-del-btn" data-action="delete-custom-feed" data-feed-id="' + escapeHtml(f.id) + '" aria-label="删除订阅">' + iconHtml("x") + "</button>"
           : "") +
@@ -5986,6 +6452,8 @@ body.global-hide-furigana .listening-ruby-scope rt {
       appState.listening.customFeeds.push({
         id: newId,
         name: parsed.hostname,
+        level: "自定义",
+        desc: "自定义 Podcast RSS",
         url: parsed.toString()
       });
       persistCustomFeeds();
@@ -6155,6 +6623,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     var objUrl = URL.createObjectURL(file);
     var cacheId = "loc-" + Date.now().toString(36);
     appState.listening.activeCacheId = cacheId;
+    appState.listening.currentAudioUrl = "";
     loadAudioSourceIntoPlayer(objUrl, file.name, "本地音频", true);
 
     try {
@@ -6187,6 +6656,7 @@ body.global-hide-furigana .listening-ruby-scope rt {
     var blob = new Blob([found.buffer], { type: found.type || "audio/mpeg" });
     var objUrl = URL.createObjectURL(blob);
     appState.listening.activeCacheId = found.id;
+    appState.listening.currentAudioUrl = "";
     appState.listening.cues = Array.isArray(found.cues) ? found.cues : [];
     appState.listening.pastedText = found.rawTranscript || "";
     var ta = document.getElementById("listening-pasted-text");
@@ -6236,13 +6706,20 @@ body.global-hide-furigana .listening-ruby-scope rt {
     var audio = document.getElementById("listening-audio");
     if (audio) {
       audio.addEventListener("loadedmetadata", function () {
+        if (appState.listening.pendingStartTime !== null) {
+          var pendingT = appState.listening.pendingStartTime;
+          appState.listening.pendingStartTime = null;
+          try {
+            audio.currentTime = pendingT;
+          } catch (e) {}
+        }
         applyListeningPlaybackRate(appState.listening.rate);
         syncPlayerTimeUI();
       });
       audio.addEventListener("play", function () {
         applyListeningPlaybackRate(appState.listening.rate);
         updatePlayBtnUI();
-        if (appState.listening.abLoopEnabled || appState.listening.subLoopEnabled) {
+        if (appState.listening.abLoopEnabled || appState.listening.subLoopEnabled || appState.listening.activeClipEnd !== null) {
           ensureLoopPolling();
         }
       });
@@ -6254,6 +6731,15 @@ body.global-hide-furigana .listening-ruby-scope rt {
       });
       audio.addEventListener("error", function () {
         updatePlayBtnUI();
+        if (appState.listening.activeClipFallbackText && !appState.listening.activeClipFallbackNotified) {
+          appState.listening.activeClipFallbackNotified = true;
+          var fbText = appState.listening.activeClipFallbackText;
+          appState.listening.activeClipEnd = null;
+          updatePlayerMetaUI("原音频加载失败，已自动回退日语 TTS 范读。");
+          showSavedClipsNotice("原音频地址或缓存已失效，已为您自动回退日语 TTS 范读。");
+          speakStandaloneJapanese(fbText);
+          return;
+        }
         updatePlayerMetaUI("音频加载失败，可能是网络限制或格式不受当前浏览器支持。");
       });
     }
@@ -6294,6 +6780,574 @@ body.global-hide-furigana .listening-ruby-scope rt {
         ev.target.value = "";
       });
     }
+  }
+
+  // --- Grammar Review Logic (v2.3) ---
+  function loadGrammarMastery() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_GRAMMAR_MASTERY_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          appState.grammar.masteryMap = parsed;
+        }
+      }
+    } catch (e) {}
+    updateGrammarMasteryUI();
+    applyGrammarFilters();
+  }
+
+  function persistGrammarMastery() {
+    try {
+      window.localStorage.setItem(STORAGE_GRAMMAR_MASTERY_KEY, JSON.stringify(appState.grammar.masteryMap));
+    } catch (e) {}
+  }
+
+  function setGrammarMastery(exampleId, status) {
+    if (!exampleId) return;
+    if (appState.grammar.masteryMap[exampleId] === status) {
+      delete appState.grammar.masteryMap[exampleId];
+    } else {
+      appState.grammar.masteryMap[exampleId] = status;
+    }
+    persistGrammarMastery();
+    updateGrammarMasteryUI();
+    applyGrammarFilters();
+  }
+
+  function updateGrammarMasteryUI() {
+    var map = appState.grammar.masteryMap || {};
+    var items = document.querySelectorAll(".grammar-ex-item");
+    var totalAll = items.length;
+    var totalWeak = 0;
+    var totalMastered = 0;
+
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var exId = item.getAttribute("data-example-id") || "";
+      var st = map[exId] || "";
+      if (st === "weak") totalWeak += 1;
+      if (st === "mastered") totalMastered += 1;
+
+      var btns = item.querySelectorAll('[data-action="set-grammar-mastery"]');
+      for (var b = 0; b < btns.length; b++) {
+        var val = btns[b].getAttribute("data-mastery");
+        var isWeak = val === "weak" && st === "weak";
+        var isMast = val === "mastered" && st === "mastered";
+        btns[b].classList.toggle("is-weak", isWeak);
+        btns[b].classList.toggle("is-mastered", isMast);
+        btns[b].setAttribute("aria-pressed", (isWeak || isMast) ? "true" : "false");
+      }
+    }
+
+    var allEl = document.getElementById("grammar-count-all");
+    var weakEl = document.getElementById("grammar-count-weak");
+    var mastEl = document.getElementById("grammar-count-mastered");
+    if (allEl) allEl.textContent = String(totalAll);
+    if (weakEl) weakEl.textContent = String(totalWeak);
+    if (mastEl) mastEl.textContent = String(totalMastered);
+  }
+
+  function applyGrammarFilters() {
+    var entryFilter = appState.grammar.entryFilter || "all";
+    var masteryFilter = appState.grammar.masteryFilter || "all";
+    var query = (appState.grammar.searchQuery || "").trim().toLowerCase();
+    var map = appState.grammar.masteryMap || {};
+
+    var entryChips = document.querySelectorAll("[data-grammar-entry]");
+    for (var c = 0; c < entryChips.length; c++) {
+      var eActive = entryChips[c].getAttribute("data-grammar-entry") === entryFilter;
+      entryChips[c].classList.toggle("is-active", eActive);
+      entryChips[c].setAttribute("aria-pressed", eActive ? "true" : "false");
+    }
+
+    var masteryChips = document.querySelectorAll("[data-grammar-mastery]");
+    for (var m = 0; m < masteryChips.length; m++) {
+      var mActive = masteryChips[m].getAttribute("data-grammar-mastery") === masteryFilter;
+      masteryChips[m].classList.toggle("is-active", mActive);
+      masteryChips[m].setAttribute("aria-pressed", mActive ? "true" : "false");
+    }
+
+    var entryCards = document.querySelectorAll(".grammar-entry-card");
+    var visibleTotal = 0;
+
+    for (var e = 0; e < entryCards.length; e++) {
+      var entryCard = entryCards[e];
+      var entryId = entryCard.getAttribute("data-entry-id") || "";
+      var entryAllowed = entryFilter === "all" || entryFilter === entryId;
+      var visibleInEntry = 0;
+
+      var senses = entryCard.querySelectorAll(".grammar-sense-block");
+      for (var s = 0; s < senses.length; s++) {
+        var sense = senses[s];
+        var visibleInSense = 0;
+        var exItems = sense.querySelectorAll(".grammar-ex-item");
+
+        for (var x = 0; x < exItems.length; x++) {
+          var ex = exItems[x];
+          var exId = ex.getAttribute("data-example-id") || "";
+          var exCardId = ex.getAttribute("data-card-id") || "";
+          var blob = ex.getAttribute("data-search-text") || "";
+          var st = map[exId] || "";
+
+          var matchMastery = masteryFilter === "all" || st === masteryFilter;
+          var matchSearch = !query || blob.indexOf(query) !== -1;
+          var match = entryAllowed && matchMastery && matchSearch;
+
+          ex.hidden = !match;
+          if (match) {
+            visibleInSense += 1;
+            visibleTotal += 1;
+          } else if (appState.ttsCardId === exCardId) {
+            stopTTS();
+          }
+        }
+
+        sense.hidden = visibleInSense === 0;
+        if (visibleInSense > 0) visibleInEntry += 1;
+      }
+
+      entryCard.hidden = visibleInEntry === 0;
+    }
+
+    var emptyEl = document.getElementById("grammar-filter-empty");
+    if (emptyEl) {
+      emptyEl.hidden = visibleTotal > 0;
+    }
+  }
+
+  function toggleGrammarRecall() {
+    appState.grammar.recallMode = !appState.grammar.recallMode;
+    document.body.classList.toggle("grammar-recall-mode", appState.grammar.recallMode);
+
+    var items = document.querySelectorAll(".grammar-ex-item");
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove("is-revealed");
+      var revBtn = items[i].querySelector(".recall-reveal-btn");
+      if (revBtn) {
+        revBtn.innerHTML = iconHtml("eye") + "<span>揭晓日文</span>";
+      }
+    }
+
+    var btn = document.getElementById("grammar-recall-btn");
+    if (btn) {
+      btn.classList.toggle("is-active", appState.grammar.recallMode);
+      btn.setAttribute("aria-pressed", appState.grammar.recallMode ? "true" : "false");
+      btn.innerHTML = iconHtml(appState.grammar.recallMode ? "eye" : "eye-off") +
+        "<span>" + (appState.grammar.recallMode ? "退出回忆遮罩" : "看中文说日文") + "</span>";
+    }
+  }
+
+  function setupGrammarListeners() {
+    var searchIn = document.getElementById("grammar-search-input");
+    if (searchIn) {
+      var onSearch = function () {
+        appState.grammar.searchQuery = searchIn.value || "";
+        applyGrammarFilters();
+      };
+      searchIn.addEventListener("input", onSearch);
+      searchIn.addEventListener("search", onSearch);
+    }
+  }
+
+  // --- Wakatta Listening Enhancements (v2.3) ---
+  function getCurrentTrackKey() {
+    var ls = appState.listening;
+    if (ls.activeCacheId) return "cache:" + ls.activeCacheId;
+    if (ls.currentAudioUrl) return "url:" + ls.currentAudioUrl;
+    if (ls.trackTitle && ls.trackTitle !== "未选择音频") return "title:" + ls.trackTitle;
+    return "";
+  }
+
+  function loadLostMarks() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_LOST_MARKS_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          appState.listening.lostMarksMap = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function persistLostMarks() {
+    try {
+      window.localStorage.setItem(STORAGE_LOST_MARKS_KEY, JSON.stringify(appState.listening.lostMarksMap));
+    } catch (e) {}
+  }
+
+  function findCueNearTime(t) {
+    var cues = appState.listening.cues || [];
+    if (!cues.length) return null;
+    for (var i = 0; i < cues.length; i++) {
+      if (t >= cues[i].start - 0.4 && t <= cues[i].end + 0.4) {
+        return cues[i];
+      }
+    }
+    var best = null;
+    var bestDist = 5;
+    for (var j = 0; j < cues.length; j++) {
+      var mid = (cues[j].start + cues[j].end) / 2;
+      var dist = Math.abs(mid - t);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = cues[j];
+      }
+    }
+    return best;
+  }
+
+  function findLostMarkById(markId) {
+    var key = getCurrentTrackKey();
+    if (!key) return null;
+    var list = appState.listening.lostMarksMap[key] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === markId) return list[i];
+    }
+    return null;
+  }
+
+  function recordLostMark() {
+    var audio = document.getElementById("listening-audio");
+    var key = getCurrentTrackKey();
+    if (!audio || !audio.src || !key) {
+      updatePlayerMetaUI("请先加载播客或本地音频，再点击「没听清打点」。");
+      return;
+    }
+
+    var t = isFinite(audio.currentTime) ? Math.max(0, Number(audio.currentTime.toFixed(1))) : 0;
+    var nearCue = findCueNearTime(t);
+    var note = nearCue ? extractPlainFromRubyMarkup(nearCue.text) : "";
+    var list = appState.listening.lostMarksMap[key];
+    if (!Array.isArray(list)) list = [];
+
+    list.push({
+      id: "lm-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5),
+      time: t,
+      note: note,
+      createdAt: Date.now()
+    });
+    list.sort(function (a, b) { return a.time - b.time; });
+    if (list.length > 50) list = list.slice(list.length - 50);
+
+    appState.listening.lostMarksMap[key] = list;
+    persistLostMarks();
+    renderLostMarks();
+    updatePlayerMetaUI("已在 " + formatSecondsClock(t) + " 记下没听清打点，随时可回跳复读。");
+  }
+
+  function renderLostMarks() {
+    var section = document.getElementById("lost-marks-section");
+    var countEl = document.getElementById("lost-marks-count");
+    var listEl = document.getElementById("lost-marks-list");
+    if (!section || !listEl) return;
+
+    var key = getCurrentTrackKey();
+    var marks = (key && Array.isArray(appState.listening.lostMarksMap[key]))
+      ? appState.listening.lostMarksMap[key]
+      : [];
+
+    if (countEl) countEl.textContent = String(marks.length);
+    if (!marks.length) {
+      section.hidden = true;
+      listEl.innerHTML = "";
+      return;
+    }
+
+    section.hidden = false;
+    var rows = [];
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      var backT = Math.max(0, m.time - 2);
+      var subText = m.note ? m.note : ("回跳 " + formatSecondsClock(backT) + " 复听");
+      rows.push(
+        '<div class="lost-mark-item">' +
+        '<div style="flex:1;min-width:140px;">' +
+        '<span class="sub-cue-time">' + formatSecondsClock(m.time) + "</span> " +
+        '<span style="font-size:0.84rem;color:var(--ink);">' + escapeHtml(subText) + "</span>" +
+        "</div>" +
+        '<div class="lost-mark-actions">' +
+        '<button type="button" class="mini-pill-btn" data-action="jump-lost-mark" data-mark-id="' + escapeHtml(m.id) + '">' + iconHtml("rotate-ccw") + "<span>-2s复读</span></button>" +
+        '<button type="button" class="mini-pill-btn" data-action="ab-lost-mark" data-mark-id="' + escapeHtml(m.id) + '">' + iconHtml("repeat") + "<span>设A-B</span></button>" +
+        '<button type="button" class="mini-pill-btn" data-action="explain-lost-mark" data-mark-id="' + escapeHtml(m.id) + '">' + iconHtml("sparkles") + "<span>拆解</span></button>" +
+        '<button type="button" class="mini-pill-btn" data-action="delete-lost-mark" data-mark-id="' + escapeHtml(m.id) + '" aria-label="删除打点">' + iconHtml("trash-2") + "</button>" +
+        "</div>" +
+        "</div>"
+      );
+    }
+    listEl.innerHTML = rows.join("");
+  }
+
+  function jumpToLostMark(markId) {
+    var mark = findLostMarkById(markId);
+    var audio = document.getElementById("listening-audio");
+    if (!mark || !audio || !audio.src) return;
+    appState.listening.activeClipEnd = null;
+    audio.currentTime = Math.max(0, mark.time - 2);
+    syncPlayerTimeUI();
+    var p = audio.play();
+    if (p && typeof p.catch === "function") p.catch(function () {});
+  }
+
+  function setAbFromLostMark(markId) {
+    var mark = findLostMarkById(markId);
+    var audio = document.getElementById("listening-audio");
+    if (!mark || !audio || !audio.src) return;
+    var start = Math.max(0, mark.time - 2);
+    var dur = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : (mark.time + 5);
+    var end = Math.min(dur, Math.max(start + 1.5, mark.time + 3));
+
+    appState.listening.pointA = start;
+    appState.listening.pointB = end;
+    appState.listening.abLoopEnabled = true;
+    appState.listening.activeClipEnd = null;
+    updateAbLoopUI();
+
+    audio.currentTime = start;
+    syncPlayerTimeUI();
+    ensureLoopPolling();
+    var p = audio.play();
+    if (p && typeof p.catch === "function") p.catch(function () {});
+  }
+
+  function explainLostMark(markId) {
+    var mark = findLostMarkById(markId);
+    if (!mark) return;
+    var cue = findCueNearTime(mark.time);
+    var text = cue ? extractPlainFromRubyMarkup(cue.text) : (mark.note || "");
+    var aiCard = document.getElementById("listening-ai-card");
+    if (!text) {
+      showListeningAiNotice("当前音频暂无匹配时间轴字幕，请在下方文本框粘贴或输入对应日语后再点「AI 拆解难句」。");
+      if (aiCard && aiCard.scrollIntoView) aiCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (aiCard && aiCard.scrollIntoView) aiCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    runListeningExplain(text);
+  }
+
+  function deleteLostMark(markId) {
+    var key = getCurrentTrackKey();
+    if (!key) return;
+    var list = appState.listening.lostMarksMap[key] || [];
+    appState.listening.lostMarksMap[key] = list.filter(function (m) {
+      return m.id !== markId;
+    });
+    persistLostMarks();
+    renderLostMarks();
+  }
+
+  function loadSavedClips() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_SAVED_CLIPS_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          appState.listening.savedClips = parsed.filter(function (c) {
+            return c && typeof c === "object" && typeof c.id === "string" && typeof c.text_ruby === "string";
+          });
+        }
+      }
+    } catch (e) {}
+    renderSavedClips();
+  }
+
+  function persistSavedClips() {
+    try {
+      window.localStorage.setItem(STORAGE_SAVED_CLIPS_KEY, JSON.stringify(appState.listening.savedClips));
+    } catch (e) {}
+  }
+
+  function showSavedClipsNotice(msg) {
+    var el = document.getElementById("saved-clips-notice");
+    if (!el) return;
+    if (!msg) {
+      el.hidden = true;
+      el.textContent = "";
+      return;
+    }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function bookmarkCue(cueIdx) {
+    var ls = appState.listening;
+    var cue = ls.cues[cueIdx];
+    if (!cue) return;
+    var endT = cue.end > cue.start ? cue.end : (cue.start + 6);
+    var trackTitle = ls.trackTitle || "精听音频";
+
+    for (var i = 0; i < ls.savedClips.length; i++) {
+      var existing = ls.savedClips[i];
+      if (existing.trackTitle === trackTitle && Math.abs(existing.startTime - cue.start) < 0.25 && existing.text_ruby === cue.text) {
+        showSavedClipsNotice("该原声难句已在收藏列表中。");
+        return;
+      }
+    }
+
+    ls.savedClips.unshift({
+      id: "clip-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5),
+      audioUrl: ls.currentAudioUrl || "",
+      cacheId: ls.activeCacheId || "",
+      startTime: Number(cue.start),
+      endTime: Number(endT),
+      text_ruby: cue.text,
+      trackTitle: trackTitle,
+      createdAt: Date.now()
+    });
+    if (ls.savedClips.length > 60) ls.savedClips = ls.savedClips.slice(0, 60);
+    persistSavedClips();
+    renderSavedClips();
+    showSavedClipsNotice("已收藏原声时间戳片段，可在下方随时点播重听。");
+  }
+
+  function renderSavedClips() {
+    var countEl = document.getElementById("saved-clips-count");
+    var listEl = document.getElementById("saved-clips-list");
+    var clips = appState.listening.savedClips || [];
+    if (countEl) countEl.textContent = String(clips.length);
+    if (!listEl) return;
+
+    if (!clips.length) {
+      listEl.innerHTML = '<div class="muted" style="font-size:0.84rem;padding:6px 2px;">暂无难句收藏。导入含时间轴字幕后，点击句子旁的「收藏」即可保存原声时间戳片段。</div>';
+      return;
+    }
+
+    var rows = [];
+    for (var i = 0; i < clips.length; i++) {
+      var c = clips[i];
+      rows.push(
+        '<div class="saved-clip-item">' +
+        '<div style="flex:1;min-width:180px;">' +
+        '<div class="episode-meta" style="margin-bottom:3px;">' +
+        escapeHtml(c.trackTitle || "精听音频") + " · " +
+        '<span class="sub-cue-time">' + formatSecondsClock(c.startTime) + " - " + formatSecondsClock(c.endTime) + "</span>" +
+        "</div>" +
+        '<div class="sub-cue-text listening-ruby-scope">' + compileRubyToHtml(c.text_ruby) + "</div>" +
+        "</div>" +
+        '<div class="lost-mark-actions">' +
+        '<button type="button" class="inline-btn primary" data-action="play-saved-clip" data-clip-id="' + escapeHtml(c.id) + '">' + iconHtml("play") + "<span>听原声</span></button>" +
+        '<button type="button" class="mini-pill-btn" data-action="explain-saved-clip" data-clip-id="' + escapeHtml(c.id) + '">' + iconHtml("sparkles") + "<span>拆解</span></button>" +
+        '<button type="button" class="mini-pill-btn" data-action="delete-saved-clip" data-clip-id="' + escapeHtml(c.id) + '" aria-label="删除难句收藏">' + iconHtml("trash-2") + "</button>" +
+        "</div>" +
+        "</div>"
+      );
+    }
+    listEl.innerHTML = rows.join("");
+  }
+
+  async function playSavedClip(clipId) {
+    var clips = appState.listening.savedClips || [];
+    var clip = null;
+    for (var i = 0; i < clips.length; i++) {
+      if (clips[i].id === clipId) {
+        clip = clips[i];
+        break;
+      }
+    }
+    if (!clip) return;
+
+    showSavedClipsNotice("");
+    var plain = extractPlainFromRubyMarkup(clip.text_ruby || "");
+    var startT = isFinite(Number(clip.startTime)) ? Math.max(0, Number(clip.startTime)) : 0;
+    var endT = (isFinite(Number(clip.endTime)) && Number(clip.endTime) > startT) ? Number(clip.endTime) : (startT + 5);
+    var ls = appState.listening;
+    var audio = document.getElementById("listening-audio");
+
+    var fallbackToTts = function (reasonMsg) {
+      showSavedClipsNotice(reasonMsg + " 已为您自动回退日语 TTS 范读。");
+      if (plain) speakStandaloneJapanese(plain);
+    };
+
+    if (clip.cacheId) {
+      if (ls.activeCacheId === clip.cacheId && audio && audio.src && !audio.error) {
+        ls.abLoopEnabled = false;
+        ls.activeClipEnd = endT;
+        ls.activeClipFallbackText = plain;
+        ls.activeClipFallbackNotified = false;
+        updateAbLoopUI();
+        try { audio.currentTime = startT; } catch (e) {}
+        syncPlayerTimeUI();
+        ensureLoopPolling();
+        updatePlayerMetaUI("正在重听原声片段（" + formatSecondsClock(startT) + " - " + formatSecondsClock(endT) + "）");
+        var pSame = audio.play();
+        if (pSame && typeof pSame.catch === "function") {
+          pSame.catch(function () { fallbackToTts("音频播放受阻。"); });
+        }
+        return;
+      }
+
+      var tracks = ls.cachedTracks || [];
+      var found = null;
+      for (var t = 0; t < tracks.length; t++) {
+        if (tracks[t].id === clip.cacheId) {
+          found = tracks[t];
+          break;
+        }
+      }
+      if (!found) {
+        tracks = await readAllCachedTracks();
+        ls.cachedTracks = tracks;
+        for (var t2 = 0; t2 < tracks.length; t2++) {
+          if (tracks[t2].id === clip.cacheId) {
+            found = tracks[t2];
+            break;
+          }
+        }
+      }
+      if (!found || !found.buffer) {
+        fallbackToTts("本地音频缓存已被清理或不存在。");
+        return;
+      }
+      var blob = new Blob([found.buffer], { type: found.type || "audio/mpeg" });
+      var objUrl = URL.createObjectURL(blob);
+      ls.activeCacheId = found.id;
+      loadAudioSourceIntoPlayer(objUrl, clip.trackTitle || found.name || "缓存原声", "原声片段", true, {
+        startTime: startT,
+        endTime: endT,
+        fallbackText: plain
+      });
+      updatePlayerMetaUI("正在重听原声片段（" + formatSecondsClock(startT) + " - " + formatSecondsClock(endT) + "）");
+      return;
+    }
+
+    if (clip.audioUrl) {
+      if (ls.currentAudioUrl === clip.audioUrl && audio && audio.src && !audio.error) {
+        ls.abLoopEnabled = false;
+        ls.activeClipEnd = endT;
+        ls.activeClipFallbackText = plain;
+        ls.activeClipFallbackNotified = false;
+        updateAbLoopUI();
+        try { audio.currentTime = startT; } catch (e) {}
+        syncPlayerTimeUI();
+        ensureLoopPolling();
+        updatePlayerMetaUI("正在重听原声片段（" + formatSecondsClock(startT) + " - " + formatSecondsClock(endT) + "）");
+        var pUrl = audio.play();
+        if (pUrl && typeof pUrl.catch === "function") {
+          pUrl.catch(function () { fallbackToTts("原音频自动播放受阻或已失效。"); });
+        }
+        return;
+      }
+
+      ls.activeCacheId = null;
+      loadAudioSourceIntoPlayer(clip.audioUrl, clip.trackTitle || "播客原声", "原声片段", false, {
+        startTime: startT,
+        endTime: endT,
+        fallbackText: plain
+      });
+      updatePlayerMetaUI("正在重听原声片段（" + formatSecondsClock(startT) + " - " + formatSecondsClock(endT) + "）");
+      return;
+    }
+
+    fallbackToTts("原音频来源不可用。");
+  }
+
+  function deleteSavedClip(clipId) {
+    appState.listening.savedClips = (appState.listening.savedClips || []).filter(function (c) {
+      return c.id !== clipId;
+    });
+    persistSavedClips();
+    renderSavedClips();
   }
 
   // --- Event Delegation ---
@@ -6570,7 +7624,33 @@ body.global-hide-furigana .listening-ruby-scope rt {
 
     var clearCacheBtn = target.closest ? target.closest("#clear-local-cache-btn") : null;
     if (clearCacheBtn) {
-      clearAllCachedTracks();
+      clearAllCachedTracks().then(renderLostMarks);
+      return;
+    }
+
+    var lostMarkBtn = target.closest ? target.closest("#lost-mark-btn") : null;
+    if (lostMarkBtn) {
+      recordLostMark();
+      return;
+    }
+
+    var grammarRecallBtn = target.closest ? target.closest("#grammar-recall-btn") : null;
+    if (grammarRecallBtn) {
+      toggleGrammarRecall();
+      return;
+    }
+
+    var grammarEntryChip = target.closest ? target.closest("[data-grammar-entry]") : null;
+    if (grammarEntryChip) {
+      appState.grammar.entryFilter = grammarEntryChip.getAttribute("data-grammar-entry") || "all";
+      applyGrammarFilters();
+      return;
+    }
+
+    var grammarMasteryChip = target.closest ? target.closest("[data-grammar-mastery]") : null;
+    if (grammarMasteryChip) {
+      appState.grammar.masteryFilter = grammarMasteryChip.getAttribute("data-grammar-mastery") || "all";
+      applyGrammarFilters();
       return;
     }
 
@@ -6583,6 +7663,13 @@ body.global-hide-furigana .listening-ruby-scope rt {
 
     var sentEl = target.closest ? target.closest(".sentence") : null;
     if (sentEl) {
+      var gramEx = sentEl.closest ? sentEl.closest(".grammar-ex-item") : null;
+      if (gramEx && document.body.classList.contains("grammar-recall-mode") && !gramEx.classList.contains("is-revealed")) {
+        gramEx.classList.add("is-revealed");
+        var revBtn0 = gramEx.querySelector(".recall-reveal-btn");
+        if (revBtn0) revBtn0.innerHTML = iconHtml("eye-off") + "<span>收起日文</span>";
+        return;
+      }
       var sCardId = sentEl.getAttribute("data-card-id");
       var sIdx = parseInt(sentEl.getAttribute("data-sent-idx") || "0", 10);
       var sCardEl = getCardEl(sCardId);
@@ -6657,18 +7744,79 @@ body.global-hide-furigana .listening-ruby-scope rt {
     }
     if (action === "delete-cached-track") {
       var cid = actionBtn.getAttribute("data-cache-id") || "";
-      deleteTrackFromCache(cid).then(refreshCachedTracksUI);
+      deleteTrackFromCache(cid).then(function () {
+        refreshCachedTracksUI();
+        renderLostMarks();
+      });
+      return;
+    }
+    if (action === "bookmark-cue") {
+      bookmarkCue(parseInt(actionBtn.getAttribute("data-cue-idx") || "0", 10));
+      return;
+    }
+    if (action === "jump-lost-mark") {
+      jumpToLostMark(actionBtn.getAttribute("data-mark-id") || "");
+      return;
+    }
+    if (action === "ab-lost-mark") {
+      setAbFromLostMark(actionBtn.getAttribute("data-mark-id") || "");
+      return;
+    }
+    if (action === "explain-lost-mark") {
+      explainLostMark(actionBtn.getAttribute("data-mark-id") || "");
+      return;
+    }
+    if (action === "delete-lost-mark") {
+      deleteLostMark(actionBtn.getAttribute("data-mark-id") || "");
+      return;
+    }
+    if (action === "play-saved-clip") {
+      playSavedClip(actionBtn.getAttribute("data-clip-id") || "");
+      return;
+    }
+    if (action === "explain-saved-clip") {
+      var eClipId = actionBtn.getAttribute("data-clip-id") || "";
+      var eClips = appState.listening.savedClips || [];
+      for (var ci = 0; ci < eClips.length; ci++) {
+        if (eClips[ci].id === eClipId) {
+          var aiCardEl = document.getElementById("listening-ai-card");
+          if (aiCardEl && aiCardEl.scrollIntoView) aiCardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          runListeningExplain(extractPlainFromRubyMarkup(eClips[ci].text_ruby || ""));
+          break;
+        }
+      }
+      return;
+    }
+    if (action === "delete-saved-clip") {
+      deleteSavedClip(actionBtn.getAttribute("data-clip-id") || "");
+      return;
+    }
+    if (action === "set-grammar-mastery") {
+      setGrammarMastery(
+        actionBtn.getAttribute("data-example-id") || "",
+        actionBtn.getAttribute("data-mastery") || ""
+      );
       return;
     }
 
-    // Card actions
+    // Card / Practice unit actions
     var cardId = actionBtn.getAttribute("data-card-id");
     var cardEl = cardId ? getCardEl(cardId) : null;
     if (!cardEl) return;
 
     var st = getCardState(cardId);
 
-    if (action === "toggle-card-furigana") {
+    if (action === "toggle-recall-reveal") {
+      cardEl.classList.toggle("is-revealed");
+      var isRev = cardEl.classList.contains("is-revealed");
+      actionBtn.innerHTML = iconHtml(isRev ? "eye-off" : "eye") + "<span>" + (isRev ? "收起日文" : "揭晓日文") + "</span>";
+    } else if (action === "reveal-on-mask-tap") {
+      if (document.body.classList.contains("grammar-recall-mode") && !cardEl.classList.contains("is-revealed")) {
+        cardEl.classList.add("is-revealed");
+        var revBtn = cardEl.querySelector(".recall-reveal-btn");
+        if (revBtn) revBtn.innerHTML = iconHtml("eye-off") + "<span>收起日文</span>";
+      }
+    } else if (action === "toggle-card-furigana") {
       toggleCardFurigana(cardEl);
     } else if (action === "save-ai-favorite") {
       savePreviewToFavorites();
@@ -6750,24 +7898,24 @@ body.global-hide-furigana .listening-ruby-scope rt {
   });
 
   window.addEventListener("pagehide", function () {
-    stopTTS();
-    stopAudioPlayback();
-    stopActiveRecording();
-    stopActiveRecognition();
-    stopAiVoiceInput();
-    pauseListeningAudio();
+    stopAllMediaSessions();
   });
 
   // Boot
   loadSettings();
   hydrateFavoritesOnBoot();
+  loadGrammarMastery();
+  setupGrammarListeners();
   loadCheckins();
   loadCustomFeeds();
+  loadLostMarks();
+  loadSavedClips();
   setupListeningPlayerListeners();
   updateBlindModeUI();
   updateSubLoopBtnUI();
   updateAbLoopUI();
   renderSubtitleList();
+  renderLostMarks();
   refreshCachedTracksUI();
 })();
   </script>
